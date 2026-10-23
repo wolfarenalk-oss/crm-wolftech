@@ -1,0 +1,1008 @@
+import React, { useMemo, useState, useEffect } from 'react'
+import {
+  CurrencyDollarIcon,
+  UsersIcon,
+  ChartBarIcon,
+  ClipboardDocumentCheckIcon,
+  MapPinIcon,
+  PhoneIcon,
+  EnvelopeIcon,
+  ChatBubbleLeftRightIcon,
+  CalendarIcon,
+  CalendarDaysIcon,
+  ClockIcon,
+  ArrowTrendingUpIcon,
+  CheckCircleIcon,
+  ExclamationCircleIcon,
+  BuildingStorefrontIcon,
+  MegaphoneIcon,
+  TrophyIcon,
+  FlagIcon,
+  AcademicCapIcon,
+  ComputerDesktopIcon,
+} from '@heroicons/react/24/outline'
+import { stageLabels } from '../../utils/constants'
+import { authFetch, BOT_URL, fetchTempoTelaRelatorio, fetchRoleplayHistoryGerente } from '../../lib/botApi'
+import { callAI } from '../../lib/gemini'
+import type { Cliente, Vendedor, Interacao, Atividade, Produto, Tarefa, Pedido, DashboardMetrics, Missao } from '../../types'
+
+interface Props {
+  clientes: Cliente[]
+  vendedores: Vendedor[]
+  interacoes: Interacao[]
+  metrics: DashboardMetrics
+  atividades: Atividade[]
+  produtos: Produto[]
+  tarefas: Tarefa[]
+  pedidos: Pedido[]
+  loggedUser: Vendedor | null
+}
+
+const fmtBRL = (v: number) =>
+  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+
+const fmtDate = (d?: string | null) => {
+  if (!d) return ''
+  const date = new Date(d)
+  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })
+}
+
+const fmtTime = (d?: string | null) => {
+  if (!d) return ''
+  const date = new Date(d)
+  return date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+}
+
+const ago = (d?: string | null) => {
+  if (!d) return ''
+  const diff = (Date.now() - new Date(d).getTime()) / 1000
+  if (diff < 60) return 'agora'
+  if (diff < 3600) return `${Math.floor(diff / 60)}min`
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h`
+  return `${Math.floor(diff / 86400)}d`
+}
+
+const hojeStr = new Date().toISOString().slice(0, 10)
+const mesStr = new Date().toISOString().slice(0, 7)
+const inicioSemana = new Date().setHours(0, 0, 0, 0) - new Date().getDay() * 24 * 60 * 60 * 1000
+const fimSemana = inicioSemana + 7 * 24 * 60 * 60 * 1000
+
+const isHoje = (d?: string | null) => !!d && d.slice(0, 10) === hojeStr
+const isMes = (d?: string | null) => !!d && d.slice(0, 7) === mesStr
+const isSemana = (d?: string | null) => {
+  if (!d) return false
+  const t = new Date(d).getTime()
+  return t >= inicioSemana && t <= fimSemana
+}
+
+const stageOrder = ['prospecção', 'qualificação', 'amostra', 'proposta', 'negociacao', 'follow_up']
+const stageColors: Record<string, string> = {
+  prospecção: '#3B82F6',
+  qualificação: '#0EA5E9',
+  amostra: '#6366F1',
+  proposta: '#A855F7',
+  negociacao: '#F59E0B',
+  follow_up: '#22C55E',
+}
+
+interface MetricCardProps {
+  label: string
+  value: string
+  meta: number
+  total: number
+  color: string
+  unit?: string
+  icon: React.ReactNode
+  onClick?: () => void
+}
+
+const MetricCard: React.FC<MetricCardProps> = ({ label, value, meta, total, color, unit, icon, onClick }) => {
+  const pct = meta > 0 ? Math.min(100, Math.round((total / meta) * 100)) : 0
+  return (
+    <div className={`bg-white rounded-apple shadow-apple-sm border border-gray-200 p-4 flex flex-col justify-between h-full ${onClick ? 'cursor-pointer hover:shadow-md hover:border-gray-300 transition-all' : ''}`} onClick={onClick}>
+      <div className="flex items-start justify-between">
+        <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">{label}</p>
+        <div className="p-1.5 rounded-lg" style={{ backgroundColor: `${color}20` }}>{icon}</div>
+      </div>
+      <div className="mt-2">
+        <p className="text-2xl font-bold text-gray-900">
+          {value} {unit && <span className="text-sm font-medium text-gray-500">{unit}</span>}
+        </p>
+      </div>
+      <div className="mt-3">
+        <div className="flex justify-between text-xs text-gray-500 mb-1">
+          <span>Meta: {meta.toLocaleString('pt-BR')}</span>
+          <span>{pct}%</span>
+        </div>
+        <div className="w-full bg-gray-100 rounded-full h-2">
+          <div className="h-2 rounded-full transition-all" style={{ width: `${pct}%`, backgroundColor: color }} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const SmallMetric: React.FC<{ label: string; value: number; meta: number; color: string; icon: React.ReactNode }> = ({ label, value, meta, color, icon }) => {
+  const pct = meta > 0 ? Math.min(100, Math.round((value / meta) * 100)) : 0
+  return (
+    <div className="bg-gray-50 rounded-xl p-3">
+      <div className="flex items-center gap-2 mb-2">
+        <div className="p-1 rounded-md" style={{ backgroundColor: `${color}20` }}>{icon}</div>
+        <p className="text-xs font-medium text-gray-500">{label}</p>
+      </div>
+      <div className="flex items-end justify-between">
+        <span className="text-lg font-bold text-gray-900">{value}</span>
+        <span className="text-[10px] text-gray-500">{pct}%</span>
+      </div>
+      <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1.5">
+        <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
+      </div>
+    </div>
+  )
+}
+
+export default function DashboardVendedorView({
+  clientes,
+  vendedores,
+  interacoes,
+  atividades,
+  tarefas,
+  pedidos,
+  loggedUser,
+}: Props) {
+  const userId = loggedUser?.id
+  const isGerente = loggedUser?.cargo === 'gerente'
+
+  // ─── Filtro de período ────────────────────────────────────────────────────────
+  const hoje = new Date()
+  const primeiroDiaMes = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-01`
+  const hojeISO = hoje.toISOString().slice(0, 10)
+
+  type PeriodoPreset = 'mes' | 'semana' | 'hoje' | 'custom'
+  const [periodoPreset, setPeriodoPreset] = useState<PeriodoPreset>('mes')
+  const [periodoInicio, setPeriodoInicio] = useState(primeiroDiaMes)
+  const [periodoFim, setPeriodoFim] = useState(hojeISO)
+
+  const handlePreset = (p: PeriodoPreset) => {
+    setPeriodoPreset(p)
+    if (p === 'mes') { setPeriodoInicio(primeiroDiaMes); setPeriodoFim(hojeISO) }
+    if (p === 'semana') {
+      const d = new Date(); d.setDate(d.getDate() - d.getDay())
+      setPeriodoInicio(d.toISOString().slice(0, 10)); setPeriodoFim(hojeISO)
+    }
+    if (p === 'hoje') { setPeriodoInicio(hojeISO); setPeriodoFim(hojeISO) }
+  }
+
+  const inRange = (d?: string | null) => {
+    if (!d) return false
+    const ds = d.slice(0, 10)
+    return ds >= periodoInicio && ds <= periodoFim
+  }
+
+  // ─── Tempo de tela + academia (gerente) ───────────────────────────────────────
+  const [tempoTelaData, setTempoTelaData] = useState<{ nome: string; totalSegundos: number }[]>([])
+  const [academiaData, setAcademiaData] = useState<{ nome: string; treinos: number; minutos: number; notaMedia: number }[]>([])
+
+  useEffect(() => {
+    if (!isGerente) return
+    fetchTempoTelaRelatorio(periodoInicio, periodoFim).then(r => {
+      setTempoTelaData((r.relatorio || []).map(x => ({ nome: x.nome, totalSegundos: x.totalSegundos })))
+    }).catch(() => {})
+    fetchRoleplayHistoryGerente().then((r: any) => {
+      const sessoes: any[] = r.sessoes || []
+      const vendedoresAtivosIds = vendedores.filter(v => v.ativo && v.cargo !== 'gerente')
+      const map = new Map<number, { treinos: number; segs: number; somaNotas: number; countNotas: number }>()
+      sessoes.forEach((s: any) => {
+        const dt = (s.created_at || s.data || '').slice(0, 10)
+        if (dt < periodoInicio || dt > periodoFim) return
+        const vid = Number(s.vendedor_id)
+        const cur = map.get(vid) || { treinos: 0, segs: 0, somaNotas: 0, countNotas: 0 }
+        cur.treinos++
+        cur.segs += (s.duracao_segundos || 0)
+        if (s.nota != null) { cur.somaNotas += s.nota; cur.countNotas++ }
+        map.set(vid, cur)
+      })
+      setAcademiaData(vendedoresAtivosIds.map(v => {
+        const d = map.get(v.id) || { treinos: 0, segs: 0, somaNotas: 0, countNotas: 0 }
+        return { nome: v.nome, treinos: d.treinos, minutos: Math.floor(d.segs / 60), notaMedia: d.countNotas > 0 ? d.somaNotas / d.countNotas : 0 }
+      }))
+    }).catch(() => {})
+  }, [isGerente, periodoInicio, periodoFim, vendedores])
+
+  // ─── Data derivada ────────────────────────────────────────────────────────────
+  const meusClientes = useMemo(() => isGerente ? clientes : clientes.filter(c => c.vendedorId === userId), [clientes, userId, isGerente])
+  const meusPedidos = useMemo(() => isGerente ? pedidos : pedidos.filter(p => p.vendedorId === userId), [pedidos, userId, isGerente])
+
+  const metaVendas = isGerente
+    ? vendedores.filter(v => v.ativo && v.cargo !== 'gerente').reduce((s, v) => s + (v.metaVendas || 0), 0) || 500000
+    : (loggedUser?.metaVendas || 100000)
+  const metaLeads = isGerente
+    ? vendedores.filter(v => v.ativo && v.cargo !== 'gerente').reduce((s, v) => s + (v.metaLeads || 0), 0) || 20
+    : (loggedUser?.metaLeads || 10)
+  const metaConversao = loggedUser?.metaConversao || 35
+
+  const fatMes = useMemo(
+    () => meusPedidos.filter(p => p.status === 'confirmado' && inRange(p.dataCriacao)).reduce((s, p) => s + p.totalValor, 0),
+    [meusPedidos, periodoInicio, periodoFim]
+  )
+  const novosClientesMes = useMemo(() => meusClientes.filter(c => inRange(c.dataEntradaEtapa)).length, [meusClientes, periodoInicio, periodoFim])
+  const propostasMes = useMemo(
+    () => meusClientes.filter(c => ['proposta', 'negociacao'].includes(c.etapa) && inRange(c.dataEntradaEtapa)).length
+      + meusPedidos.filter(p => (p.status === 'rascunho' || p.status === 'enviado') && inRange(p.dataCriacao)).length,
+    [meusClientes, meusPedidos, periodoInicio, periodoFim]
+  )
+
+  const minhasTarefas = useMemo(
+    () => isGerente ? tarefas : tarefas.filter(t => t.vendedorId === userId),
+    [tarefas, userId, isGerente]
+  )
+  const interacoesUsuario = useMemo(
+    () => isGerente ? interacoes : interacoes.filter(i => meusClientes.some(c => c.id === i.clienteId)),
+    [interacoes, meusClientes, isGerente]
+  )
+  const visitasMes = useMemo(
+    () => minhasTarefas.filter(t => (t.tipo === 'reuniao' || t.tipo === 'visita') && t.status === 'concluida' && inRange(t.concluidaEm || t.data)).length,
+    [minhasTarefas, periodoInicio, periodoFim]
+  )
+  const visitasHoje = useMemo(() => minhasTarefas.filter(t => (t.tipo === 'reuniao' || t.tipo === 'visita') && t.status === 'pendente' && isHoje(t.data)),
+    [minhasTarefas])
+
+  const ativos = meusClientes.filter(c => c.etapa !== 'perdido')
+  const convertidos = ativos.filter(c => c.etapa === 'follow_up').length
+  const taxaConversao = ativos.length > 0 ? (convertidos / ativos.length) * 100 : 0
+
+  const funil = useMemo(() => {
+    const max = Math.max(...stageOrder.map(s => meusClientes.filter(c => c.etapa === s).length), 1)
+    return stageOrder.map(s => {
+      const qtd = meusClientes.filter(c => c.etapa === s).length
+      const valor = meusClientes.filter(c => c.etapa === s).reduce((s, c) => s + (c.valorEstimado || 0), 0)
+      return { stage: s, label: stageLabels[s] || s, qtd, valor, pct: Math.max((qtd / max) * 100, 8) }
+    })
+  }, [meusClientes])
+
+  const tarefasHoje = useMemo(
+    () => (isGerente
+      ? tarefas.filter(t => isHoje(t.data))
+      : tarefas.filter(t => t.vendedorId === userId && isHoje(t.data))
+    ).sort((a, b) => (a.hora || '').localeCompare(b.hora || '')),
+    [tarefas, userId, isGerente]
+  )
+  const tarefasPendentes = useMemo(
+    () => (isGerente
+      ? tarefas.filter(t => t.status !== 'concluida')
+      : tarefas.filter(t => t.vendedorId === userId && t.status !== 'concluida')
+    ).sort((a, b) => (a.data || '').localeCompare(b.data || '')),
+    [tarefas, userId, isGerente]
+  )
+
+  const amostras = useMemo(
+    () => meusClientes.filter(c => c.statusAmostra && !['aprovada', 'reprovada'].includes(c.statusAmostra)).slice(0, 5),
+    [meusClientes]
+  )
+
+  const ranking = useMemo(() => {
+    const map = new Map<number, number>()
+    vendedores.forEach(v => map.set(v.id, 0))
+    pedidos.filter(p => p.status === 'confirmado' && inRange(p.dataCriacao)).forEach(p => {
+      map.set(p.vendedorId, (map.get(p.vendedorId) || 0) + p.totalValor)
+    })
+    return vendedores
+      .map(v => ({ ...v, valor: map.get(v.id) || 0 }))
+      .filter(v => v.valor > 0)
+      .sort((a, b) => b.valor - a.valor)
+      .slice(0, 3)
+  }, [vendedores, pedidos, periodoInicio, periodoFim])
+
+  const oportunidades = useMemo(() => {
+    return meusClientes
+      .filter(c => (c.valorEstimado || 0) > 0 && ['proposta', 'negociacao', 'follow_up'].includes(c.etapa) && inRange(c.ultimaInteracao || c.dataEntradaEtapa))
+      .sort((a, b) => (b.valorEstimado || 0) - (a.valorEstimado || 0))
+      .slice(0, 5)
+  }, [meusClientes, periodoInicio, periodoFim])
+
+  const atualizacoes = useMemo(
+    () => (isGerente ? atividades : atividades.filter(a => loggedUser?.nome && a.vendedorNome === loggedUser.nome))
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+      .slice(0, 5),
+    [atividades, loggedUser, isGerente]
+  )
+
+  const atividadesHoje = useMemo(() => ({
+    ligacao: interacoesUsuario.filter(i => i.tipo === 'ligacao' && isHoje(i.data)).length,
+    whatsapp: interacoesUsuario.filter(i => i.tipo === 'whatsapp' && isHoje(i.data)).length,
+    email: interacoesUsuario.filter(i => i.tipo === 'email' && isHoje(i.data)).length,
+    reuniao: interacoesUsuario.filter(i => i.tipo === 'reuniao' && isHoje(i.data)).length,
+    prospeccao: meusClientes.filter(c => isHoje(c.criadoEm)).length,
+  }), [interacoesUsuario, meusClientes])
+
+  const pctMeta = metaVendas > 0 ? Math.min(100, Math.round((fatMes / metaVendas) * 100)) : 0
+  const comissaoRate = isGerente ? 0.005 : 0.01
+  const comissao = fatMes * comissaoRate
+  const metaComissao = metaVendas * comissaoRate
+
+  const [missoesAtivas, setMissoesAtivas] = useState<Missao[]>([])
+
+  useEffect(() => {
+    authFetch(`${BOT_URL}/api/missoes?status=em_andamento`)
+      .then(r => r.json())
+      .then(r => setMissoesAtivas(r.data || []))
+      .catch(() => {})
+  }, [])
+
+  const visitasMissao = tarefas.filter(t => t.missaoId && missoesAtivas.some(m => m.id === t.missaoId)).length
+
+  const dica = useMemo(() => {
+    const inativos = meusClientes.filter(c => (c.diasInativo || 0) > 30 && c.etapa !== 'perdido').length
+    const amostrasPendentes = amostras.length
+    if (inativos > 0) return `Você tem ${inativos} cliente(s) inativo(s) há mais de 30 dias. Que tal uma rodada de reaquecimento?`
+    if (amostrasPendentes > 0) return `${amostrasPendentes} amostra(s) estão em andamento. Acompanhe o teste para acelerar a conversão.`
+    return 'Bom ritmo! Aproveite para qualificar novos leads e enviar propostas personalizadas.'
+  }, [meusClientes, amostras])
+
+  // ─── Detalhamento por vendedor (modal) ───────────────────────────────────────
+  type DetailKey = 'faturamento' | 'comissao' | 'visitas' | 'propostas' | 'novos' | 'conversao' | 'visitasHoje' | 'missoes' | 'visitasMissao'
+  const [detailOpen, setDetailOpen] = useState<DetailKey | null>(null)
+
+  const vendedoresAtivos = useMemo(() => vendedores.filter(v => v.ativo && v.cargo !== 'gerente'), [vendedores])
+
+  const detailData = useMemo(() => {
+    if (!detailOpen || !isGerente) return []
+    return vendedoresAtivos.map(v => {
+      const vc = clientes.filter(c => c.vendedorId === v.id)
+      const vp = pedidos.filter(p => p.vendedorId === v.id)
+      const vt = tarefas.filter(t => t.vendedorId === v.id)
+      let valor = 0
+      let label = ''
+      switch (detailOpen) {
+        case 'faturamento':
+          valor = vp.filter(p => p.status === 'confirmado' && inRange(p.dataCriacao)).reduce((s, p) => s + p.totalValor, 0)
+          label = fmtBRL(valor)
+          break
+        case 'comissao':
+          valor = vp.filter(p => p.status === 'confirmado' && inRange(p.dataCriacao)).reduce((s, p) => s + p.totalValor, 0) * 0.01
+          label = fmtBRL(valor)
+          break
+        case 'visitas':
+          valor = vt.filter(t => (t.tipo === 'reuniao' || t.tipo === 'visita') && t.status === 'concluida' && inRange(t.concluidaEm || t.data)).length
+          label = String(valor)
+          break
+        case 'propostas':
+          valor = vc.filter(c => ['proposta', 'negociacao'].includes(c.etapa) && inRange(c.dataEntradaEtapa)).length
+            + vp.filter(p => (p.status === 'rascunho' || p.status === 'enviado') && inRange(p.dataCriacao)).length
+          label = String(valor)
+          break
+        case 'novos':
+          valor = vc.filter(c => inRange(c.dataEntradaEtapa)).length
+          label = String(valor)
+          break
+        case 'conversao': {
+          const atv = vc.filter(c => c.etapa !== 'perdido')
+          const conv = atv.filter(c => c.etapa === 'follow_up').length
+          valor = atv.length > 0 ? (conv / atv.length) * 100 : 0
+          label = `${valor.toFixed(0)}%`
+          break
+        }
+        case 'visitasHoje':
+          valor = vt.filter(t => (t.tipo === 'reuniao' || t.tipo === 'visita') && t.status === 'pendente' && isHoje(t.data)).length
+          label = String(valor)
+          break
+        case 'visitasMissao':
+          valor = vt.filter(t => t.missaoId && missoesAtivas.some(m => m.id === t.missaoId)).length
+          label = String(valor)
+          break
+        default:
+          break
+      }
+      return { nome: v.nome, valor, label }
+    }).sort((a, b) => b.valor - a.valor)
+  }, [detailOpen, isGerente, vendedoresAtivos, clientes, pedidos, tarefas, missoesAtivas, periodoInicio, periodoFim])
+
+  // ─── Relatório IA ──────────────────────────────────────────────────────────
+  const [relatorioIA, setRelatorioIA] = useState<string | null>(null)
+  const [relatorioLoading, setRelatorioLoading] = useState(false)
+  const [relatorioOpen, setRelatorioOpen] = useState(false)
+
+  const gerarRelatorioIA = async () => {
+    setRelatorioLoading(true)
+    setRelatorioOpen(true)
+    setRelatorioIA(null)
+    const periodoLabel = periodoPreset === 'hoje' ? 'diário' : periodoPreset === 'semana' ? 'semanal' : periodoPreset === 'mes' ? 'mensal' : `de ${periodoInicio} a ${periodoFim}`
+    const kpis = [
+      `Período: ${periodoLabel} (${new Date(periodoInicio).toLocaleDateString('pt-BR')} a ${new Date(periodoFim).toLocaleDateString('pt-BR')})`,
+      `Cargo: ${isGerente ? 'Gerente' : 'Vendedor'}`,
+      `Faturamento: ${fmtBRL(fatMes)} (meta ${fmtBRL(metaVendas)}, ${pctMeta}%)`,
+      `Comissão estimada: ${fmtBRL(comissao)}`,
+      `Visitas realizadas: ${visitasMes}`,
+      `Propostas enviadas: ${propostasMes}`,
+      `Novos clientes: ${novosClientesMes} (meta ${metaLeads})`,
+      `Taxa de conversão: ${taxaConversao.toFixed(1)}% (meta ${metaConversao}%)`,
+      `Próximas visitas hoje: ${visitasHoje.length}`,
+      `Tarefas pendentes: ${tarefasPendentes.length}`,
+      `Missões em andamento: ${missoesAtivas.length}`,
+      `Visitas de missão: ${visitasMissao}`,
+    ]
+    if (isGerente && ranking.length > 0) {
+      kpis.push(`Ranking equipe: ${ranking.map((v, i) => `${i + 1}º ${v.nome} ${fmtBRL(v.valor)}`).join(', ')}`)
+    }
+    if (isGerente && tempoTelaData.length > 0) {
+      kpis.push(`Tempo de tela CRM: ${tempoTelaData.map(d => `${d.nome}: ${Math.floor(d.totalSegundos / 3600)}h${String(Math.floor((d.totalSegundos % 3600) / 60)).padStart(2, '0')}m`).join(', ')}`)
+    }
+    if (isGerente && academiaData.some(d => d.treinos > 0)) {
+      kpis.push(`Academia de vendas: ${academiaData.filter(d => d.treinos > 0).map(d => `${d.nome}: ${d.treinos} treinos, ${d.minutos}min, nota ${d.notaMedia.toFixed(1)}`).join(', ')}`)
+    }
+    const funil_str = funil.map(f => `${f.label}: ${f.qtd} clientes (${fmtBRL(f.valor)})`).join(', ')
+    kpis.push(`Funil: ${funil_str}`)
+
+    const systemPrompt = `Você é um consultor comercial sênior especialista em gestão de vendas B2B de alimentos e ingredientes industriais (Arena Wolf / Grupo Wolf).
+Gere um relatório ${periodoLabel} crítico e estratégico baseado nos KPIs fornecidos.
+O relatório deve conter:
+1. **Resumo executivo** (2-3 frases diretas)
+2. **Pontos positivos** — o que está funcionando
+3. **Pontos de atenção** — riscos, gargalos, indicadores abaixo da meta
+4. **Recomendações práticas** — ações concretas para melhorar resultados no próximo período
+5. **Nota geral** — de 0 a 10 com justificativa
+
+Seja direto, use dados concretos, não invente números. Use formatação Markdown.`
+
+    try {
+      const resp = await callAI(
+        [{ role: 'user', content: `Dados do período:\n${kpis.join('\n')}` }],
+        systemPrompt
+      )
+      setRelatorioIA(resp)
+    } catch (err: any) {
+      setRelatorioIA(`❌ Erro ao gerar relatório: ${err?.message || 'Tente novamente.'}`)
+    } finally {
+      setRelatorioLoading(false)
+    }
+  }
+
+  const detailTitles: Record<DetailKey, string> = {
+    faturamento: 'Faturamento do mês',
+    comissao: 'Comissão estimada',
+    visitas: 'Visitas realizadas',
+    propostas: 'Propostas enviadas',
+    novos: 'Novos clientes',
+    conversao: 'Conversão',
+    visitasHoje: 'Próximas visitas hoje',
+    missoes: 'Missões em andamento',
+    visitasMissao: 'Visitas de missão',
+  }
+
+  return (
+    <div className="min-h-screen bg-white p-4 md:p-6 space-y-6">
+      {/* ── Modal detalhamento por vendedor ── */}
+      {detailOpen && isGerente && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setDetailOpen(null)}>
+          <div className="bg-white rounded-2xl shadow-xl border border-gray-200 w-full max-w-md mx-4 max-h-[70vh] overflow-hidden" onClick={e => e.stopPropagation()}>
+            <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+              <h3 className="font-bold text-gray-900">{detailTitles[detailOpen]}</h3>
+              <button onClick={() => setDetailOpen(null)} className="text-gray-400 hover:text-gray-600 text-xl leading-none">&times;</button>
+            </div>
+            <div className="overflow-y-auto max-h-[55vh] divide-y divide-gray-50">
+              {detailData.length === 0 ? (
+                <p className="p-5 text-sm text-gray-400 text-center">Sem dados para exibir.</p>
+              ) : (
+                detailData.map((d, i) => (
+                  <div key={i} className="px-5 py-3 flex items-center justify-between hover:bg-gray-50">
+                    <div className="flex items-center gap-3">
+                      <span className="w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-bold flex items-center justify-center">{i + 1}</span>
+                      <span className="text-sm font-medium text-gray-800">{d.nome}</span>
+                    </div>
+                    <span className="text-sm font-bold text-gray-900">{d.label}</span>
+                  </div>
+                ))
+              )}
+            </div>
+            <div className="px-5 py-3 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
+              <span className="text-xs font-medium text-gray-500">Total equipe</span>
+              <span className="text-sm font-bold text-gray-900">
+                {detailOpen === 'faturamento' || detailOpen === 'comissao'
+                  ? fmtBRL(detailData.reduce((s, d) => s + d.valor, 0))
+                  : detailOpen === 'conversao'
+                    ? `${detailData.length > 0 ? (detailData.reduce((s, d) => s + d.valor, 0) / detailData.length).toFixed(0) : 0}%`
+                    : detailData.reduce((s, d) => s + d.valor, 0)
+                }
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Modal Relatório IA ── */}
+      {relatorioOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setRelatorioOpen(false)}>
+          <div className="bg-white rounded-2xl shadow-xl border border-gray-200 w-full max-w-2xl mx-4 max-h-[85vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
+            <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
+              <div className="flex items-center gap-2">
+                <ArrowTrendingUpIcon className="h-5 w-5 text-violet-600" />
+                <h3 className="font-bold text-gray-900">Relatório IA — {periodoPreset === 'hoje' ? 'Diário' : periodoPreset === 'semana' ? 'Semanal' : periodoPreset === 'mes' ? 'Mensal' : 'Personalizado'}</h3>
+              </div>
+              <div className="flex items-center gap-2">
+                {relatorioIA && (
+                  <button
+                    onClick={() => { navigator.clipboard.writeText(relatorioIA) }}
+                    className="px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
+                  >
+                    📋 Copiar
+                  </button>
+                )}
+                <button onClick={() => setRelatorioOpen(false)} className="text-gray-400 hover:text-gray-600 text-xl leading-none">&times;</button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-y-auto px-6 py-5">
+              {relatorioLoading ? (
+                <div className="flex flex-col items-center justify-center py-16 gap-3">
+                  <div className="w-8 h-8 border-3 border-violet-200 border-t-violet-600 rounded-full animate-spin" />
+                  <p className="text-sm text-gray-500">Analisando KPIs e gerando relatório...</p>
+                </div>
+              ) : relatorioIA ? (
+                <div className="prose prose-sm max-w-none text-gray-800 [&_h1]:text-lg [&_h1]:font-bold [&_h1]:mt-4 [&_h1]:mb-2 [&_h2]:text-base [&_h2]:font-bold [&_h2]:mt-4 [&_h2]:mb-2 [&_h3]:text-sm [&_h3]:font-bold [&_h3]:mt-3 [&_h3]:mb-1 [&_p]:text-sm [&_p]:leading-relaxed [&_li]:text-sm [&_strong]:text-gray-900 [&_ul]:space-y-1 [&_ol]:space-y-1"
+                  dangerouslySetInnerHTML={{ __html: relatorioIA
+                    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+                    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+                    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                    .replace(/^- (.+)$/gm, '<li>$1</li>')
+                    .replace(/^(\d+)\. (.+)$/gm, '<li>$1. $2</li>')
+                    .replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`)
+                    .replace(/\n{2,}/g, '</p><p>')
+                    .replace(/\n/g, '<br/>')
+                    .replace(/^/, '<p>')
+                    .replace(/$/, '</p>')
+                  }}
+                />
+              ) : null}
+            </div>
+            <div className="px-6 py-3 border-t border-gray-100 bg-gray-50 flex items-center justify-between flex-shrink-0">
+              <span className="text-[10px] text-gray-400">Relatório gerado por IA com base nos KPIs do período selecionado</span>
+              <button
+                onClick={gerarRelatorioIA}
+                disabled={relatorioLoading}
+                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-violet-100 text-violet-700 hover:bg-violet-200 transition-colors disabled:opacity-50"
+              >
+                🔄 Regenerar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Bom dia, {loggedUser?.nome?.split(' ')[0] || 'Vendedor'}! 👋</h1>
+            <p className="text-sm text-gray-500 mt-0.5">Aqui está o seu resumo de hoje.</p>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            {(['hoje', 'semana', 'mes'] as PeriodoPreset[]).map(p => (
+              <button key={p} onClick={() => handlePreset(p)}
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${periodoPreset === p ? 'bg-primary-600 text-white border-primary-600' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+                {p === 'hoje' ? 'Hoje' : p === 'semana' ? 'Semana' : 'Mês'}
+              </button>
+            ))}
+            <div className="flex items-center gap-1.5">
+              <CalendarDaysIcon className="h-4 w-4 text-gray-400" />
+              <input type="date" value={periodoInicio} onChange={e => { setPeriodoInicio(e.target.value); setPeriodoPreset('custom') }}
+                className="px-2 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none" />
+              <span className="text-xs text-gray-400">até</span>
+              <input type="date" value={periodoFim} onChange={e => { setPeriodoFim(e.target.value); setPeriodoPreset('custom') }}
+                className="px-2 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none" />
+            </div>
+            <button
+              onClick={gerarRelatorioIA}
+              disabled={relatorioLoading}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-gradient-to-r from-violet-600 to-primary-600 text-white hover:from-violet-700 hover:to-primary-700 transition-all shadow-sm disabled:opacity-60"
+            >
+              <ArrowTrendingUpIcon className="h-4 w-4" />
+              {relatorioLoading ? 'Gerando...' : 'Relatório IA'}
+            </button>
+          </div>
+        </div>
+
+        {/* KPIs */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <MetricCard
+            label="Faturamento do mês"
+            value={fmtBRL(fatMes)}
+            meta={metaVendas}
+            total={fatMes}
+            color="#22C55E"
+            icon={<CurrencyDollarIcon className="h-5 w-5" style={{ color: '#22C55E' }} />}
+            onClick={isGerente ? () => setDetailOpen('faturamento') : undefined}
+          />
+          <MetricCard
+            label="Comissão estimada"
+            value={fmtBRL(comissao)}
+            meta={metaComissao}
+            total={comissao}
+            color="#10B981"
+            icon={<CurrencyDollarIcon className="h-5 w-5" style={{ color: '#10B981' }} />}
+            onClick={isGerente ? () => setDetailOpen('comissao') : undefined}
+          />
+          <MetricCard
+            label="Visitas realizadas"
+            value={String(visitasMes)}
+            meta={45}
+            total={visitasMes}
+            color="#3B82F6"
+            icon={<MapPinIcon className="h-5 w-5" style={{ color: '#3B82F6' }} />}
+            onClick={isGerente ? () => setDetailOpen('visitas') : undefined}
+          />
+          <MetricCard
+            label="Propostas enviadas"
+            value={String(propostasMes)}
+            meta={25}
+            total={propostasMes}
+            color="#A855F7"
+            icon={<ClipboardDocumentCheckIcon className="h-5 w-5" style={{ color: '#A855F7' }} />}
+            onClick={isGerente ? () => setDetailOpen('propostas') : undefined}
+          />
+          <MetricCard
+            label="Novos clientes"
+            value={String(novosClientesMes)}
+            meta={metaLeads}
+            total={novosClientesMes}
+            color="#F59E0B"
+            icon={<UsersIcon className="h-5 w-5" style={{ color: '#F59E0B' }} />}
+            onClick={isGerente ? () => setDetailOpen('novos') : undefined}
+          />
+          <MetricCard
+            label="Conversão"
+            value={`${taxaConversao.toFixed(0)}%`}
+            meta={metaConversao}
+            total={taxaConversao}
+            color="#EF4444"
+            icon={<ChartBarIcon className="h-5 w-5" style={{ color: '#EF4444' }} />}
+            onClick={isGerente ? () => setDetailOpen('conversao') : undefined}
+          />
+          <MetricCard
+            label="Próximas visitas hoje"
+            value={String(visitasHoje.length)}
+            meta={Math.max(visitasHoje.length, 1)}
+            total={visitasHoje.length}
+            color="#14B8A6"
+            icon={<CalendarIcon className="h-5 w-5" style={{ color: '#14B8A6' }} />}
+            onClick={isGerente ? () => setDetailOpen('visitasHoje') : undefined}
+          />
+          <MetricCard
+            label="Missões em andamento"
+            value={String(missoesAtivas.length)}
+            meta={Math.max(missoesAtivas.length, 1)}
+            total={missoesAtivas.length}
+            color="#F97316"
+            icon={<FlagIcon className="h-5 w-5" style={{ color: '#F97316' }} />}
+          />
+          <MetricCard
+            label="Visitas de missão"
+            value={String(visitasMissao)}
+            meta={Math.max(visitasMissao, 1)}
+            total={visitasMissao}
+            color="#8B5CF6"
+            icon={<MapPinIcon className="h-5 w-5" style={{ color: '#8B5CF6' }} />}
+            onClick={isGerente ? () => setDetailOpen('visitasMissao') : undefined}
+          />
+        </div>
+
+        {/* Gerente: Tempo de Tela + Academia de Vendas */}
+        {isGerente && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Tempo de Tela */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <div className="flex items-center gap-2 mb-4">
+                <ComputerDesktopIcon className="h-5 w-5 text-primary-600" />
+                <h2 className="text-lg font-bold text-gray-900">Tempo de tela CRM</h2>
+              </div>
+              {tempoTelaData.length === 0 ? (
+                <p className="text-sm text-gray-400 py-4 text-center">Sem dados de tempo de tela no período.</p>
+              ) : (
+                <div className="space-y-2">
+                  {[...tempoTelaData].sort((a, b) => b.totalSegundos - a.totalSegundos).map((d, i) => {
+                    const horas = Math.floor(d.totalSegundos / 3600)
+                    const mins = Math.floor((d.totalSegundos % 3600) / 60)
+                    const maxSecs = Math.max(...tempoTelaData.map(x => x.totalSegundos), 1)
+                    return (
+                      <div key={i} className="flex items-center gap-3">
+                        <span className="text-sm font-medium text-gray-700 w-28 truncate">{d.nome}</span>
+                        <div className="flex-1 bg-gray-100 rounded-full h-5 overflow-hidden">
+                          <div className="h-5 rounded-full bg-primary-500 flex items-center px-2 transition-all" style={{ width: `${Math.max((d.totalSegundos / maxSecs) * 100, 8)}%` }}>
+                            <span className="text-[10px] font-bold text-white whitespace-nowrap">{horas}h{String(mins).padStart(2, '0')}m</span>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Academia de Vendas */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <div className="flex items-center gap-2 mb-4">
+                <AcademicCapIcon className="h-5 w-5 text-amber-500" />
+                <h2 className="text-lg font-bold text-gray-900">Academia de Vendas</h2>
+              </div>
+              {academiaData.every(d => d.treinos === 0) ? (
+                <p className="text-sm text-gray-400 py-4 text-center">Nenhum treinamento realizado no período.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm text-left">
+                    <thead>
+                      <tr className="text-xs text-gray-500 uppercase border-b border-gray-100">
+                        <th className="py-2 pr-3">Vendedor</th>
+                        <th className="py-2 px-2 text-center">Treinos</th>
+                        <th className="py-2 px-2 text-center">Tempo</th>
+                        <th className="py-2 px-2 text-center">Nota média</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-50">
+                      {[...academiaData].sort((a, b) => b.treinos - a.treinos).map((d, i) => (
+                        <tr key={i} className="hover:bg-gray-50">
+                          <td className="py-2 pr-3 font-medium text-gray-800">{d.nome}</td>
+                          <td className="py-2 px-2 text-center">{d.treinos}</td>
+                          <td className="py-2 px-2 text-center text-gray-600">{d.minutos}min</td>
+                          <td className="py-2 px-2 text-center">
+                            {d.notaMedia > 0 ? (
+                              <span className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold ${d.notaMedia >= 8 ? 'bg-green-100 text-green-700' : d.notaMedia >= 5 ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'}`}>
+                                {d.notaMedia.toFixed(1)}
+                              </span>
+                            ) : <span className="text-gray-300">—</span>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Main content */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* LEFT COLUMN */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Funil de Vendas */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-bold text-gray-900">Funil de Vendas</h2>
+                <span className="text-xs text-gray-500">{new Date().toLocaleDateString('pt-BR', { month: 'long' }).toLowerCase()}</span>
+              </div>
+              <div className="space-y-3">
+                {funil.map((f) => (
+                  <div key={f.stage} className="flex items-center gap-3">
+                    <span className="text-xs font-medium text-gray-600 w-24 text-right">{f.label}</span>
+                    <div className="flex-1 relative">
+                      <div className="w-full bg-gray-100 rounded-full h-8 overflow-hidden">
+                        <div className="h-8 rounded-full flex items-center px-3 transition-all duration-500" style={{ width: `${f.pct}%`, backgroundColor: stageColors[f.stage] || '#6B7280' }}>
+                          <span className="text-xs font-bold text-white drop-shadow">{f.qtd}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-xs font-semibold text-gray-700 w-20 text-right">{fmtBRL(f.valor)}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-sm">
+                <span className="text-gray-500">Total em negociação</span>
+                <span className="font-bold text-gray-900">{fmtBRL(meusClientes.reduce((s, c) => s + (c.valorEstimado || 0), 0))}</span>
+              </div>
+            </div>
+
+            {/* Atividades de hoje */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <h2 className="text-lg font-bold text-gray-900 mb-4">Atividades de hoje</h2>
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                <SmallMetric label="Ligações" value={atividadesHoje.ligacao} meta={18} color="#3B82F6" icon={<PhoneIcon className="h-4 w-4 text-blue-600" />} />
+                <SmallMetric label="WhatsApps" value={atividadesHoje.whatsapp} meta={42} color="#22C55E" icon={<ChatBubbleLeftRightIcon className="h-4 w-4 text-green-600" />} />
+                <SmallMetric label="E-mails" value={atividadesHoje.email} meta={15} color="#8B5CF6" icon={<EnvelopeIcon className="h-4 w-5 text-violet-600" />} />
+                <SmallMetric label="Visitas" value={atividadesHoje.reuniao} meta={6} color="#F59E0B" icon={<MapPinIcon className="h-4 w-4 text-amber-600" />} />
+                <SmallMetric label="Prospecções" value={atividadesHoje.prospeccao} meta={20} color="#14B8A6" icon={<MegaphoneIcon className="h-4 w-4 text-teal-600" />} />
+              </div>
+            </div>
+
+            {/* Amostras em andamento */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <h2 className="text-lg font-bold text-gray-900 mb-4">Amostras em andamento</h2>
+              {amostras.length === 0 ? (
+                <p className="text-sm text-gray-400">Nenhuma amostra em andamento.</p>
+              ) : (
+                <div className="space-y-2">
+                  {amostras.map(c => (
+                    <div key={c.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                      <div className="flex items-center gap-3">
+                        <BuildingStorefrontIcon className="h-4 w-4 text-gray-500" />
+                        <div>
+                          <p className="text-sm font-semibold text-gray-900">{c.razaoSocial}</p>
+                          <p className="text-xs text-gray-500">{c.statusAmostra?.replace('_', ' ')}</p>
+                        </div>
+                      </div>
+                      <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700 font-medium">Amostra</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Últimas atualizações */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <h2 className="text-lg font-bold text-gray-900 mb-4">Últimas atualizações</h2>
+              {atualizacoes.length === 0 ? (
+                <p className="text-sm text-gray-400">Nenhuma atualização recente.</p>
+              ) : (
+                <div className="space-y-3">
+                  {atualizacoes.map(a => (
+                    <div key={a.id} className="flex items-start gap-3">
+                      <div className="p-1.5 bg-primary-50 rounded-lg">
+                        <ArrowTrendingUpIcon className="h-4 w-4 text-primary-600" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm text-gray-800">{a.descricao}</p>
+                        <p className="text-xs text-gray-400">{ago(a.timestamp)} atrás</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN */}
+          <div className="space-y-6">
+            {/* Agenda de hoje + Roteiro */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2"><CalendarIcon className="h-5 w-5 text-primary-600" /> Agenda de hoje</h2>
+                <span className="text-xs px-2 py-1 bg-gray-100 rounded-full text-gray-600">{visitasHoje.length} visitas</span>
+              </div>
+              {tarefasHoje.length === 0 ? (
+                <p className="text-sm text-gray-400">Nenhuma atividade agendada para hoje.</p>
+              ) : (
+                <div className="space-y-3 mb-4">
+                  {tarefasHoje.map(t => {
+                    const cli = clientes.find(c => c.id === t.clienteId)
+                    return (
+                      <div key={t.id} className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
+                        <div className="text-center min-w-[3.5rem]">
+                          <p className="text-sm font-bold text-gray-900">{t.hora || '--:--'}</p>
+                          <p className="text-[10px] text-gray-400">{cli?.enderecoCidade || ''}</p>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-semibold text-gray-900 truncate">{cli?.razaoSocial || t.titulo}</p>
+                          <p className="text-xs text-gray-500 truncate">{t.titulo}</p>
+                        </div>
+                        {t.status === 'concluida' ? (
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-green-100 text-green-700">Confirmada</span>
+                        ) : (
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Pendente</span>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+              <div className="pt-4 border-t border-gray-100">
+                <h3 className="text-sm font-bold text-gray-700 mb-2 flex items-center gap-1"><MapPinIcon className="h-4 w-4 text-gray-500" /> Roteiro do dia</h3>
+                {visitasHoje.length === 0 ? (
+                  <p className="text-xs text-gray-400">Sem roteiro para hoje.</p>
+                ) : (
+                  <ol className="space-y-2">
+                    {visitasHoje.map((t, i) => {
+                      const cli = clientes.find(c => c.id === t.clienteId)
+                      return (
+                        <li key={t.id} className="flex items-center gap-2 text-xs text-gray-600">
+                          <span className="w-5 h-5 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-[10px] font-bold">{i + 1}</span>
+                          <span className="truncate">{cli?.razaoSocial} — {cli?.endereco || cli?.enderecoCidade || 'Endereço não informado'}</span>
+                        </li>
+                      )
+                    })}
+                  </ol>
+                )}
+                <button className="mt-3 text-xs text-primary-600 font-medium hover:underline">Ver mapa completo</button>
+              </div>
+            </div>
+
+            {/* Tarefas pendentes */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <h2 className="text-lg font-bold text-gray-900 mb-4">Tarefas pendentes</h2>
+              {tarefasPendentes.length === 0 ? (
+                <p className="text-sm text-gray-400">Tudo certo! Sem tarefas pendentes.</p>
+              ) : (
+                <div className="space-y-2">
+                  {tarefasPendentes.slice(0, 6).map(t => {
+                    const cli = clientes.find(c => c.id === t.clienteId)
+                    const prioridadeCor = t.prioridade === 'alta' ? 'text-red-600' : t.prioridade === 'media' ? 'text-amber-600' : 'text-green-600'
+                    return (
+                      <div key={t.id} className="flex items-start gap-2 p-2 hover:bg-gray-50 rounded-lg">
+                        <ExclamationCircleIcon className={`h-4 w-4 mt-0.5 ${prioridadeCor}`} />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm text-gray-800 truncate">{t.titulo}</p>
+                          <p className="text-xs text-gray-400">{cli?.razaoSocial} · {t.data ? new Date(t.data).toLocaleDateString('pt-BR') : ''}</p>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Ranking da equipe */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><TrophyIcon className="h-5 w-5 text-yellow-500" /> Ranking da equipe</h2>
+              {ranking.length === 0 ? (
+                <p className="text-sm text-gray-400">Sem faturamento no mês.</p>
+              ) : (
+                <div className="space-y-3">
+                  {ranking.map((v, i) => (
+                    <div key={v.id} className="flex items-center gap-3">
+                      <span className="text-lg font-bold w-6 text-center">{i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉'}</span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-sm font-semibold text-gray-900 truncate">{v.nome}</span>
+                          <span className="text-sm font-bold text-green-600">{fmtBRL(v.valor)}</span>
+                        </div>
+                        <div className="w-full bg-gray-100 rounded-full h-2">
+                          <div className="h-2 rounded-full bg-green-500" style={{ width: `${ranking[0].valor > 0 ? (v.valor / ranking[0].valor) * 100 : 0}%` }} />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Oportunidades da semana */}
+            <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
+              <h2 className="text-lg font-bold text-gray-900 mb-4">Oportunidades da semana</h2>
+              {oportunidades.length === 0 ? (
+                <p className="text-sm text-gray-400">Nenhuma oportunidade recente.</p>
+              ) : (
+                <div className="space-y-2">
+                  {oportunidades.map(c => (
+                    <div key={c.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                      <div>
+                        <p className="text-sm font-semibold text-gray-900">{c.razaoSocial}</p>
+                        <p className="text-xs text-gray-500">{stageLabels[c.etapa] || c.etapa}</p>
+                      </div>
+                      <span className="text-sm font-bold text-green-600">{fmtBRL(c.valorEstimado || 0)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom: Meta + Dicas */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6 flex items-center gap-6">
+            <div className="relative w-24 h-24 flex-shrink-0">
+              <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                <path className="text-gray-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="3" />
+                <path className="text-green-500" strokeDasharray={`${pctMeta}, 100`} d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="3" />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-lg font-bold text-gray-900">{pctMeta}%</span>
+              </div>
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Meta do mês</p>
+              <p className="text-xl font-bold text-gray-900">{fmtBRL(fatMes)} <span className="text-sm font-normal text-gray-500">de {fmtBRL(metaVendas)}</span></p>
+              <p className="text-xs text-gray-400 mt-1">Faltam {fmtBRL(Math.max(0, metaVendas - fatMes))} para bater a meta.</p>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-br from-primary-500 to-primary-700 rounded-apple shadow-lg p-6 text-white">
+            <div className="flex items-center gap-2 mb-2">
+              <ArrowTrendingUpIcon className="h-5 w-5" />
+              <h3 className="font-bold text-lg">Dicas de IA para você</h3>
+            </div>
+            <p className="text-sm text-primary-50 leading-relaxed">{dica}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

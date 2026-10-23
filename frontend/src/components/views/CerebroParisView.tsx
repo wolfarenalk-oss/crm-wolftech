@@ -63,7 +63,7 @@ const mockDashboard: DashboardExecutivo = {
     },
     {
       id: '3',
-      nome: 'Pedidos no Mês',
+      nome: 'Propostas no Mês',
       valor: 342,
       meta: 350,
       variacaoPercentual: 8.7,
@@ -74,7 +74,7 @@ const mockDashboard: DashboardExecutivo = {
     },
     {
       id: '4',
-      nome: 'Taxa de Entrega',
+      nome: 'SLA de Implantação',
       valor: '94.2%',
       meta: 95,
       variacaoPercentual: 1.8,
@@ -85,8 +85,8 @@ const mockDashboard: DashboardExecutivo = {
     },
     {
       id: '5',
-      nome: 'Eficiência Produção',
-      valor: '87.3%',
+      nome: 'Uptime SaaS',
+      valor: '99.8%',
       meta: 85,
       variacaoPercentual: 3.2,
       tendencia: 'alta',
@@ -109,12 +109,12 @@ const mockDashboard: DashboardExecutivo = {
   alertasInteligentes: [
     {
       id: '1',
-      titulo: 'Estoque Crítico - MP-004',
-      descricao: 'Matéria-prima MP-004 com estoque abaixo do mínimo. Risco de parada produção em 3 dias.',
+      titulo: 'Demos vencendo — 5 contas',
+      descricao: '5 clientes em Demo/Piloto há 40+ dias sem resultado registrado. Risco de perda da receita.',
       severidade: 'critica',
-      modulo: 'logistica',
-      dadosRelacionados: { produto: 'MP-004', estoqueAtual: 150, estoqueMinimo: 500 },
-      acoesSugeridas: ['Solicitar compra urgente', 'Verificar fornecedores alternativos'],
+      modulo: 'crm',
+      dadosRelacionados: { etapa: 'demo', contas: 5, diasLimite: 45 },
+      acoesSugeridas: ['Acionar follow-up imediato', 'Oferecer extensão de piloto'],
       criadoEm: '2026-05-25T14:30:00Z',
       lido: false
     },
@@ -131,12 +131,12 @@ const mockDashboard: DashboardExecutivo = {
     },
     {
       id: '3',
-      titulo: 'OEE Linha 2 Abaixo',
-      descricao: 'Eficiência da linha 2 caiu 15% nas últimas 24h',
+      titulo: 'Churn SaaS acima do alvo',
+      descricao: '2 contas cancelaram assinatura nas últimas 24h. Motivo preliminar: adesão baixa do time.',
       severidade: 'media',
-      modulo: 'producao',
-      dadosRelacionados: { linha: 'Linha 2', oeeAtual: 72, oeeHistorico: 85 },
-      acoesSugeridas: ['Verificar manutenção', 'Analisar qualidade'],
+      modulo: 'crm',
+      dadosRelacionados: { churnAtual: 4.2, churnMeta: 2.5 },
+      acoesSugeridas: ['Revisar onboarding', 'Contato do CS com contas em risco'],
       criadoEm: '2026-05-25T12:00:00Z',
       lido: true
     }
@@ -144,7 +144,7 @@ const mockDashboard: DashboardExecutivo = {
   previsoes: [
     {
       id: '1',
-      titulo: 'Demanda Próximo Trimestre',
+      titulo: 'Receita Recorrente Próximo Trimestre',
       periodo: '2026 Q3',
       valorPrevisto: 8500000,
       confianca: 87,
@@ -167,7 +167,7 @@ const mockDashboard: DashboardExecutivo = {
     {
       id: '1',
       titulo: 'Oportunidade Cross-selling',
-      descricao: 'IA identificou 23 clientes com alto potencial para compra de produtos complementares',
+      descricao: 'IA identificou 23 clientes com alto potencial para contratação de serviços complementares',
       impacto: 'alto',
       esforco: 'medio',
       modulo: 'crm',
@@ -179,15 +179,15 @@ const mockDashboard: DashboardExecutivo = {
     },
     {
       id: '2',
-      titulo: 'Otimização Rota Entrega',
-      descricao: 'Nova rota pode reduzir custos de frete em 12% e tempo em 18%',
+      titulo: 'Automação de Follow-up',
+      descricao: 'Cadência automática pode recuperar 18% dos leads frios da base',
       impacto: 'transformador',
-      esforco: 'alto',
-      modulo: 'logistica',
-      contexto: 'Análise de padrões de entrega e tráfego',
+      esforco: 'medio',
+      modulo: 'crm',
+      contexto: 'Análise de tempo de resposta e cadências do funil',
       acoes: [
-        { id: '1', descricao: 'Simular nova rota', tipo: 'analise', prioridade: 1 },
-        { id: '2', descricao: 'Implementar mudança', tipo: 'automacao', prioridade: 2 }
+        { id: '1', descricao: 'Simular cadência na base fria', tipo: 'analise', prioridade: 1 },
+        { id: '2', descricao: 'Ativar automação', tipo: 'automacao', prioridade: 2 }
       ]
     }
   ],
@@ -218,8 +218,8 @@ const mockDashboard: DashboardExecutivo = {
       modulo: 'logistica',
       status: 'critico',
       kpisChave: [
-        { nome: 'Entregas', valor: '94.2%' },
-        { nome: 'Estoque', valor: '87.3%' }
+        { nome: 'Projetos ativos', valor: 12 },
+        { nome: 'Backlog', valor: '8 itens' }
       ],
       tarefasPendentes: 12,
       alertasAtivos: 3,
@@ -229,8 +229,8 @@ const mockDashboard: DashboardExecutivo = {
       modulo: 'producao',
       status: 'normal',
       kpisChave: [
-        { nome: 'Eficiência', valor: '87.3%' },
-        { nome: 'Qualidade', valor: '98.1%' }
+        { nome: 'Uptime', valor: '99.8%' },
+        { nome: 'SLA suporte', valor: '96.1%' }
       ],
       tarefasPendentes: 6,
       alertasAtivos: 1,
@@ -240,7 +240,7 @@ const mockDashboard: DashboardExecutivo = {
       modulo: 'rh',
       status: 'atencao',
       kpisChave: [
-        { nome: 'Funcionários', valor: 142 },
+        { nome: 'Colaboradores', valor: 14 },
         { nome: 'Satisfação', valor: '8.2/10' }
       ],
       tarefasPendentes: 4,

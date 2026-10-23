@@ -175,7 +175,7 @@ export default function TabelaPrecosView({ loggedUser, showToast }: Props) {
                 </div>
                 <div>
                   <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
-                    Frete CIF {editando && <span className="text-primary-600">(R$/kg)</span>}
+                    Modalidade {editando && <span className="text-primary-600">(R$/un)</span>}
                   </p>
                   <div className="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-1">
                     {params.fretes.map((f, i) => (

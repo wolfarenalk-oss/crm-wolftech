@@ -165,7 +165,7 @@ export default function AcademiaCandidatoView() {
     const perfil = perfis.find(p => p.id === perfilId)
     const instrucoesModulo = modulo?.promptInstrucoes ? `INSTRUÇÕES ESPECÍFICAS DESTE MÓDULO:\n${modulo.promptInstrucoes}\n` : ''
     const instrucoesPerfil = perfil?.promptInstrucoes ? `INSTRUÇÕES ESPECÍFICAS DESTE PERFIL:\n${perfil.promptInstrucoes}\n` : ''
-    return `Você é um CLIENTE em um roleplay de avaliação de vendas para candidatos a vendedor da Arena Wolf, distribuidora de alimentos premium.
+    return `Você é um CLIENTE em um roleplay de avaliação de vendas para candidatos a vendedor da Arena Wolf, grupo de tecnologia e serviços digitais.
 
 PERSONAGEM: ${perfil?.nome} (${perfil?.negocio})
 PERFIL: ${perfil?.estilo}

@@ -151,7 +151,7 @@ async function buildWhatsAppContext(session: UserSession): Promise<string> {
   lines.push('')
   lines.push('REGRAS DE EXECUCAO:')
   lines.push('- Para CADASTRAR CLIENTE: campos OBRIGATORIOS (mesma regra do CRM): razaoSocial, contatoNome, contatoTelefone, cnpj OU cpf, endereco. Se faltar qualquer um, PERGUNTE antes de chamar createCliente — a funcao recusa campos faltando ou CNPJ/CPF invalido. Se o vendedor enviar FOTO/DOCUMENTO (ex.: cartao CNPJ), extraia todos os campos legiveis da imagem e use-os como dados informados — pergunte so o que realmente nao estiver visivel.')
-  lines.push('- Para CRIAR PEDIDO: primeiro use searchClientes para achar o cliente. Depois use listarProdutos para ver o catalogo. Pergunte: (1) tipo do pedido (venda ou bonificacao/amostra), (2) forma de pagamento (A vista, 7 dias, 14 dias, 21 dias, 28 dias, 30 dias, 45 dias ou 60 dias), (3) tipo de frete (CIF ou FOB), (4) quais produtos e quantidades em KG, (5) para VENDA, o preco unitario de cada item se nao informado (bonificacao/amostra usa preco 0). Use createPedido com TODOS esses campos.')
+  lines.push('- Para CRIAR PROPOSTA: primeiro use searchClientes para achar o cliente. Depois use listarProdutos para ver o catalogo de servicos. Pergunte: (1) tipo (venda ou demo), (2) forma de pagamento (A vista, 7 dias, 14 dias, 21 dias, 28 dias, 30 dias, 45 dias ou 60 dias), (3) modalidade de entrega (remoto ou com implantacao), (4) quais servicos e quantidades, (5) para VENDA, o preco unitario de cada item se nao informado (demo usa preco 0). Use createPedido com TODOS esses campos.')
   lines.push('- Para ENVIAR WHATSAPP/EMAIL: primeiro busque o cliente com searchClientes, depois use sendWhatsApp ou sendEmail. SEMPRE confirme a mensagem com o usuario antes de enviar.')
   lines.push('- Para CONSULTAR um cliente (detalhes do card, pedidos/negocios, tarefas, notas, interacoes): chame searchClientes com o nome informado e DEPOIS getClienteDetalhes com o ID encontrado. NAO peca CNPJ nem "nome mais exato" antes de tentar a busca — so pergunte se a busca retornar varios clientes parecidos ou nenhum resultado.')
   lines.push('- Para MOVER CLIENTE NO FUNIL: use moverClienteEtapa (somente gerente).')
@@ -288,7 +288,7 @@ export async function handleAIChat(senderNumber: string, session: UserSession, t
     // "Afirmação de ação concluída" precisa de um objeto do CRM por perto —
     // senão frases como "Fui criada pelo Rogerio" disparam falso-positivo.
     const ACTION_VERB = 'criad|cadastrad|enviad|registrad|conclu[íi]d|remarcad|atualizad|agendad|completad|criei|cadastrei|enviei|registrei|agendei|remarquei|conclui'
-    const CRM_OBJECT = 'pedido|cliente|tarefa|proposta|amostra|nota|intera[çc][aã]o|mensagem|documento|relat[óo]rio|venda|bonifica[çc][aã]o|miss[aã]o|produto'
+    const CRM_OBJECT = 'pedido|cliente|tarefa|proposta|amostra|demo|nota|intera[çc][aã]o|mensagem|documento|relat[óo]rio|venda|bonifica[çc][aã]o|miss[aã]o|produto'
     const ACTION_CLAIM = new RegExp(
       `(${CRM_OBJECT})[^.?!\\n]{0,45}(${ACTION_VERB})` +
       `|(${ACTION_VERB})[^.?!\\n]{0,45}(${CRM_OBJECT})` +

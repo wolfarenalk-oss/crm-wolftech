@@ -165,7 +165,7 @@ export default function FunilModals({
         }
         if (propostaItens.length > 0) extrasNovoCiclo.produtosInteresse = propostaItens.map(i => i.nomeProduto)
         const notasParts: string[] = ['🔄 Novo ciclo de vendas iniciado']
-        if (propostaFrete) notasParts.push(`Frete: ${propostaFrete}`)
+        if (propostaFrete) notasParts.push(`Modalidade: ${propostaFrete === 'CIF' ? 'Com implantação' : 'Remoto'}`)
         if (propostaPagamento && propostaPagamento !== DEFAULT_PAYMENT_TERM) notasParts.push(`Pagamento: ${propostaPagamento}`)
         if (propostaObs.trim()) notasParts.push(propostaObs.trim())
         extrasNovoCiclo.notas = notasParts.join(' | ')
@@ -212,7 +212,7 @@ export default function FunilModals({
         const extras: Partial<Cliente> = { valorProposta: valorFinal }
         if (propostaItens.length > 0) extras.produtosInteresse = propostaItens.map(i => i.nomeProduto)
         const notasParts: string[] = []
-        if (propostaFrete) notasParts.push(`Frete: ${propostaFrete}`)
+        if (propostaFrete) notasParts.push(`Modalidade: ${propostaFrete === 'CIF' ? 'Com implantação' : 'Remoto'}`)
         if (propostaPagamento && propostaPagamento !== DEFAULT_PAYMENT_TERM) notasParts.push(`Pagamento: ${propostaPagamento}`)
         if (propostaObs.trim()) notasParts.push(propostaObs.trim())
         if (notasParts.length > 0) extras.notas = notasParts.join(' | ')
@@ -366,10 +366,10 @@ export default function FunilModals({
                     <input type="date" value={modalAmostraData} onChange={e => setModalAmostraData(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-gray-600 mb-1">Tipo de Frete</p>
+                    <p className="text-xs font-medium text-gray-600 mb-1">Modalidade</p>
                     <div className="flex gap-2">
-                      <button onClick={() => setPedidoFrete('CIF')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${pedidoFrete === 'CIF' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>📦 CIF (Entrega)</button>
-                      <button onClick={() => setPedidoFrete('FOB')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${pedidoFrete === 'FOB' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>🏭 FOB (Retirada)</button>
+                      <button onClick={() => setPedidoFrete('CIF')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${pedidoFrete === 'CIF' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>🏢 Com implantação</button>
+                      <button onClick={() => setPedidoFrete('FOB')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${pedidoFrete === 'FOB' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>💻 Remoto</button>
                     </div>
                   </div>
                   <input type="text" placeholder="🔍 Buscar produto..." value={pedidoSearch} onChange={e => setPedidoSearch(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
@@ -406,7 +406,7 @@ export default function FunilModals({
                       <p className="text-xs font-semibold text-gray-800 leading-tight">{item.nomeProduto}</p>
                       <div className="flex items-center gap-2 mt-1.5">
                         <span className="text-[10px] text-gray-500 flex-shrink-0">{item.quantidade}x</span>
-                        <span className="text-[10px] text-gray-500">R$ 0,10 /KG</span>
+                        <span className="text-[10px] text-gray-500">R$ 0,10 /un</span>
                       </div>
                       {item.preco > 0 && (
                         <p className="text-[10px] font-bold text-primary-700 mt-1">= R$ {(item.quantidade * item.preco).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
@@ -460,10 +460,10 @@ export default function FunilModals({
                 <div className="p-4 border-b border-gray-100 space-y-3 flex-shrink-0">
                   {/* Frete */}
                   <div>
-                    <p className="text-xs font-medium text-gray-600 mb-1">Tipo de Frete</p>
+                    <p className="text-xs font-medium text-gray-600 mb-1">Modalidade</p>
                     <div className="flex gap-2">
-                      <button onClick={() => setPropostaFrete('CIF')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${propostaFrete === 'CIF' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>📦 CIF (Entrega)</button>
-                      <button onClick={() => setPropostaFrete('FOB')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${propostaFrete === 'FOB' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>🏭 FOB (Retirada)</button>
+                      <button onClick={() => setPropostaFrete('CIF')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${propostaFrete === 'CIF' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>🏢 Com implantação</button>
+                      <button onClick={() => setPropostaFrete('FOB')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${propostaFrete === 'FOB' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>💻 Remoto</button>
                     </div>
                   </div>
                   {/* Pagamento */}
@@ -544,7 +544,7 @@ export default function FunilModals({
                                 placeholder="0,00"
                                 className="flex-1 px-1.5 py-1 border border-gray-300 rounded text-xs text-gray-700 bg-white focus:outline-none focus:ring-1 focus:ring-primary-400"
                               />
-                              <span className="text-[10px] text-gray-400 flex-shrink-0">/KG</span>
+                              <span className="text-[10px] text-gray-400 flex-shrink-0">/un</span>
                             </div>
                           </div>
                           {item.preco > 0 && (
@@ -583,7 +583,7 @@ export default function FunilModals({
                               </p>
                             )}
                             <div className="flex items-center gap-2 mt-1 flex-wrap">
-                              {p.frete && <span className="text-[9px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded-full font-medium">{p.frete}</span>}
+                              {p.frete && <span className="text-[9px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded-full font-medium">{p.frete === 'CIF' ? 'Implantação' : 'Remoto'}</span>}
                               {p.pagamento && <span className="text-[9px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full font-medium truncate max-w-[100px]">{p.pagamento}</span>}
                             </div>
                           </div>

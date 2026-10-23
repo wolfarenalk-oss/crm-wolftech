@@ -2054,7 +2054,7 @@ const TarefasView: React.FC<{
                   value={newTitulo}
                   onChange={(e) => setNewTitulo(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAddTarefa()}
-                  placeholder="Ex: Ligar para João da Panificadora"
+                  placeholder="Ex: Ligar para João da Clínica Vida Plena"
                   autoFocus
                   className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 text-sm"
                 />

@@ -26,7 +26,7 @@ const SocialSearchView: React.FC<{ onAddLead: (nome: string, telefone: string, e
     } else if (searchType === 'facebook') {
       mockResults = [
         { id: 1, nome: 'Distribuidora Alimentos BH', descricao: 'Atacadista. 5.000 curtidas.', endereco: 'Av. Cristiano Machado, 1500 - Cidade Nova, BH - MG', telefone: '(31) 3555-4444', facebook: 'DistribuidoraAlimentosBH', fonte: 'Facebook' },
-        { id: 2, nome: 'Padaria Pão Quente BH', descricao: 'Rede de padarias. 3 unidades.', endereco: 'Rua Curitiba, 800 - Centro, BH - MG', telefone: '(31) 3222-3333', facebook: 'PadariasPaoQuente', fonte: 'Facebook' }
+        { id: 2, nome: 'Academia Fit Prime BH', descricao: 'Rede de academias. 3 unidades.', endereco: 'Rua Curitiba, 800 - Centro, BH - MG', telefone: '(31) 3222-3333', facebook: 'AcademiaFitPrime', fonte: 'Facebook' }
       ]
     } else if (searchType === 'linkedin') {
       mockResults = [

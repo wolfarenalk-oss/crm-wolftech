@@ -8,7 +8,7 @@ import { omieSyncLogistics } from '../../lib/omieApi'
 import CallRecorder from '../CallRecorder'
 
 // Função para abreviar nomes de produtos
-// Resultado: "Comp. Horizonte 200g", "LPI Horizonte 25kg", "Creme Leite 200ml"
+// Resultado: "Wolf CRM", "Automação IA", "Vídeo Inst."
 function abreviarProduto(nome: string): string {
   if (!nome) return ''
 
@@ -25,17 +25,18 @@ function abreviarProduto(nome: string): string {
     [/^LEITE\s+CONDENSADO/i,                           'Leite Cond.'],
     [/^CREME\s+DE\s+LEITE/i,                           'Creme Leite'],
     [/^CREME\s+LEITE/i,                                'Creme Leite'],
-    [/^A[ÇC]A[ÍI]/i,                                   'Açaí'],
-    [/^CHOCOLATE\s+MEIO\s+AMARGO/i,                    'Choc. M.A.'],
-    [/^CHOCOLATE\s+AO\s+LEITE/i,                       'Choc. Leite'],
-    [/^CHOCOLATE/i,                                    'Choc.'],
-    [/^ACHOCOLATADO/i,                                 'Achocol.'],
-    [/^SORVETE/i,                                      'Sorv.'],
-    [/^PICOLÉ|^PICOLE/i,                               'Picolé'],
-    [/^EMULSIFICANTE/i,                                'Emuls.'],
-    [/^ESTABILIZANTE/i,                                'Estab.'],
-    [/^COBERTURA/i,                                    'Cob.'],
-    [/^BASE\s+/i,                                      'Base'],
+    [/^WOLF\s+CRM|^CRM/i,                             'CRM'],
+    [/^SAAS|SISTEMA/i,                                 'SaaS'],
+    [/^AUTOMA[ÇC][ÃA]O/i,                              'Automação'],
+    [/^AGENTE\s+DE\s+IA|IA\s/i,                      'IA'],
+    [/^SOFTWARE/i,                                     'Software'],
+    [/^PACOTE|CONTE[ÚU]DO/i,                           'Conteúdo'],
+    [/^V[ÍI]DEO/i,                                     'Vídeo'],
+    [/^COBERTURA/i,                                    'Cobertura'],
+    [/^COTA|PATROC[ÍI]NIO/i,                           'Patrocínio'],
+    [/^M[ÍI]DIA/i,                                     'Mídia'],
+    [/^ACADEMIA|TREINAMENTO|ONBOARDING/i,              'Academia'],
+    [/^EVENTO|CAMPEONATO/i,                            'Evento'],
   ]
 
   let prefixAbrev = ''
@@ -933,7 +934,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                                 ))}
                                 {historico.length > 2 && <p className="text-[9px] text-purple-600 dark:text-purple-300 text-center">+{historico.length - 2} mais</p>}
                               </div>
-                              {ultima.frete && <p className="text-[9px] text-gray-500 dark:text-gray-400 mt-1">🚚 {ultima.frete}</p>}
+                              {ultima.frete && <p className="text-[9px] text-gray-500 dark:text-gray-400 mt-1">🚚 {ultima.frete === 'CIF' ? 'Implantação' : 'Remoto'}</p>}
                             </div>
                           )
                         })()}

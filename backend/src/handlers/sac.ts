@@ -61,7 +61,7 @@ function statusAmigavel(p: PedidoRow): string {
 }
 
 function formatPedido(p: PedidoRow): string {
-  const valor = p.tipo === 'bonificacao' ? 'amostra/bonificação' : `R$ ${Number(p.total_valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
+  const valor = p.tipo === 'bonificacao' ? 'demo/bonificação' : `R$ ${Number(p.total_valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
   const data = p.data_criacao ? new Date(p.data_criacao).toLocaleDateString('pt-BR') : '-'
   return `• ${p.numero} — ${statusAmigavel(p)} — ${valor} (${data})`
 }

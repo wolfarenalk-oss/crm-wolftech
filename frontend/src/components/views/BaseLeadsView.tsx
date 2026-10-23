@@ -8,11 +8,13 @@ import { PlacesEnrich } from '../PlacesEnrich'
 const BOT_URL = import.meta.env.VITE_BOT_URL || 'http://localhost:3001'
 
 const SEGMENTOS = [
-  { label: '🍦 Sorveterias', cnae: '1053800', desc: 'Fabricação de sorvetes' },
-  { label: '🥛 Laticínios', cnae: '1052000', desc: 'Fabricação de laticínios' },
-  { label: '🏪 Atacado Sorvete', cnae: '4637106', desc: 'Comércio atacadista de sorvetes' },
-  { label: '🏭 Atacado Outros', cnae: '4637199', desc: 'Atacado alimentício - outros' },
-  { label: '🛒 Varejo Alim.', cnae: '4729699', desc: 'Varejo de produtos alimentícios' },
+  { label: '🎮 Recreação & Lazer', cnae: '9329800', desc: 'Lan houses, arenas gamer e espaços de lazer' },
+  { label: '💻 Software sob Encomenda', cnae: '6201501', desc: 'Fábricas de software e agências dev' },
+  { label: '📱 Agências de Publicidade', cnae: '7311400', desc: 'Agências e produtoras de conteúdo' },
+  { label: '🎪 Organização de Eventos', cnae: '8230001', desc: 'Promotoras e produtoras de eventos' },
+  { label: '📚 Treinamento Profissional', cnae: '8599604', desc: 'Escolas de treinamento corporativo' },
+  { label: '🏢 Consultoria Empresarial', cnae: '7020400', desc: 'Consultorias de gestão e negócios' },
+  { label: '🏥 Clínicas e Consultórios', cnae: '8630503', desc: 'Clínicas médicas e odontológicas' },
 ]
 
 const UFS = [
@@ -537,7 +539,7 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
       <div className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">🍦 Base de Leads — Receita Federal</h1>
+            <h1 className="text-xl font-bold text-gray-900">📇 Base de Leads — Receita Federal</h1>
             <p className="text-sm text-gray-500 mt-0.5">
               235.519 empresas ativas do setor alimentício • Filtradas por CNAE
             </p>
@@ -655,9 +657,9 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
         {/* Estado vazio */}
         {!loading && leads.length === 0 && (
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <div className="text-6xl mb-4">🍦</div>
+            <div className="text-6xl mb-4">📇</div>
             <p className="text-lg font-medium text-gray-700">Selecione um segmento ou estado para começar</p>
-            <p className="text-sm text-gray-500 mt-1">Ex: clique em "Sorveterias" e escolha o estado SP</p>
+            <p className="text-sm text-gray-500 mt-1">Ex: clique em um segmento e escolha o estado</p>
           </div>
         )}
 

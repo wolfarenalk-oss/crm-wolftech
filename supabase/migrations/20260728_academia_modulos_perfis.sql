@@ -126,8 +126,8 @@ values
   (0, true, 'Abertura & Conexão', 'Captar atenção nos primeiros 30s e criar rapport', 'Objetivo: o cliente concorda em ouvir a proposta.', '📞', 'Iniciante', ''),
   (1, true, 'Qualificação BANT', 'Descobrir orçamento, autoridade, necessidade e timing', 'Objetivo: entender o perfil completo antes de propor.', '🔍', 'Médio', ''),
   (2, true, 'Objeção: Preço', 'Lidar com "está caro" e "o concorrente é mais barato"', 'Objetivo: reverter objeção de preço e avançar.', '💸', 'Médio', ''),
-  (3, true, 'Objeção: Prazo & Frete', 'Negociar prazos de pagamento e condições CIF/FOB', 'Objetivo: fechar condições logísticas favoráveis.', '🚚', 'Avançado', ''),
-  (4, true, 'Solicitação de Amostra', 'Converter interesse em amostra física com data de retorno', 'Objetivo: cliente aceita receber amostra com prazo de feedback.', '🧪', 'Médio', ''),
+  (3, true, 'Objeção: Prazo & Implantação', 'Negociar prazos de pagamento e modalidade de entrega', 'Objetivo: fechar condições comerciais favoráveis.', '📅', 'Avançado', ''),
+  (4, true, 'Agendamento de Demo', 'Converter interesse em demonstração agendada com follow-up', 'Objetivo: cliente aceita agendar uma demo com data definida.', '💻', 'Médio', ''),
   (5, true, 'Fechamento & Próximo Passo', 'Propor ação concreta sem ser agressivo', 'Objetivo: cliente confirma pedido ou agenda próxima etapa.', '🤝', 'Avançado', ''),
   (6, true, 'Pós-Venda & Fidelização', 'Garantir satisfação e abrir oportunidade de recompra', 'Objetivo: cliente satisfeito e nova compra agendada.', '🌟', 'Médio', ''),
   (7, true, 'Roleplay Livre', 'Simule uma call completa do zero ao fechamento', 'Objetivo: conduzir toda a jornada comercial.', '🎯', 'Avançado', '')
@@ -135,9 +135,9 @@ on conflict do nothing;
 
 insert into perfis_treinamento (ordem, ativo, nome, negocio, emoji, dor, estilo, prompt_instrucoes)
 values
-  (0, true, 'João da Silva', 'Panificadora Estrela', '🥖', 'custo de insumos alto e falta de tempo', 'direto, impaciente, foco total em preço e prazo de entrega', ''),
-  (1, true, 'Carlos Mendes', 'Sorveteria Gelada', '🍦', 'qualidade inconsistente dos fornecedores atuais', 'técnico, detalhista, compara ingredientes e laudos', ''),
-  (2, true, 'Márcio Ferreira', 'Indústria FrioPar', '🏭', 'processo de compra burocrático e múltiplos aprovadores', 'corporativo, frio, pede cotação formal e prazo de entrega garantido', ''),
-  (3, true, 'Ana Lima', 'Confeitaria Premium Belle', '🧁', 'clientes exigentes que pedem produtos especiais', 'sofisticada, exige excelência, pergunta sobre origem e diferenciais', ''),
+  (0, true, 'João da Silva', 'Clínica Vida Plena', '🏥', 'agenda desorganizada e equipe sem CRM', 'direto, impaciente, foco total em resultado e prazo', ''),
+  (1, true, 'Carlos Mendes', 'Agência Nexus Digital', '📱', 'leads entram e esfriam sem follow-up', 'técnico, detalhista, compara ferramentas e integrações', ''),
+  (2, true, 'Márcio Ferreira', 'Rede FrioPar Facilities', '🏢', 'processo de compra burocrático e múltiplos aprovadores', 'corporativo, frio, pede proposta formal e SLA garantido', ''),
+  (3, true, 'Ana Lima', 'Clínica Estética Belle', '💆', 'clientes exigentes que pedem pacotes personalizados', 'sofisticada, exige excelência, pergunta sobre cases e diferenciais', ''),
   (4, true, 'Roberto Costa', 'Restaurante Sabor Mineiro', '🍽️', 'volume alto mas margem apertada', 'negociador nato, sempre pede desconto e prazo maior', '')
 on conflict do nothing;

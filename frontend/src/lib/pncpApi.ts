@@ -155,14 +155,15 @@ export async function buscarResultadoContratacao(params: {
 }
 
 export const PALAVRAS_CHAVE_PADRAO = [
-  'leite em pó',
-  'leite em po',
-  'composto lácteo',
-  'composto lacteo',
-  'café torrado',
-  'cafe torrado',
-  'café moído',
-  'cafe moido',
+  'software',
+  'sistema de gestão',
+  'sistema de gestao',
+  'licenças de software',
+  'licencas de software',
+  'equipamentos de informática',
+  'equipamentos de informatica',
+  'serviços de tecnologia',
+  'servicos de tecnologia',
 ]
 
 export function filtrarPorPalavraChave(

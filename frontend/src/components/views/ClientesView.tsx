@@ -842,7 +842,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
   const handleDownloadModelo = () => {
     // Modelo completo com campos principais incluindo vendedor
     const modelo = 'razaoSocial,nomeFantasia,cnpj,contatoNome,contatoTelefone,contatoCelular,contatoEmail,enderecoRua,enderecoNumero,enderecoBairro,enderecoCidade,enderecoEstado,enderecoCep,whatsapp,website,segmento,valorEstimado,etapa,vendedor,origemLead,notas\n' +
-      '"Padaria Exemplo Ltda","Padaria Exemplo","12.345.678/0001-99","João Silva","(31) 99999-1234","(31) 99999-1234","joao@exemplo.com","Rua das Flores","100","Centro","Belo Horizonte","MG","30100-000","(31) 99999-1234","www.exemplo.com","Alimentício","15000","prospecção","Rafael","Site","Cliente com potencial de grande pedido","Contato preferencial às 14h"\n' +
+      '"Tech Solutions Ltda","Tech Solutions","12.345.678/0001-99","João Silva","(31) 99999-1234","(31) 99999-1234","joao@exemplo.com","Rua das Flores","100","Centro","Belo Horizonte","MG","30100-000","(31) 99999-1234","www.exemplo.com","Tecnologia","15000","prospecção","Rafael","Site","Cliente com potencial de contrato recorrente","Contato preferencial às 14h"\n' +
       '"Mercado Modelo S/A","Mercado Modelo","98.765.432/0001-11","Maria Santos","(31) 98888-5678","(31) 98888-5678","maria@modelo.com","Avenida Brasil","500","Funcionários","Contagem","MG","32000-000","(31) 98888-5678","www.modelo.com","Varejo","25000","prospecção","Eridiane","Indicação","Interessado em produtos de panificação","Já é cliente da concorrência"'
     const blob = new Blob(['\uFEFF' + modelo], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)

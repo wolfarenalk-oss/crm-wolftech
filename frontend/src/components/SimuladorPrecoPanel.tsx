@@ -78,7 +78,7 @@ export default function SimuladorPrecoPanel({ produtoNome, onUsarTabelaA, onUsar
           </select>
         </div>
         <div className="space-y-1">
-          <label className="block text-[10px] font-medium text-gray-500 uppercase">Frete</label>
+          <label className="block text-[10px] font-medium text-gray-500 uppercase">Modalidade</label>
           <select
             value={freteKey}
             onChange={e => setFreteKey(e.target.value)}
@@ -123,7 +123,7 @@ export default function SimuladorPrecoPanel({ produtoNome, onUsarTabelaA, onUsar
           </div>
         </div>
       ) : (
-        <p className="text-[11px] text-gray-400">Selecione produto, prazo e frete para simular.</p>
+        <p className="text-[11px] text-gray-400">Selecione serviço, prazo e modalidade para simular.</p>
       )}
     </div>
   )

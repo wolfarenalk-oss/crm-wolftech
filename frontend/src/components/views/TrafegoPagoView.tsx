@@ -825,7 +825,7 @@ export default function TrafegoPagoView({ loggedUser }: { loggedUser: Vendedor |
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">Diferencial / Ponto forte</label>
-                    <input value={copyForm.diferencial} onChange={e => setCopyForm(v => ({ ...v, diferencial: e.target.value }))} placeholder="Ex: Entrega em 24h, qualidade premium, preço de fábrica" className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input value={copyForm.diferencial} onChange={e => setCopyForm(v => ({ ...v, diferencial: e.target.value }))} placeholder="Ex: Implantação em 7 dias, suporte dedicado, ROI comprovado" className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">Tom da comunicação</label>

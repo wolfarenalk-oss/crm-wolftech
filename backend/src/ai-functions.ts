@@ -223,7 +223,7 @@ export const FUNCTION_DECLARATIONS = [
   // ── FUNIL ──
   {
     name: 'moverClienteEtapa',
-    description: 'Move um cliente para outra etapa do funil de vendas. SOMENTE gerentes podem usar. Etapas: lead, prospecção, amostra, amostra_perdida, proposta, negociacao, follow_up, inativo, perdido.',
+    description: 'Move um cliente para outra etapa do funil de vendas. SOMENTE gerentes podem usar. Etapas: lead, prospecção, amostra (demo/piloto), amostra_perdida (demo encerrada), proposta, negociacao, follow_up, inativo, perdido.',
     parameters: {
       type: 'OBJECT',
       properties: {
@@ -310,14 +310,14 @@ export const FUNCTION_DECLARATIONS = [
   // ── PEDIDOS ──
   {
     name: 'createPedido',
-    description: 'Cria um novo pedido para um cliente. Requer lista de itens com produtoId e quantidade, tipo do pedido (venda ou bonificacao/amostra), forma de pagamento e tipo de frete (CIF ou FOB). SEMPRE pergunte esses campos ao usuário antes de criar.',
+    description: 'Cria uma nova proposta para um cliente. Requer lista de itens com servicoId e quantidade, tipo (venda ou demo), forma de pagamento e modalidade de entrega. SEMPRE pergunte esses campos ao usuário antes de criar.',
     parameters: {
       type: 'OBJECT',
       properties: {
         clienteId: { type: 'INTEGER', description: 'ID do cliente' },
         tipo: {
           type: 'STRING',
-          description: 'Tipo do pedido: venda (pedido normal) ou bonificacao (amostra/brinde)',
+          description: 'Tipo do pedido: venda (proposta normal) ou bonificacao (demo/piloto sem custo)',
           enum: ['venda', 'bonificacao'],
         },
         formaPagamento: {
@@ -326,7 +326,7 @@ export const FUNCTION_DECLARATIONS = [
         },
         tipoFrete: {
           type: 'STRING',
-          description: 'Tipo de frete: CIF (frete por conta do vendedor) ou FOB (frete por conta do cliente)',
+          description: 'Modalidade de entrega: CIF (com implantação no cliente) ou FOB (remoto)',
           enum: ['CIF', 'FOB'],
         },
         itens: {
@@ -337,7 +337,7 @@ export const FUNCTION_DECLARATIONS = [
             properties: {
               produtoId: { type: 'INTEGER', description: 'ID do produto' },
               quantidade: { type: 'NUMBER', description: 'Quantidade em KG' },
-              preco: { type: 'NUMBER', description: 'Preco unitario negociado (R$/kg). Se omitido, usa o preco do catalogo.' },
+              preco: { type: 'NUMBER', description: 'Preco unitario negociado (R$/unidade). Se omitido, usa o preco do catalogo.' },
             },
             required: ['produtoId', 'quantidade'],
           },
@@ -384,7 +384,7 @@ export const FUNCTION_DECLARATIONS = [
   },
   {
     name: 'relatorioCrm',
-    description: 'Relatorio agregado do CRM (cobre TUDO da pagina Relatorios e Graficos): pedidos no periodo por status/tipo/valor, clientes por etapa do funil, ranking de vendedores (faturamento, volume em kg, taxa de conversao, ligacoes, emails, whatsapp, reunioes, visitas, propostas), perdas (total, valor, por categoria, motivos frequentes, detalhe), funil de conversao (leads, prospeccoes, diagnosticos, propostas, testes, negociacoes, pedidos fechados, taxa de conversao, tempo medio de fechamento), concentracao top 10, taxa de recompra, receita media, tempo de tela por cliente (dias na etapa), missoes em andamento e custo estimado. Use para QUALQUER pergunta de metrica/relatorio — "vendas da semana", "relatorio do mes", "ranking", "motivos de perda", "quantos clientes em follow_up", "concentracao", "recompra", "missoes", "ultimos 10 dias". Gerente ve a empresa inteira; vendedor ve apenas os proprios dados.',
+    description: 'Relatorio agregado do CRM (cobre TUDO da pagina Relatorios e Graficos): pedidos no periodo por status/tipo/valor, clientes por etapa do funil, ranking de vendedores (faturamento, volume em unidades, taxa de conversao, ligacoes, emails, whatsapp, reunioes, visitas, propostas), perdas (total, valor, por categoria, motivos frequentes, detalhe), funil de conversao (leads, prospeccoes, diagnosticos, propostas, testes, negociacoes, pedidos fechados, taxa de conversao, tempo medio de fechamento), concentracao top 10, taxa de recompra, receita media, tempo de tela por cliente (dias na etapa), missoes em andamento e custo estimado. Use para QUALQUER pergunta de metrica/relatorio — "vendas da semana", "relatorio do mes", "ranking", "motivos de perda", "quantos clientes em follow_up", "concentracao", "recompra", "missoes", "ultimos 10 dias". Gerente ve a empresa inteira; vendedor ve apenas os proprios dados.',
     parameters: {
       type: 'OBJECT',
       properties: {
@@ -465,7 +465,7 @@ export const FUNCTION_DECLARATIONS = [
       properties: {
         nome: { type: 'STRING', description: 'Nome do produto' },
         categoria: { type: 'STRING', description: 'Categoria do produto' },
-        unidade: { type: 'STRING', description: 'Unidade de venda (ex: kg, un)' },
+        unidade: { type: 'STRING', description: 'Unidade de venda (ex: mês, usuário, projeto)' },
         preco: { type: 'NUMBER', description: 'Preço base de referência (opcional)' },
         sku: { type: 'STRING', description: 'SKU/código interno (opcional)' },
         descricao: { type: 'STRING', description: 'Descrição do produto (opcional)' },
@@ -878,9 +878,9 @@ export async function executeFunction(
         if (!access.allowed) return { success: false, message: access.reason! }
         // Campos comerciais sao OBRIGATORIOS — nao invente defaults.
         const missing: string[] = []
-        if (!args.tipo || !['venda', 'bonificacao'].includes(args.tipo)) missing.push('tipo do pedido (venda ou bonificacao/amostra)')
+        if (!args.tipo || !['venda', 'bonificacao'].includes(args.tipo)) missing.push('tipo da proposta (venda ou demo)')
         if (!args.formaPagamento || !String(args.formaPagamento).trim()) missing.push('forma de pagamento / numero de parcelas (ex.: A vista, 30 dias, 30/60/90, 4 parcelas)')
-        if (!args.tipoFrete || !['CIF', 'FOB'].includes(String(args.tipoFrete).toUpperCase())) missing.push('tipo de frete (CIF ou FOB)')
+        if (!args.tipoFrete || !['CIF', 'FOB'].includes(String(args.tipoFrete).toUpperCase())) missing.push('modalidade de entrega')
         if (!Array.isArray(args.itens) || args.itens.length === 0) missing.push('produtos e quantidades em KG')
         if (missing.length > 0) {
           return {
@@ -902,7 +902,7 @@ export async function executeFunction(
             produtoId: prod.id,
             nomeProduto: prod.nome,
             sku: prod.sku || '',
-            unidade: 'kg',
+            unidade: 'un',
             preco: precoItem,
             quantidade: item.quantidade,
           })
@@ -926,11 +926,11 @@ export async function executeFunction(
           formaPagamento: formaPag,
           tipoFrete: frete as 'CIF' | 'FOB' | '',
         })
-        await db.insertAtividade({ tipo: 'pedido', descricao: `[IA] Criou pedido ${numero} (${tipoPedido === 'bonificacao' ? 'Amostra' : 'Venda'}) para ${access.cliente!.razaoSocial} — R$${totalValor.toFixed(2)} | ${frete} | ${formaPag}`, vendedorNome: user.nome })
+        await db.insertAtividade({ tipo: 'pedido', descricao: `[IA] Criou pedido ${numero} (${tipoPedido === 'bonificacao' ? 'Demo' : 'Venda'}) para ${access.cliente!.razaoSocial} — R$${totalValor.toFixed(2)} | ${frete} | ${formaPag}`, vendedorNome: user.nome })
         const resumo = itens.map(i => `${i.nomeProduto} x${i.quantidade}`).join(', ')
         return {
           success: true,
-          message: `✅ Pedido ${numero} criado para ${access.cliente!.razaoSocial}.\nTipo: ${tipoPedido === 'bonificacao' ? 'Amostra/Bonificação' : 'Venda'}\nFrete: ${frete || 'N/A'}\nPagamento: ${formaPag}\nItens: ${resumo}\nTotal: R$ ${totalValor.toFixed(2)}\nStatus: rascunho (precisa ser enviado para aprovação).`,
+          message: `✅ Pedido ${numero} criado para ${access.cliente!.razaoSocial}.\nTipo: ${tipoPedido === 'bonificacao' ? 'Demo/Bonificação' : 'Venda'}\nModalidade: ${frete || 'N/A'}\nPagamento: ${formaPag}\nItens: ${resumo}\nTotal: R$ ${totalValor.toFixed(2)}\nStatus: rascunho (precisa ser enviado para aprovação).`,
           data: { id: pedido.id, numero },
           uiAction: { type: 'refreshPedidos' },
         }
@@ -1246,7 +1246,7 @@ export async function executeFunction(
         if (novoStatus === 'enviado') {
           const missingFields: string[] = []
           if (!pedRow.forma_pagamento || !String(pedRow.forma_pagamento).trim()) missingFields.push('forma de pagamento / numero de parcelas')
-          if (!pedRow.tipo_frete || !['CIF', 'FOB'].includes(String(pedRow.tipo_frete).toUpperCase())) missingFields.push('tipo de frete (CIF ou FOB)')
+          if (!pedRow.tipo_frete || !['CIF', 'FOB'].includes(String(pedRow.tipo_frete).toUpperCase())) missingFields.push('modalidade de entrega')
           if (missingFields.length > 0) {
             return {
               success: false,

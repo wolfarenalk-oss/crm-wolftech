@@ -76,9 +76,9 @@ CREATE TRIGGER trigger_ia_contexto_atualizado_em
 
 -- Inserir alguns dados de exemplo (opcional)
 INSERT INTO ia_contexto (secao, titulo, tipo, conteudo, criado_por) VALUES
-('visao-geral', 'Sobre a MF Paris', 'texto', 'A MF Paris é uma empresa especializada em fornecimento de produtos para panificação e confeitaria, com foco em qualidade e atendimento personalizado.', 
+('visao-geral', 'Sobre a Arena Wolf', 'texto', 'A Arena Wolf é um grupo de tecnologia: Wolf Tech (SaaS, CRM com IA, automação), Wolf TV (mídia), Wolf Academy (treinamento comercial) e Arena Games (arena gamer e HQ).', 
  (SELECT id FROM vendedores WHERE cargo = 'gerente' LIMIT 1)),
-('produtos', 'Linhas de Produtos', 'texto', 'Trabalhamos com: 1) Farinhas e pré-misturas 2) Recheios e coberturas 3) Embalagens 4) Equipamentos de panificação', 
+('produtos', 'Linhas de Serviços', 'texto', 'Trabalhamos com: 1) Wolf CRM e SaaS 2) Automação com IA 3) Conteúdo audiovisual e mídia 4) Treinamento comercial (Wolf Academy) 5) Eventos e campeonatos na Arena', 
  (SELECT id FROM vendedores WHERE cargo = 'gerente' LIMIT 1)),
 ('processos', 'Fluxo de Vendas', 'regra', '1) Prospecção → 2) Qualificação → 3) Apresentação → 4) Proposta → 5) Fechamento → 6) Pós-venda', 
  (SELECT id FROM vendedores WHERE cargo = 'gerente' LIMIT 1))

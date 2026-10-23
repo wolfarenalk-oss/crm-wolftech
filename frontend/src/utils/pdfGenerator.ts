@@ -19,9 +19,9 @@ interface PropostaPdfOptions {
 const LOGO_PATH = '/logo-wolf.jpg'
 
 const EMISSOR = {
-  nome: 'DMS COMERCIO E DISTRIBUICAO DE CAFE LTDA',
-  cnpj: '33.174.960/0001-27',
-  endereco: 'Rua Beta, 347, Vila Paris, Contagem - MG, 32372-090',
+  nome: 'ARENA WOLF — WOLF TECH',
+  cnpj: '',
+  endereco: 'Av. Ivaí, 1178 — Belo Horizonte - MG',
   email: 'vendas@arenawolf.com',
 }
 
@@ -274,7 +274,7 @@ export async function gerarPropostaPDF(
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(8.2)
   doc.setTextColor(75, 85, 99)
-  doc.text(`Condição de entrega: ${options.tipoFrete || 'A combinar'}`, margin, y)
+  doc.text(`Modalidade: ${options.tipoFrete === 'CIF' ? 'Com implantação' : options.tipoFrete === 'FOB' ? 'Remoto' : 'A combinar'}`, margin, y)
   y += 4.8
   doc.text(`Forma de pagamento: ${options.formaPagamento || 'A combinar'}`, margin, y)
 

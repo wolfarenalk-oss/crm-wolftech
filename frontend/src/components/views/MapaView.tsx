@@ -19,14 +19,15 @@ const TIPOS_NEGOCIO = [
   { value: '', label: 'Qualquer tipo' },
   { value: 'supermarket', label: 'Supermercado' },
   { value: 'convenience_store', label: 'Loja de Conveniência' },
-  { value: 'bakery', label: 'Padaria' },
+  { value: 'gym', label: 'Academia' },
   { value: 'restaurant', label: 'Restaurante' },
   { value: 'cafe', label: 'Cafeteria' },
   { value: 'bar', label: 'Bar' },
   { value: 'food', label: 'Estabelecimento de Alimentação' },
   { value: 'store', label: 'Loja/Comércio' },
   { value: 'pharmacy', label: 'Farmácia' },
-  { value: 'gas_station', label: 'Posto de Combustível' },
+  { value: 'accounting', label: 'Contabilidade' },
+  { value: 'real_estate_agency', label: 'Imobiliária' },
   { value: 'shopping_mall', label: 'Shopping Center' },
 ]
 
@@ -410,7 +411,7 @@ const MapaView: React.FC<MapaViewProps> = ({ clientes, vendedores, tarefas, pedi
                   value={prospQuery}
                   onChange={e => setProspQuery(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && buscarEmpresas()}
-                  placeholder="Ex: supermercado, padaria..."
+                  placeholder="Ex: escritório, academia, clínica..."
                   className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
                 />
               </div>

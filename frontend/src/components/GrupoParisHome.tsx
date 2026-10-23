@@ -32,58 +32,31 @@ const sistemas: SistemaCard[] = [
     categoria: 'Inteligência'
   },
   {
-    id: 'logistica',
-    nome: 'Logística & Frete',
-    descricao: 'Transportadoras, rotas, rastreamento e gestão de entregas',
-    icone: '🚚',
-    cor: 'from-orange-500 to-red-600',
-    status: 'disponivel',
-    categoria: 'Operações'
-  },
-  {
-    id: 'financeiro',
-    nome: 'Financeiro',
-    descricao: 'Contas a pagar/receber, fluxo de caixa, DRE e conciliação',
-    icone: '💰',
-    cor: 'from-green-500 to-emerald-600',
-    status: 'disponivel',
-    categoria: 'Financeiro'
-  },
-  {
-    id: 'producao',
-    nome: 'Produção',
-    descricao: 'Ordens de produção, controle de qualidade e estoque industrial',
-    icone: '🏭',
-    cor: 'from-gray-600 to-gray-800',
-    status: 'disponivel',
-    categoria: 'Operações'
-  },
-  {
-    id: 'rh',
-    nome: 'Recursos Humanos',
-    descricao: 'Folha de pagamento, ponto eletrônico, benefícios e gestão de pessoas',
-    icone: '👥',
-    cor: 'from-indigo-500 to-blue-600',
-    status: 'disponivel',
+    id: 'academia',
+    nome: 'Wolf Academy',
+    descricao: 'Treinamento e certificação de equipes comerciais com roleplay de IA',
+    icone: '🎓',
+    cor: 'from-amber-500 to-orange-600',
+    status: 'em_breve',
     categoria: 'Pessoas'
   },
   {
-    id: 'bi',
-    nome: 'Business Intelligence',
-    descricao: 'Dashboards executivos, análises avançadas e relatórios gerenciais',
-    icone: '📊',
-    cor: 'from-pink-500 to-purple-600',
-    status: 'disponivel',
-    categoria: 'Inteligência'
+    id: 'arena',
+    nome: 'Arena Games',
+    descricao: 'SaaS de gestão para lan houses — reservas, créditos, loja e ranking',
+    icone: '🎮',
+    cor: 'from-cyan-500 to-blue-600',
+    status: 'em_breve',
+    categoria: 'Produtos'
   },
   {
-    id: 'documentos',
-    nome: 'Gestão Documental',
-    descricao: 'Arquivamento digital, contratos, NFe e documentos da empresa',
-    icone: '📁',
-    cor: 'from-red-500 to-rose-600',
-    status: 'disponivel',
-    categoria: 'Operações'
+    id: 'wolftv',
+    nome: 'Wolf TV',
+    descricao: 'Canal de conteúdo, campeonatos e mídia patrocinável do grupo',
+    icone: '📺',
+    cor: 'from-rose-500 to-pink-700',
+    status: 'em_breve',
+    categoria: 'Mídia'
   }
 ]
 

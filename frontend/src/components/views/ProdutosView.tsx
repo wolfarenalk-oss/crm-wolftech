@@ -161,7 +161,7 @@ const ProdutosView: React.FC<{
               <div className="flex items-end justify-between mt-3">
                 <div>
                   <p className="text-lg font-bold text-primary-600">R$ {p.preco.toFixed(2).replace('.', ',')}</p>
-                  <p className="text-xs text-gray-400">/kg</p>
+                  <p className="text-xs text-gray-400">/un</p>
                 </div>
                 {p.estoque !== undefined && (
                   <p className={`text-xs font-medium ${p.estoque > 100 ? 'text-green-600' : p.estoque > 0 ? 'text-yellow-600' : 'text-red-600'}`}>
@@ -205,7 +205,7 @@ const ProdutosView: React.FC<{
               </div>
               <p className="text-sm text-gray-600 mt-3">{previewProd.descricao}</p>
               <div className="grid grid-cols-2 gap-4 mt-4">
-                <div className="p-3 bg-gray-50 rounded-apple"><p className="text-xs text-gray-500">Preço</p><p className="text-lg font-bold text-primary-600">R$ {previewProd.preco.toFixed(2).replace('.', ',')}/kg</p></div>
+                <div className="p-3 bg-gray-50 rounded-apple"><p className="text-xs text-gray-500">Preço</p><p className="text-lg font-bold text-primary-600">R$ {previewProd.preco.toFixed(2).replace('.', ',')}/un</p></div>
                 {previewProd.omieCodigo && <div className="p-3 bg-gray-50 rounded-apple"><p className="text-xs text-gray-500">Código (Omie)</p><p className="text-sm font-mono font-semibold text-gray-900">{previewProd.omieCodigo}</p></div>}
                 {previewProd.estoque !== undefined && <div className="p-3 bg-gray-50 rounded-apple"><p className="text-xs text-gray-500">Estoque</p><p className="text-sm font-semibold text-gray-900">{previewProd.estoque} kg</p></div>}
                 {previewProd.pesoKg !== undefined && <div className="p-3 bg-gray-50 rounded-apple"><p className="text-xs text-gray-500">Peso</p><p className="text-sm font-semibold text-gray-900">{previewProd.pesoKg} kg</p></div>}

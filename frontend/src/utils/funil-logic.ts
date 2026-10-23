@@ -188,7 +188,7 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
       if (sub === 'aguardando_aprovacao_gerente') return { text: '⏳ Aguardando aprovação da gerência', color: 'text-amber-600' }
       if (sub === 'pedido_aprovado') return { text: '🏭 Aguardando produção', color: 'text-blue-600' }
       if (sub === 'em_producao') return { text: '🏭 Em produção', color: 'text-blue-600' }
-      if (sub === 'faturado') return { text: '📄 Faturado — aguardar expedição', color: 'text-blue-600' }
+      if (sub === 'faturado') return { text: '📄 Faturado — aguardar implantação', color: 'text-blue-600' }
       if (sub === 'expedido') return { text: '� Expedido — em trânsito', color: 'text-blue-600' }
       if (sub === 'entregue') return { text: '📋 Entregue — avaliar satisfação', color: 'text-green-600' }
       if (sub === 'satisfacao_pendente') return { text: '⭐ Coletar feedback do cliente', color: 'text-purple-600' }

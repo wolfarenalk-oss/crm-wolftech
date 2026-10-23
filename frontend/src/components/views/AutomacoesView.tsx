@@ -350,7 +350,7 @@ const AutomacoesView: React.FC<AutomacoesViewProps> = ({
                   <textarea value={body} onChange={e => setBody(e.target.value)} rows={8}
                     placeholder={canal === 'email'
                       ? 'Olá {nome}, temos novidades especiais para a {empresa}...'
-                      : 'Olá {nome}! Aqui é da Arena Wolf. Temos condições especiais para você!'}
+                      : 'Olá {nome}! Aqui é da Wolf Tech. Temos condições especiais para você!'}
                     className="w-full px-3 py-2 text-xs border border-gray-300 rounded-apple focus:ring-2 focus:ring-primary-500 focus:border-transparent font-mono" />
                 </div>
 

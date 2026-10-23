@@ -19,7 +19,7 @@ const SAC_MENU = `*Como posso ajudar?*
 0️⃣ Encerrar atendimento`
 
 export function sacWelcome(nomeFantasiaOuRazao: string): string {
-  return `👋 Olá, *${nomeFantasiaOuRazao}*! Aqui é o atendimento automático do Arena Wolf.\n\n${SAC_MENU}`
+  return `👋 Olá, *${nomeFantasiaOuRazao}*! Aqui é o atendimento automático do Wolf Tech.\n\n${SAC_MENU}`
 }
 
 interface PedidoRow {

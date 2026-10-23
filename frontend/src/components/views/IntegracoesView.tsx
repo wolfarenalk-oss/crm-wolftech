@@ -565,7 +565,7 @@ const IntegracoesView: React.FC = () => {
                 type="text"
                 value={emailForm.emailFrom}
                 onChange={e => setEmailForm(prev => ({ ...prev, emailFrom: e.target.value }))}
-                placeholder="Arena Wolf <vendas@suaempresa.com>"
+                placeholder="Wolf Tech <vendas@suaempresa.com>"
                 className={inputClass}
               />
             </div>

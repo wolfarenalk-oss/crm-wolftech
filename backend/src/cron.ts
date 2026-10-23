@@ -22,7 +22,7 @@ export async function processarJobsPendentes(): Promise<void> {
           continue
         }
 
-        let mensagem = `Olá ${cliente.razaoSocial}, mensagem automática do CRM Arena Wolf.`
+        let mensagem = `Olá ${cliente.razaoSocial}, mensagem automática do CRM Wolf Tech.`
         if (job.templateId) {
           const tmpl = await db.fetchTemplateMsgById(job.templateId)
           if (tmpl?.conteudo) {
@@ -67,7 +67,7 @@ export async function processarJobsPendentes(): Promise<void> {
           }
           const result = await sendEmail({
             to: cliente.contatoEmail,
-            subject: job.assunto || 'CRM Arena Wolf — Mensagem Automática',
+            subject: job.assunto || 'CRM Wolf Tech — Mensagem Automática',
             body: mensagem,
             clienteId: cliente.id,
           })

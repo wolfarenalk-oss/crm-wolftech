@@ -1,5 +1,5 @@
 /**
- * AI Agent Function Calling — CRM Arena Wolf
+ * AI Agent Function Calling — CRM Wolf Tech
  * 
  * Defines all functions the AI can execute, with role-based permissions.
  * Uses Gemini Function Calling format.

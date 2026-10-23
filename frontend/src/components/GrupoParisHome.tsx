@@ -15,7 +15,7 @@ interface SistemaCard {
 const sistemas: SistemaCard[] = [
   {
     id: 'crm',
-    nome: 'CRM Arena Wolf',
+    nome: 'CRM Wolf Tech',
     descricao: 'Gestão de clientes, funil de vendas, pedidos e relacionamento comercial',
     icone: '🎯',
     cor: 'from-blue-500 to-blue-700',
@@ -42,7 +42,7 @@ const sistemas: SistemaCard[] = [
   },
   {
     id: 'arena',
-    nome: 'Arena Games',
+    nome: 'Wolf Arena',
     descricao: 'SaaS de gestão para lan houses — reservas, créditos, loja e ranking',
     icone: '🎮',
     cor: 'from-cyan-500 to-blue-600',
@@ -79,7 +79,14 @@ export default function GrupoParisHome({ usuario, onSelectSistema, onSignOut }: 
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 relative overflow-hidden">
+      {/* Watermark logo de fundo */}
+      <img
+        src="/logo-wolf.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] max-w-[85vw] opacity-[0.05] blur-[1px] z-0"
+      />
       {/* Header */}
       <header className="border-b border-white/10 backdrop-blur-md bg-black/20 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -87,13 +94,13 @@ export default function GrupoParisHome({ usuario, onSelectSistema, onSignOut }: 
             <div className="w-12 h-12 bg-white rounded-xl shadow-lg flex items-center justify-center p-1.5">
               <img
                 src="/logo-wolf.jpg"
-                alt="GArena Wolf"
+                alt="Wolf Tech"
                 className="w-full h-full object-contain rounded-lg"
                 onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
               />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-white">Arena Wolf</h1>
+              <h1 className="text-xl font-bold text-white">Wolf Tech</h1>
               <p className="text-xs text-indigo-200">Portal Empresarial Unificado</p>
             </div>
           </div>
@@ -126,20 +133,20 @@ export default function GrupoParisHome({ usuario, onSelectSistema, onSignOut }: 
       </header>
 
       {/* Hero */}
-      <div className="max-w-7xl mx-auto px-6 pt-12 pb-8">
+      <div className="max-w-7xl mx-auto px-6 pt-12 pb-8 relative z-10">
         <div className="text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-3">
             Bem-vindo{usuario?.nome ? `, ${usuario.nome.split(' ')[0]}` : ''}! 👋
           </h2>
           <p className="text-lg text-indigo-200 max-w-2xl mx-auto">
-            Acesse todos os sistemas do Arena Wolf em um só lugar.
+            Acesse todos os sistemas do Wolf Tech em um só lugar.
             Escolha o módulo que deseja utilizar.
           </p>
         </div>
       </div>
 
       {/* Grid de Sistemas por Categoria */}
-      <div className="max-w-7xl mx-auto px-6 pb-16">
+      <div className="max-w-7xl mx-auto px-6 pb-16 relative z-10">
         {categorias.map(categoria => {
           const sistemasCategoria = sistemas.filter(s => s.categoria === categoria)
           return (
@@ -183,7 +190,7 @@ export default function GrupoParisHome({ usuario, onSelectSistema, onSignOut }: 
       {/* Footer */}
       <footer className="border-t border-white/10 py-6 text-center">
         <p className="text-xs text-indigo-300">
-          © 2026 Arena Wolf — Portal Empresarial Unificado
+          © 2026 Wolf Tech — Portal Empresarial Unificado
         </p>
       </footer>
     </div>

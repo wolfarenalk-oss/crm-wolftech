@@ -1,5 +1,5 @@
 /**
- * Twilio Voice AI — CRM Arena Wolf
+ * Twilio Voice AI — CRM Wolf Tech
  *
  * Fluxo:
  *  1. Twilio recebe ligação → chama POST /api/twilio/voice-ai
@@ -101,7 +101,7 @@ async function callGeminiVoice(
   // Build Gemini contents from conversation history
   const contents = turns.map(t => ({ role: t.role, parts: t.parts }))
 
-  const systemInstruction = `Você é a assistente de voz do CRM Arena Wolf.
+  const systemInstruction = `Você é a assistente de voz do CRM Wolf Tech.
 Está atendendo ${vendedor.nome} (${vendedor.cargo}) por telefone.
 Data/hora atual: ${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}.
 
@@ -196,7 +196,7 @@ router.post('/', async (req: Request, res: Response) => {
     if (cliente) nomeVendedor = `, ${cliente.razaoSocial}`
   } catch { /* not critical */ }
 
-  const greeting = `Olá${nomeVendedor}! Aqui é a assistente do CRM Arena Wolf. Como posso ajudar?`
+  const greeting = `Olá${nomeVendedor}! Aqui é a assistente do CRM Wolf Tech. Como posso ajudar?`
 
   res.type('text/xml').send(twimlSpeak(greeting, gatherUrl, callSid))
 })

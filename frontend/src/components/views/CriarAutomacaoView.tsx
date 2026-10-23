@@ -338,7 +338,7 @@ const CriarAutomacaoView: React.FC<CriarAutomacaoViewProps> = ({ loggedUser }) =
 
     try {
       const contextoAutomacoes = `
-Contexto de Automações da Arena Wolf:
+Contexto de Automações da Wolf Tech:
 
 Automações Ativas:
 ${automacoes.map(a => `
@@ -363,7 +363,7 @@ Tipos de Gatilho:
 - evento: Baseado em eventos
 - manual: Execução manual
 
-Você é um assistente especialista em automações de vendas para a Arena Wolf. Ajude o gerente a entender, criar e otimizar automações.
+Você é um assistente especialista em automações de vendas para a Wolf Tech. Ajude o gerente a entender, criar e otimizar automações.
 `
 
       setMensagensChat(prev => [...prev, { role: 'assistant', content: '🤖 Processando sua pergunta...' }])
@@ -405,7 +405,7 @@ Você é um assistente especialista em automações de vendas para a Arena Wolf.
       setMensagensChat([
         { 
           role: 'assistant', 
-          content: `👋 Olá! Sou o assistente de automações da Arena Wolf. Posso ajudar você a:
+          content: `👋 Olá! Sou o assistente de automações da Wolf Tech. Posso ajudar você a:
 
 🔧 **Criar automações** - Explicar passo a passo como configurar
 📊 **Analisar performance** - Avaliar suas automações atuais

@@ -939,7 +939,7 @@ export default function TrafegoPagoView({ loggedUser }: { loggedUser: Vendedor |
                   <p className="text-xs text-gray-500">Descreva o criativo e a IA gera imagens prontas para seus anúncios usando Google Imagen 3.</p>
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">Produto / Serviço *</label>
-                    <input value={criativoForm.produto} onChange={e => setCriativoForm(v => ({ ...v, produto: e.target.value }))} placeholder="Ex: Tecidos e malhas Arena Wolf" className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <input value={criativoForm.produto} onChange={e => setCriativoForm(v => ({ ...v, produto: e.target.value }))} placeholder="Ex: Tecidos e malhas Wolf Tech" className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">Descrição do criativo *</label>

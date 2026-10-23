@@ -43,7 +43,7 @@ export default function LoginScreen({
       <div className="min-h-screen bg-gradient-to-br from-primary-700 via-primary-800 to-primary-900 flex items-center justify-center p-4">
         <div className="text-center">
           <div className="w-20 h-20 bg-white rounded-2xl shadow-lg mx-auto flex items-center justify-center mb-4 animate-pulse p-2">
-            <img src="/logo-wolf.jpg" alt="GMF" className="w-full h-full object-contain rounded-xl" />
+            <img src="/logo-wolf.jpg" alt="Wolf Tech" className="w-full h-full object-contain rounded-xl" />
           </div>
           <p className="text-primary-200 mt-4">Carregando...</p>
         </div>
@@ -56,9 +56,9 @@ export default function LoginScreen({
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="w-24 h-24 bg-white rounded-2xl shadow-lg mx-auto flex items-center justify-center mb-4 p-2">
-            <img src="/logo-wolf.jpg" alt="Arena Wolf" className="w-full h-full object-contain rounded-xl" />
+            <img src="/logo-wolf.jpg" alt="Wolf Tech" className="w-full h-full object-contain rounded-xl" />
           </div>
-          <h1 className="text-3xl font-bold text-white">Arena Wolf</h1>
+          <h1 className="text-3xl font-bold text-white">Wolf Tech</h1>
           <p className="text-primary-200 mt-2">CRM de Vendas</p>
         </div>
 
@@ -159,7 +159,7 @@ export default function LoginScreen({
           </div>
         )}
 
-        <p className="text-center text-primary-200 text-xs mt-6">© 2026 Arena Wolf — CRM de Vendas</p>
+        <p className="text-center text-primary-200 text-xs mt-6">© 2026 Wolf Tech — CRM de Vendas</p>
       </div>
     </div>
   )

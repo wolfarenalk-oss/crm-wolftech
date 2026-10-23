@@ -213,7 +213,7 @@ router.post('/auto-setup', async (req: Request, res: Response) => {
     if (!cfg.twilioTwimlAppSid) {
       log.info('📞 Creating TwiML App...')
       const app = await client.applications.create({
-        friendlyName: 'CRM Arena Wolf Voice',
+        friendlyName: 'CRM Wolf Tech Voice',
         voiceUrl: `${baseUrl}/api/twilio/voice`,
         voiceMethod: 'POST',
         statusCallback: `${baseUrl}/api/twilio/status-callback`,
@@ -226,7 +226,7 @@ router.post('/auto-setup', async (req: Request, res: Response) => {
     // Create API Key if not exists
     if (!cfg.twilioApiKey) {
       log.info('📞 Creating API Key...')
-      const key = await client.newKeys.create({ friendlyName: 'CRM Arena Wolf' })
+      const key = await client.newKeys.create({ friendlyName: 'CRM Wolf Tech' })
       updates.twilioApiKey = key.sid
       updates.twilioApiSecret = key.secret
       log.info(`📞 API Key created: ${key.sid}`)

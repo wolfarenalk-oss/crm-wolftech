@@ -433,7 +433,7 @@ export default function DashboardVendedorView({
     const funil_str = funil.map(f => `${f.label}: ${f.qtd} clientes (${fmtBRL(f.valor)})`).join(', ')
     kpis.push(`Funil: ${funil_str}`)
 
-    const systemPrompt = `Você é um consultor comercial sênior especialista em gestão de vendas B2B de alimentos e ingredientes industriais (Arena Wolf / Grupo Wolf).
+    const systemPrompt = `Você é um consultor comercial sênior especialista em gestão de vendas B2B de alimentos e ingredientes industriais (Wolf Tech / Grupo Wolf).
 Gere um relatório ${periodoLabel} crítico e estratégico baseado nos KPIs fornecidos.
 O relatório deve conter:
 1. **Resumo executivo** (2-3 frases diretas)

@@ -847,7 +847,7 @@ app.post('/api/whatsapp/user/ai', requireAuth, rateLimit(30, 60_000), async (req
     const top10 = [...ativos].sort((a: any, b: any) => (b.score || 0) - (a.score || 0)).slice(0, 10)
 
     const ctx = [
-      'Voce e a Assistente de IA do CRM Arena Wolf. Responda de forma direta e util.',
+      'Voce e a Assistente de IA do CRM Wolf Tech. Responda de forma direta e util.',
       `Usuario: ${vendedor.nome} (${vendedor.cargo}). ${isGerente ? 'Visao: TODOS os clientes' : 'Visao: apenas SEUS clientes'}`,
       `Total clientes: ${clientes.length} (${ativos.length} ativos, ${perdidos.length} perdidos). Carteira: R$ ${valorTotal.toLocaleString('pt-BR')}. Inativos +30d: ${inativos30}`,
       `Pedidos: ${pedidos.length} total. Interacoes: ${interacoes.length}`,
@@ -1945,7 +1945,7 @@ app.get('/api/cnpj/:cnpj', requireAuth, rateLimit(30, 60_000), async (req, res) 
 // ─── Start server ───
 
 async function start() {
-  log.info('🚀 Iniciando CRM Arena Wolf Bot...')
+  log.info('🚀 Iniciando CRM Wolf Tech Bot...')
   log.info(`📡 Servidor na porta ${CONFIG.port}`)
 
   // Init email (loads config from Supabase)

@@ -165,7 +165,7 @@ export default function AcademiaCandidatoView() {
     const perfil = perfis.find(p => p.id === perfilId)
     const instrucoesModulo = modulo?.promptInstrucoes ? `INSTRUÇÕES ESPECÍFICAS DESTE MÓDULO:\n${modulo.promptInstrucoes}\n` : ''
     const instrucoesPerfil = perfil?.promptInstrucoes ? `INSTRUÇÕES ESPECÍFICAS DESTE PERFIL:\n${perfil.promptInstrucoes}\n` : ''
-    return `Você é um CLIENTE em um roleplay de avaliação de vendas para candidatos a vendedor da Arena Wolf, grupo de tecnologia e serviços digitais.
+    return `Você é um CLIENTE em um roleplay de avaliação de vendas para candidatos a vendedor da Wolf Tech, grupo de tecnologia e serviços digitais.
 
 PERSONAGEM: ${perfil?.nome} (${perfil?.negocio})
 PERFIL: ${perfil?.estilo}
@@ -207,7 +207,7 @@ ${MANIFESTO_COMERCIAL_WOLF}
 ${REGRAS_ARENA_WOLF}
 
 ${instrucoesModulo}${instrucoesPerfil}
-Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor da Arena Wolf. Responda como se estivesse digitando no celular, de forma natural, objetiva e no ritmo de uma conversa por mensagem.`
+Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor da Wolf Tech. Responda como se estivesse digitando no celular, de forma natural, objetiva e no ritmo de uma conversa por mensagem.`
   }, [moduloId, perfilId, modulos, perfis])
 
   // Mantém msgs atualizadas num ref para o auto-save ao fechar a página
@@ -386,8 +386,8 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
     const produtosTexto = PRODUTOS_WOLF.map(p => `${p.nome}: ${p.dif}. Aplicação: ${p.aplicacao}.`).join('\n')
     try {
       const resp = await callAI(
-        [{ role: 'user', content: 'Gere UMA pergunta de quiz sobre os produtos Arena Wolf. Apenas a pergunta, sem resposta.' }],
-        `Você é um treinador de vendas da Arena Wolf. Catálogo:\n${produtosTexto}\nCrie perguntas práticas sobre aplicações, diferenciais e argumentos de venda.`
+        [{ role: 'user', content: 'Gere UMA pergunta de quiz sobre os produtos Wolf Tech. Apenas a pergunta, sem resposta.' }],
+        `Você é um treinador de vendas da Wolf Tech. Catálogo:\n${produtosTexto}\nCrie perguntas práticas sobre aplicações, diferenciais e argumentos de venda.`
       )
       setQuizPergunta(resp)
     } catch { setQuizPergunta('Qual é o principal benefício do Wolf CRM para o time comercial?') }
@@ -401,7 +401,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
     try {
       const resp = await callAI(
         [{ role: 'user', content: `Pergunta: ${quizPergunta}\nResposta do candidato: ${quizResp}\n\nAvalie a resposta e dê feedback construtivo em 2-3 linhas.` }],
-        `Você é um treinador de vendas da Arena Wolf. Catálogo:\n${produtosTexto}`
+        `Você é um treinador de vendas da Wolf Tech. Catálogo:\n${produtosTexto}`
       )
       setQuizFeedback(resp)
     } catch { setQuizFeedback('Não foi possível avaliar agora.') }
@@ -453,7 +453,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
       {/* Header */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-20">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
-          <img src="/logo-wolf.jpg" alt="Arena Wolf" className="w-9 h-9 rounded-full object-cover" />
+          <img src="/logo-wolf.jpg" alt="Wolf Tech" className="w-9 h-9 rounded-full object-cover" />
           <div className="min-w-0 flex-1">
             <h1 className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
               <AcademicCapIcon className="h-4 w-4 text-primary-600" /> Academia de Vendas
@@ -569,7 +569,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
         {/* PRODUTOS — catálogo */}
         {fase === 'home' && aba === 'produtos' && !produtoVer && (
           <div>
-            <h2 className="text-lg font-bold text-gray-900 mb-1">Catálogo de Produtos Arena Wolf</h2>
+            <h2 className="text-lg font-bold text-gray-900 mb-1">Catálogo de Produtos Wolf Tech</h2>
             <p className="text-sm text-gray-500 mb-5">Conheça cada produto e seus argumentos de venda antes de entrar num treino.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {PRODUTOS_WOLF.map((p, i) => (

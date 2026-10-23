@@ -256,7 +256,7 @@ export default function CerebroParisSidebar({
               <span>v1.0.0</span>
             </div>
             <div className="mt-2 text-xs text-gray-400">
-              © 2026 Arena Wolf
+              © 2026 Wolf Tech
             </div>
           </div>
         </div>

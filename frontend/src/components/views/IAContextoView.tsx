@@ -43,7 +43,7 @@ const IAContextoView: React.FC<IAContextoViewProps> = ({ loggedUser }) => {
     {
       id: 'visao-geral',
       titulo: 'Visão Geral do Negócio',
-      descricao: 'Informações essenciais sobre a Arena Wolf, produtos e mercado',
+      descricao: 'Informações essenciais sobre a Wolf Tech, produtos e mercado',
       documentos: []
     },
     {

@@ -836,7 +836,7 @@ export async function connectUserWhatsApp(vendedorId: number): Promise<void> {
         keys: makeCacheableSignalKeyStore(state.keys, baileysLogger),
       },
       logger: baileysLogger,
-      browser: ['CRM Arena Wolf', 'Chrome', '127.0.0.1'],
+      browser: ['CRM Wolf Tech', 'Chrome', '127.0.0.1'],
       generateHighQualityLinkPreview: false,
       markOnlineOnConnect: false,
       connectTimeoutMs: 30_000,

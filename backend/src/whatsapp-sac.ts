@@ -75,7 +75,7 @@ export async function connectSacWhatsApp(): Promise<void> {
     version,
     auth: { creds: state.creds, keys: makeCacheableSignalKeyStore(state.keys, baileysLogger) },
     logger: baileysLogger,
-    browser: ['CRM Arena Wolf SAC', 'Chrome', '127.0.0.1'],
+    browser: ['CRM Wolf Tech SAC', 'Chrome', '127.0.0.1'],
     generateHighQualityLinkPreview: false,
     markOnlineOnConnect: false,
     connectTimeoutMs: 30_000,

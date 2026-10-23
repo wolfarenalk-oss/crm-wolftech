@@ -110,7 +110,7 @@ export default function EmailCenterPanel({ cliente, vendedorNome, showToast }: E
     setAiBodyLoading(true)
     const base = emailBody.trim()
       ? emailBody
-      : `Olá ${cliente.contatoNome || ''},\n\n\n\nAtenciosamente,\n${vendedorNome || ''}\nArena Wolf`
+      : `Olá ${cliente.contatoNome || ''},\n\n\n\nAtenciosamente,\n${vendedorNome || ''}\nWolf Tech`
     const result = await suggestSalesMessage({
       canal: 'email',
       text: base,
@@ -249,7 +249,7 @@ export default function EmailCenterPanel({ cliente, vendedorNome, showToast }: E
                 value={emailBody}
                 onChange={(e) => setEmailBody(e.target.value)}
                 rows={5}
-                placeholder={`Olá ${cliente.contatoNome || ''},\n\n\n\nAtenciosamente,\n${vendedorNome || ''}\nArena Wolf`}
+                placeholder={`Olá ${cliente.contatoNome || ''},\n\n\n\nAtenciosamente,\n${vendedorNome || ''}\nWolf Tech`}
                 className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
               />
             </div>

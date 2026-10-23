@@ -533,7 +533,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
               <span className="text-lg">🤖</span>
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Assistente IA — Arena Wolf</p>
+              <p className="text-sm font-semibold text-white">Assistente IA — Wolf Tech</p>
               {activeConvId && conversations.find(c => c.id === activeConvId) && (
                 <p className="text-[11px] text-white/70 truncate max-w-[260px]">{conversations.find(c => c.id === activeConvId)!.title}</p>
               )}

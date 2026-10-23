@@ -66,7 +66,7 @@ _Digite o número ou a palavra-chave._`
 }
 
 export function getWelcomeText(): string {
-  return `👋 *Bem-vindo ao CRM Arena Wolf!*
+  return `👋 *Bem-vindo ao CRM Wolf Tech!*
 
 Para acessar o sistema, envie:
 *login seu@email.com suasenha*

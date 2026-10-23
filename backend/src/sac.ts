@@ -28,7 +28,7 @@ export interface SacConfig {
 
 const TEMPLATE_PADRAO =
   'Olá, {nome}! 😊\n\nSeu pedido *{pedido}* foi entregue. Obrigado pela preferência!\n\n' +
-  'De *1 a 5*, como foi sua experiência com a Arena Wolf? É só responder com a nota.'
+  'De *1 a 5*, como foi sua experiência com a Wolf Tech? É só responder com a nota.'
 
 async function kvSet(key: string, value: unknown): Promise<void> {
   const { error } = await supabase

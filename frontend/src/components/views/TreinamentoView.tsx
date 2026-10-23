@@ -193,7 +193,7 @@ export default function TreinamentoView({
       .join('\n')
     const instrucoesModulo = modulo?.promptInstrucoes ? `INSTRUÇÕES ESPECÍFICAS DESTE MÓDULO:\n${modulo.promptInstrucoes}\n` : ''
     const instrucoesPerfil = perfil?.promptInstrucoes ? `INSTRUÇÕES ESPECÍFICAS DESTE PERFIL:\n${perfil.promptInstrucoes}\n` : ''
-    return `Você é um CLIENTE em um roleplay de treinamento de vendas para vendedores da Arena Wolf, grupo de tecnologia e serviços digitais.
+    return `Você é um CLIENTE em um roleplay de treinamento de vendas para vendedores da Wolf Tech, grupo de tecnologia e serviços digitais.
 
 PERSONAGEM: ${perfil?.nome} (${perfil?.negocio})
 PERFIL: ${perfil?.estilo}
@@ -236,7 +236,7 @@ CONTEXTO COMERCIAL E REGRAS QUE OS VENDEDORES SEGUEM (você reage a eles):
 ${contextoComercial}
 
 ${instrucoesModulo}${instrucoesPerfil}
-Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor da Arena Wolf. Responda como se estivesse digitando no celular, de forma natural, objetiva e no ritmo de uma conversa por mensagem.`
+Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor da Wolf Tech. Responda como se estivesse digitando no celular, de forma natural, objetiva e no ritmo de uma conversa por mensagem.`
   }, [moduloId, perfilId, modulos, perfis, produtos])
 
   const iniciarSessao = async () => {
@@ -329,8 +329,8 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
     ).join('\n')
     try {
       const resp = await callAI(
-        [{ role: 'user', content: 'Gere UMA pergunta de quiz sobre os produtos Arena Wolf. Apenas a pergunta, sem resposta.' }],
-        `Você é um treinador de vendas da Arena Wolf. Catálogo:\n${produtosTexto}\nCrie perguntas práticas sobre aplicações, diferenciais e argumentos de venda.`
+        [{ role: 'user', content: 'Gere UMA pergunta de quiz sobre os produtos Wolf Tech. Apenas a pergunta, sem resposta.' }],
+        `Você é um treinador de vendas da Wolf Tech. Catálogo:\n${produtosTexto}\nCrie perguntas práticas sobre aplicações, diferenciais e argumentos de venda.`
       )
       setQuizPergunta(resp)
     } catch { setQuizPergunta('Qual é o principal benefício do Wolf CRM para o time comercial?') }
@@ -344,7 +344,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
     try {
       const resp = await callAI(
         [{ role: 'user', content: `Pergunta: ${quizPergunta}\nResposta do vendedor: ${quizResp}\n\nAvalie a resposta e dê feedback construtivo em 2-3 linhas.` }],
-        `Você é um treinador de vendas da Arena Wolf. Catálogo:\n${produtosTexto}`
+        `Você é um treinador de vendas da Wolf Tech. Catálogo:\n${produtosTexto}`
       )
       setQuizFeedback(resp)
     } catch { setQuizFeedback('Não foi possível avaliar agora.') }
@@ -395,7 +395,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
             </div>
             <div>
               <h1 className="text-base font-bold text-gray-900 dark:text-gray-100 leading-none">Academia de Vendas</h1>
-              <p className="text-[10px] text-gray-400">Arena Wolf · Treinamento com IA</p>
+              <p className="text-[10px] text-gray-400">Wolf Tech · Treinamento com IA</p>
             </div>
           </div>
           <div className="flex items-center gap-1">
@@ -632,7 +632,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
       {/* ─── CATÁLOGO DE PRODUTOS ─────────────────────────────── */}
       {aba === 'produtos' && !produtoVer && (
         <div className="flex-1 max-w-5xl mx-auto w-full px-4 py-6">
-          <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-1">Catálogo de Produtos Arena Wolf</h2>
+          <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-1">Catálogo de Produtos Wolf Tech</h2>
           <p className="text-sm text-gray-500 mb-5">Conheça cada produto e seus argumentos de venda antes de entrar numa ligação.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {PRODUTOS_WOLF.map((p, i) => (
@@ -1072,7 +1072,7 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
       .map(p => `- ${p.nome} (${p.categoria}) | ${p.descricao || ''} | ${p.preco > 0 ? `R$ ${p.preco.toFixed(2)}/${p.unidade}` : 'preço sob consulta'}`)
       .join('\n')
 
-    const sistemaAvaliacao = `Você é um coach de vendas RIGOROSO da Arena Wolf. Você vai avaliar a performance de um vendedor em uma LIGAÇÃO TELEFÔNICA simulada.
+    const sistemaAvaliacao = `Você é um coach de vendas RIGOROSO da Wolf Tech. Você vai avaliar a performance de um vendedor em uma LIGAÇÃO TELEFÔNICA simulada.
 
 PERFIL DO CLIENTE: ${perfilAtual?.nome} (${perfilAtual?.negocio}) — Dor: ${perfilAtual?.dor}. Estilo: ${perfilAtual?.estilo}.
 MÓDULO: ${moduloAtual?.titulo} — ${moduloAtual?.objetivo}

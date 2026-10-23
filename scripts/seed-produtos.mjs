@@ -1,4 +1,4 @@
-// Seed: catálogo de serviços da Arena Wolf na tabela produtos
+// Seed: catálogo de serviços da Wolf Tech na tabela produtos
 // Uso: node scripts/seed-produtos.mjs
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
@@ -28,8 +28,8 @@ const PRODUTOS = [
   { nome: "Mídia em Campeonatos e Lives", descricao: "Ativação de marca em transmissões ao vivo e torneios.", categoria: "midia", preco: 300, unidade: "evento", marca: "Wolf TV" },
   { nome: "Academia de Vendas p/ Equipes", descricao: "Onboarding, roleplay com IA e playbook comercial para times B2B.", categoria: "treinamento", preco: 2000, unidade: "turma", marca: "Wolf Academy" },
   { nome: "Onboarding Comercial como Serviço", descricao: "Ramp-up de novos vendedores com avaliação prática via roleplay IA.", categoria: "treinamento", preco: 500, unidade: "pessoa", marca: "Wolf Academy" },
-  { nome: "Evento Corporativo na Arena", descricao: "Team building e confraternização com estrutura gamer completa.", categoria: "evento", preco: 1000, unidade: "evento", marca: "Arena Games" },
-  { nome: "Campeonato c/ Marca Patrocinadora", descricao: "Torneio com premiação e transmissão ao vivo sob a marca do cliente.", categoria: "evento", preco: 1000, unidade: "edição", marca: "Arena Games" },
+  { nome: "Evento Corporativo na Arena", descricao: "Team building e confraternização com estrutura gamer completa.", categoria: "evento", preco: 1000, unidade: "evento", marca: "Wolf Arena" },
+  { nome: "Campeonato c/ Marca Patrocinadora", descricao: "Torneio com premiação e transmissão ao vivo sob a marca do cliente.", categoria: "evento", preco: 1000, unidade: "edição", marca: "Wolf Arena" },
 ];
 
 const res = await fetch(`${URL_}/rest/v1/produtos`, {

@@ -340,7 +340,7 @@ async function testInterimResultsLogic() {
 // ── Main ──────────────────────────────────────────────────────────────────────
 async function main() {
   console.log('═══════════════════════════════════════════')
-  console.log('  TESTE DE VOZ — CRM Arena Wolf')
+  console.log('  TESTE DE VOZ — CRM Wolf Tech')
   console.log(`  BOT_URL: ${BOT_URL}`)
   console.log('═══════════════════════════════════════════')
 

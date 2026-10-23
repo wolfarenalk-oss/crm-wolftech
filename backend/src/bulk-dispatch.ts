@@ -174,7 +174,7 @@ async function processBatch(batchId: string, req: BulkRequest): Promise<void> {
       const message = templateContent ? renderTemplate(templateContent, vars) : renderTemplate(req.body, vars)
 
       if (req.canal === 'email') {
-        const subject = req.subject ? renderTemplate(req.subject, vars) : 'CRM Arena Wolf'
+        const subject = req.subject ? renderTemplate(req.subject, vars) : 'CRM Wolf Tech'
         const result = await sendEmail({
           to: target.to,
           subject,

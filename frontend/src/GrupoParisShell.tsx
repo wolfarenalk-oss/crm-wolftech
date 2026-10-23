@@ -251,7 +251,7 @@ function SistemaPlaceholder({ sistema, onVoltar }: { sistema: string; onVoltar: 
             <p className="text-sm font-medium mb-2">🚧 Em Desenvolvimento</p>
             <p className="text-sm opacity-90">
               Este módulo faz parte da estratégia do Cérebro Wolf para integrar
-              todas as operações do Arena Wolf em um único ecossistema empresarial inteligente.
+              todas as operações do Wolf Tech em um único ecossistema empresarial inteligente.
             </p>
           </div>
           <button

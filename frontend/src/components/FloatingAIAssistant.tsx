@@ -30,7 +30,7 @@ interface MeetingSuggestion {
   type: 'tip' | 'objection' | 'question' | 'closing'
 }
 
-const SYSTEM_PROMPT = `Você é o Assistente Comercial IA da Arena Wolf — grupo de tecnologia, mídia e treinamento comercial.
+const SYSTEM_PROMPT = `Você é o Assistente Comercial IA da Wolf Tech — grupo de tecnologia, mídia e treinamento comercial.
 Seu papel é ajudar vendedores em tempo real com:
 1. Correção e melhoria de mensagens e emails para clientes
 2. Sugestões de argumentos e respostas para objeções
@@ -54,7 +54,7 @@ REGRAS DE RESPOSTA:
 - Use formatação simples, sem markdown pesado
 - Fale como um colega consultor, não como robô`
 
-const MEETING_SYSTEM = `Você é um coach de vendas em tempo real da Arena Wolf. Está ouvindo uma reunião/call entre um vendedor e um cliente.
+const MEETING_SYSTEM = `Você é um coach de vendas em tempo real da Wolf Tech. Está ouvindo uma reunião/call entre um vendedor e um cliente.
 
 CATÁLOGO:
 ${TEXTO_CATALOGO}

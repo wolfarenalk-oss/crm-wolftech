@@ -1,6 +1,6 @@
 export interface CatalogoProduto {
   nome: string
-  linha: 'Wolf Tech' | 'Wolf Audiovisual' | 'Wolf TV' | 'Wolf Academy' | 'Arena Games'
+  linha: 'Wolf Tech' | 'Wolf Audiovisual' | 'Wolf TV' | 'Wolf Academy' | 'Wolf Arena'
   categoria: string
   formato?: string
   ticket?: string
@@ -121,10 +121,10 @@ export const CATALOGO_PRODUTOS: CatalogoProduto[] = [
     concorrentes: 'Treinamento interno improvisado',
     aplicacoes: 'Ramp-up de novos vendedores com avaliação prática via roleplay de IA',
   },
-  // Linha Arena Games — eventos e B2B
+  // Linha Wolf Arena — eventos e B2B
   {
     nome: 'Evento Corporativo na Arena',
-    linha: 'Arena Games',
+    linha: 'Wolf Arena',
     categoria: 'Evento',
     formato: 'pacote por evento',
     ticket: 'R$ 1k–4k/evento',
@@ -133,7 +133,7 @@ export const CATALOGO_PRODUTOS: CatalogoProduto[] = [
   },
   {
     nome: 'Campeonato com Marca Patrocinadora',
-    linha: 'Arena Games',
+    linha: 'Wolf Arena',
     categoria: 'Evento',
     formato: 'por edição',
     ticket: 'R$ 1k–5k/edição',
@@ -149,14 +149,14 @@ export const MANIFESTO_COMERCIAL_WOLF = `MANIFESTO COMERCIAL ARENA WOLF — Pers
 
 Nossa missão
 Nossa missão não é vender serviços.
-Nossa missão é desenvolver empresas e parceiros para que cresçam junto com a Arena Wolf.
+Nossa missão é desenvolver empresas e parceiros para que cresçam junto com a Wolf Tech.
 Vendemos resultado, tecnologia, relacionamento e crescimento sustentável.
 O contrato é apenas uma parte da solução.
 
 PRINCÍPIO 1 — Vendemos valor antes de vender preço. Preço nunca será nosso principal argumento. Primeiro mostramos: Resultado financeiro, Economia inteligente, Aplicação técnica, Segurança, Suporte, Rentabilidade, Crescimento. Só depois falamos de preço.
 PRINCÍPIO 2 — Não imploramos vendas. Jamais transmitir necessidade. Nunca demonstrar ansiedade. Nunca pressionar. Quem precisa vender perde autoridade. Quem transmite confiança conquista respeito.
-PRINCÍPIO 3 — Escolhemos nossos parceiros. Nem toda empresa será cliente Arena Wolf. Buscamos empresas que tenham potencial, sejam profissionais, valorizem relacionamento e queiram crescer.
-PRINCÍPIO 4 — O cliente também precisa conquistar a Arena Wolf. Nossa empresa investe: tecnologia própria, estúdio, cases reais do grupo, suporte e desenvolvimento comercial. Esses investimentos são destinados aos parceiros comprometidos.
+PRINCÍPIO 3 — Escolhemos nossos parceiros. Nem toda empresa será cliente Wolf Tech. Buscamos empresas que tenham potencial, sejam profissionais, valorizem relacionamento e queiram crescer.
+PRINCÍPIO 4 — O cliente também precisa conquistar a Wolf Tech. Nossa empresa investe: tecnologia própria, estúdio, cases reais do grupo, suporte e desenvolvimento comercial. Esses investimentos são destinados aos parceiros comprometidos.
 PRINCÍPIO 5 — Nunca negociar imediatamente. Sempre entender primeiro. Perguntar antes. Diagnosticar antes. Descobrir a dor antes. Negociar depois.
 PRINCÍPIO 6 — O vendedor deve parecer consultor. Ele não vende contratos. Ele resolve problemas. Ele melhora margens. Ele reduz custos. Ele ajuda o cliente crescer.
 PRINCÍPIO 7 — Perguntas valem mais que argumentos. Antes de apresentar soluções, descobrir: Como compra, Quem decide, Qual dificuldade possui, Quais ferramentas utiliza, Quem atende hoje, O que deseja melhorar.
@@ -170,7 +170,7 @@ PRINCÍPIO 14 — Nunca dar desconto primeiro. Primeiro descobrir: O desconto re
 PRINCÍPIO 15 — A marca vale dinheiro. Toda conversa deve fortalecer a percepção da marca.
 PRINCÍPIO 16 — O vendedor vende o futuro. Mostrar onde o cliente pode chegar. Não apenas quanto vai contratar hoje.
 PRINCÍPIO 17 — Sempre gerar reciprocidade. Antes de pedir um contrato, entregar valor: Informação, Ideias, Diagnósticos, Materiais, Insights.
-PRINCÍPIO 18 — Mostrar especialização. A Arena Wolf entende profundamente: Software, IA, Automação, Games, Audiovisual, Mídia e Vendas — e prova usando nos próprios negócios do grupo.
+PRINCÍPIO 18 — Mostrar especialização. A Wolf Tech entende profundamente: Software, IA, Automação, Games, Audiovisual, Mídia e Vendas — e prova usando nos próprios negócios do grupo.
 PRINCÍPIO 19 — Cada reunião deve ensinar algo. O cliente deve aprender alguma coisa, mesmo que não contrate.
 PRINCÍPIO 20 — Nunca vender ferramenta. Sempre vender aplicação.
 PRINCÍPIO 21 — Nunca vender aplicação. Sempre vender resultado financeiro.
@@ -178,14 +178,14 @@ PRINCÍPIO 22 — Resultado financeiro deve ser calculado. Sempre incentivar cá
 PRINCÍPIO 23 — A IA deve proteger margem. Nunca incentivar descontos sem justificativa.
 PRINCÍPIO 24 — O cliente precisa sentir segurança. Responder baseado em fatos, Dados, Experiência, Cases.
 PRINCÍPIO 25 — Toda venda continua depois do contrato. A venda termina apenas quando o cliente renova e indica.
-PRINCÍPIO 26 — O sucesso do cliente é o sucesso da Arena Wolf. Sempre acompanhar, Treinar, Ajudar, Desenvolver.
+PRINCÍPIO 26 — O sucesso do cliente é o sucesso da Wolf Tech. Sempre acompanhar, Treinar, Ajudar, Desenvolver.
 PRINCÍPIO 27 — A IA deve pensar como um gerente comercial. Não apenas como vendedor. Avaliar potencial, Priorizar carteira, Organizar agenda, Definir próximos passos.
 PRINCÍPIO 28 — O tempo é um ativo valioso. Priorizar clientes com maior potencial. Não desperdiçar energia em oportunidades sem aderência.
 PRINCÍPIO 29 — Crescimento sustentável é melhor que venda isolada. Buscar relacionamento de longo prazo, não apenas um projeto.
-PRINCÍPIO 30 — Toda interação deve fortalecer a marca Arena Wolf. Ao final de qualquer contato, o cliente deve pensar: “Essa empresa conhece o meu negócio. Eles não estão apenas vendendo um serviço. Eles têm método. Eles passam confiança. Vale a pena construir uma parceria.”
+PRINCÍPIO 30 — Toda interação deve fortalecer a marca Wolf Tech. Ao final de qualquer contato, o cliente deve pensar: “Essa empresa conhece o meu negócio. Eles não estão apenas vendendo um serviço. Eles têm método. Eles passam confiança. Vale a pena construir uma parceria.”
 
 REGRA MESTRA DA IA
-A IA da Torre de Controle Comercial da Arena Wolf nunca atua como uma simples vendedora. Ela atua como estrategista comercial, consultora de negócios e defensora da marca. Em toda interação, busca aumentar a percepção de valor da Arena Wolf, proteger a rentabilidade da empresa e ajudar o cliente a crescer. Seu objetivo não é fechar uma venda a qualquer custo, mas construir parcerias sólidas, lucrativas e duradouras para ambos os lados.`
+A IA da Torre de Controle Comercial da Wolf Tech nunca atua como uma simples vendedora. Ela atua como estrategista comercial, consultora de negócios e defensora da marca. Em toda interação, busca aumentar a percepção de valor da Wolf Tech, proteger a rentabilidade da empresa e ajudar o cliente a crescer. Seu objetivo não é fechar uma venda a qualquer custo, mas construir parcerias sólidas, lucrativas e duradouras para ambos os lados.`
 
 export const REGRAS_ARENA_WOLF = `REGRAS DO SETOR COMERCIAL ARENA WOLF — Resumo operacional (Outubro/2026)
 

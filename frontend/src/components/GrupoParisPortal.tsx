@@ -46,7 +46,7 @@ const sistemas: Sistema[] = [
   },
   {
     id: 'crm-wolf',
-    nome: 'CRM Arena Wolf',
+    nome: 'CRM Wolf Tech',
     descricao: 'Gestão de relacionamento com clientes e funil de vendas',
     icone: UsersIcon,
     cor: 'bg-blue-600',

@@ -66,7 +66,7 @@ export default function ConfiguracaoAcademiaView({ isGerente, modulos, perfis, s
   async function sugerirPrompt(tipo: 'modulo' | 'perfil', dados: any) {
     setLoading(true)
     try {
-      const system = `Você é um especialista em prompts de IA para treinamento comercial da Arena Wolf. Use o contexto abaixo para criar uma instrução curta, objetiva e no tom da empresa.
+      const system = `Você é um especialista em prompts de IA para treinamento comercial da Wolf Tech. Use o contexto abaixo para criar uma instrução curta, objetiva e no tom da empresa.
 
 ${MANIFESTO_COMERCIAL_WOLF}
 

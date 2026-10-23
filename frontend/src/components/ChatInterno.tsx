@@ -18,7 +18,7 @@ interface ChatInternoProps {
 
 const SUPORTE_CONTATO: Vendedor = {
   id: -1,
-  nome: 'Suporte GArena Wolf',
+  nome: 'Suporte Wolf Tech',
   email: 'suporte@garenawolf.com',
   telefone: '',
   usuario: 'suporte',
@@ -237,7 +237,7 @@ export default function ChatInterno({ loggedUser, vendedores, onClose, onUnreadC
           ) : selectedUser.id === -1 ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center px-6 gap-3">
               <span className="text-4xl">🆘</span>
-              <p className="text-sm font-semibold text-gray-700">Suporte GArena Wolf</p>
+              <p className="text-sm font-semibold text-gray-700">Suporte Wolf Tech</p>
               <p className="text-xs text-gray-500">Para entrar em contato com o suporte técnico, envie um email para:<br />
                 <a href="mailto:suporte@garenawolf.com" className="text-primary-600 hover:underline font-medium">
                   suporte@garenawolf.com

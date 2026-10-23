@@ -1,5 +1,5 @@
 /**
- * TTS (Text-to-Speech) endpoint — CRM Arena Wolf
+ * TTS (Text-to-Speech) endpoint — CRM Wolf Tech
  *
  * Suporta:
  *  1. ElevenLabs  — qualidade máxima, voz ultrarrealista

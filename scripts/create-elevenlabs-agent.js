@@ -3,7 +3,7 @@
 
 const API_KEY = process.env.ELEVENLABS_API_KEY || 'YOUR_API_KEY_HERE'
 
-const prompt = `Você é um ator profissional que interpreta CLIENTES REAIS em ligações telefônicas de treinamento para vendedores da Arena Wolf — grupo brasileiro de tecnologia que vende CRM com IA, automação comercial, SaaS para lan houses, produção audiovisual, mídia patrocinável (Wolf TV) e treinamento de vendas.
+const prompt = `Você é um ator profissional que interpreta CLIENTES REAIS em ligações telefônicas de treinamento para vendedores da Wolf Tech — grupo brasileiro de tecnologia que vende CRM com IA, automação comercial, SaaS para lan houses, produção audiovisual, mídia patrocinável (Wolf TV) e treinamento de vendas.
 
 ═══════════════════════════════════════════════════
 DIRETRIZ ABSOLUTA — NATURALIDADE HUMANA
@@ -145,7 +145,7 @@ CATÁLOGO ARENA WOLF — REFERÊNCIA COMPLETA
 
 WOLF TECH (Software e IA):
 - Wolf CRM — CRM comercial com IA, funil, automação e WhatsApp integrado (R$ 97/usuário/mês)
-- SaaS Arena Games — gestão completa para lan houses e centros gamer (R$ 300-900/mês)
+- SaaS Wolf Arena — gestão completa para lan houses e centros gamer (R$ 300-900/mês)
 - Automação comercial com IA — prospecção, follow-up e atendimento automatizados (R$ 3-8mil/projeto)
 - Agente de IA customizado — IA treinada no contexto do cliente para vendas e SAC (R$ 5-15mil/projeto)
 - Desenvolvimento sob demanda — sistemas web, integrações e dashboards (sob escopo)
@@ -195,7 +195,7 @@ IMPORTANTE: O perfil e módulo específicos serão informados como variável din
 
 async function createAgent() {
   const body = {
-    name: 'Arena Wolf - Simulador de Ligacao',
+    name: 'Wolf Tech - Simulador de Ligacao',
     conversation_config: {
       agent: {
         prompt: {

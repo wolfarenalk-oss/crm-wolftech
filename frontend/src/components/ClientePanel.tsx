@@ -107,7 +107,7 @@ function calcStatusAutomatico(c: { statusCliente?: string; etapa?: string; dataU
   return c.statusCliente || 'prospecto'
 }
 
-const etapaLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Amostra', 'amostra_perdida': 'Amostra Perdida', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up', 'inativo': 'Clientes Inativos', 'perdido': 'Perdido' }
+const etapaLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'amostra_perdida': 'Demo Encerrada', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up', 'inativo': 'Clientes Inativos', 'perdido': 'Perdido' }
 const etapaCores: Record<string, string> = { 'lead': 'bg-emerald-100 text-emerald-800', 'prospecção': 'bg-sky-100 text-sky-800', 'amostra': 'bg-amber-100 text-amber-800', 'amostra_perdida': 'bg-orange-100 text-orange-800', 'proposta': 'bg-indigo-100 text-indigo-800', 'negociacao': 'bg-purple-100 text-purple-800', 'follow_up': 'bg-blue-100 text-blue-800', 'inativo': 'bg-gray-200 text-gray-700', 'perdido': 'bg-red-100 text-red-800' }
 const catLabels: Record<string, string> = { preco: 'Preço', prazo: 'Prazo', qualidade: 'Qualidade', concorrencia: 'Concorrência', sem_resposta: 'Sem resposta', outro: 'Outro' }
 const tipoInteracaoIcon: Record<string, string> = { email: '📧', whatsapp: '💬', ligacao: '📞', reuniao: '🤝', instagram: '📸', linkedin: '💼', nota: '📝' }
@@ -692,7 +692,7 @@ export default function ClientePanel({
         dataCriacao: new Date().toISOString(), dataEnvio: new Date().toISOString(),
         totalValor: pedidoTotal, tipo: pedidoTipo, formaPagamento: pedidoFormaPagamento, tipoFrete: pedidoFrete || undefined,
       })
-      addNotificacao('success', 'Pedido enviado', `Pedido ${numero} — ${pedidoTipo === 'venda' ? `R$ ${pedidoTotal.toFixed(2)}` : 'Amostra sem valor'}`, c.id)
+      addNotificacao('success', 'Pedido enviado', `Pedido ${numero} — ${pedidoTipo === 'venda' ? `R$ ${pedidoTotal.toFixed(2)}` : 'Demo sem valor'}`, c.id)
       setPedidoItens([]); setPedidoObs(''); setPedidoFrete(''); setPedidoTipo('venda'); setPedidoFormaPagamento(DEFAULT_PAYMENT_TERM); setShowPedido(false)
     } catch { addNotificacao('error', 'Erro', 'Falha ao enviar pedido', c.id) }
     setPedidoSaving(false)
@@ -774,7 +774,7 @@ export default function ClientePanel({
                   </div>
                 )
               })()}
-              {/* Última Amostra */}
+              {/* Última Demo */}
               {c.dataUltimaAmostra && (
                 <span className="text-[11px] text-gray-500">
                   🧪 Última amostra: <strong className="text-gray-700">{new Date(c.dataUltimaAmostra).toLocaleDateString('pt-BR')}</strong>
@@ -1029,7 +1029,7 @@ export default function ClientePanel({
               )}
               {c.etapa === 'prospecção' && (
                 <>
-                  <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-yellow-600 text-white rounded-apple hover:bg-yellow-700">📦 Enviar Amostra</button>
+                  <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-yellow-600 text-white rounded-apple hover:bg-yellow-700">📦 Enviar Demo</button>
                   <button onClick={() => { onMoverCliente(c.id, 'proposta', { etapaAnterior: 'prospecção', dataEntradaEtapa: new Date().toISOString() }); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-indigo-600 text-white rounded-apple hover:bg-indigo-700">📋 Ir para Proposta</button>
                 </>
               )}
@@ -1046,19 +1046,19 @@ export default function ClientePanel({
                           setShowAvaliarAmostra(true)
                         }}
                         className="px-3 py-1.5 text-xs font-medium bg-green-600 text-white rounded-apple hover:bg-green-700"
-                      >🧪 Resultado da Amostra</button>
+                      >💻 Resultado da Demo</button>
                     </>
                   )}
                   {c.statusAmostra === 'cancelamento_pendente' && (
                     <div className="bg-amber-50 border border-amber-200 rounded-apple p-2.5 space-y-2">
                       <p className="text-xs text-amber-800 font-medium">⏳ Cancelamento aguardando aprovação do gerente.</p>
                       {isGerente && (
-                        <button onClick={async () => { if (confirm(`Aprovar cancelamento da amostra de ${c.razaoSocial}?`)) { await onMoverCliente(c.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }); onClose() } }} className="w-full px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">✅ Aprovar Cancelamento</button>
+                        <button onClick={async () => { if (confirm(`Aprovar cancelamento da demo de ${c.razaoSocial}?`)) { await onMoverCliente(c.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }); onClose() } }} className="w-full px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">✅ Aprovar Cancelamento</button>
                       )}
                     </div>
                   )}
                   {c.statusAmostra !== 'cancelamento_pendente' && !['aprovada', 'reprovada', 'faturado', 'expedido', 'entregue'].includes(c.statusAmostra || '') && (
-                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de amostra para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded-apple hover:bg-red-100">❌ Cancelar Envio</button>
+                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de demo para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded-apple hover:bg-red-100">❌ Cancelar Envio</button>
                   )}
                 </>
               )}
@@ -1068,18 +1068,18 @@ export default function ClientePanel({
                     <div className="bg-amber-50 border border-amber-200 rounded-apple p-2.5 space-y-2">
                       <p className="text-xs text-amber-800 font-medium">⏳ Cancelamento aguardando aprovação do gerente.</p>
                       {isGerente && (
-                        <button onClick={async () => { if (confirm(`Aprovar cancelamento da amostra de ${c.razaoSocial}?`)) { await onMoverCliente(c.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }); onClose() } }} className="w-full px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">✅ Aprovar Cancelamento</button>
+                        <button onClick={async () => { if (confirm(`Aprovar cancelamento da demo de ${c.razaoSocial}?`)) { await onMoverCliente(c.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }); onClose() } }} className="w-full px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">✅ Aprovar Cancelamento</button>
                       )}
                     </div>
                   )}
                   {c.statusAmostra !== 'cancelamento_pendente' && (
-                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de amostra para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded-apple hover:bg-red-100">🚫 Cancelar Envio</button>
+                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de demo para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded-apple hover:bg-red-100">🚫 Cancelar Envio</button>
                   )}
                 </>
               )}
               {c.etapa === 'proposta' && (
                 <>
-                  <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">📦 Enviar Amostra</button>
+                  <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">📦 Enviar Demo</button>
                   <button onClick={() => { onTriggerNegociacao(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-purple-600 text-white rounded-apple hover:bg-purple-700">💰 Negociar</button>
                 </>
               )}
@@ -1238,7 +1238,7 @@ export default function ClientePanel({
                 </div>
               )}
               {c.etapa === 'amostra_perdida' && (c.tentativaAmostra || 0) < 2 && (
-                <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">🔄 2ª Tentativa Amostra</button>
+                <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">🔄 2ª Tentativa Demo</button>
               )}
               {c.etapa === 'inativo' && (
                 <button onClick={() => { onMoverCliente(c.id, 'prospecção', { motivoPerda: undefined, categoriaPerda: undefined, dataPerda: undefined }); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-blue-600 text-white rounded-apple hover:bg-blue-700">🔄 Reativar</button>
@@ -1780,7 +1780,7 @@ export default function ClientePanel({
                         <div key={p.id} className="px-4 py-2.5 hover:bg-gray-50">
                           <div className="flex items-center justify-between gap-2">
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-medium text-gray-900">{p.numero} {p.tipo === 'bonificacao' && <span className="text-[9px] bg-amber-100 text-amber-700 px-1 rounded">amostra</span>}</p>
+                              <p className="text-sm font-medium text-gray-900">{p.numero} {p.tipo === 'bonificacao' && <span className="text-[9px] bg-amber-100 text-amber-700 px-1 rounded">demo</span>}</p>
                               <p className="text-[11px] text-gray-500">{new Date(p.dataCriacao).toLocaleDateString('pt-BR')} · {(p.itens || []).length} item(ns)</p>
                             </div>
                             <div className="text-right flex-shrink-0 space-y-1">
@@ -3102,7 +3102,7 @@ export default function ClientePanel({
 
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold text-gray-900">
-                  {ehBonificacao ? 'Amostra/bonificação' : `Total: R$ ${totalEdit.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
+                  {ehBonificacao ? 'Demo/bonificação' : `Total: R$ ${totalEdit.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
                 </p>
                 <div className="flex gap-3">
                   <button onClick={() => setEditPedido(null)} disabled={editPedidoSaving}
@@ -3140,7 +3140,7 @@ export default function ClientePanel({
         )
       })()}
 
-      {/* Modal: Avaliação por Item de Amostra */}
+      {/* Modal: Avaliação por Item de Demo */}
       {showAvaliarAmostra && (() => {
         const pedidoAmostra = (todosPedidos || []).find(p => p.clienteId === c.id && p.tipo === 'bonificacao')
         const itens = pedidoAmostra?.itens || []
@@ -3194,13 +3194,13 @@ export default function ClientePanel({
           <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[60] p-4" onClick={() => setShowAvaliarAmostra(false)}>
             <div className="bg-white rounded-apple shadow-apple-lg max-w-lg w-full p-6 space-y-4" onClick={e => e.stopPropagation()}>
               <div>
-                <h2 className="text-lg font-semibold text-gray-900">🧪 Resultado da Amostra por Item</h2>
+                <h2 className="text-lg font-semibold text-gray-900">💻 Resultado da Demo por Item</h2>
                 <p className="text-sm text-gray-500 mt-0.5">{c.razaoSocial} — Classifique cada produto como Aprovado ou Reprovado</p>
               </div>
 
               {itens.length === 0 ? (
                 <div className="text-center py-6 text-gray-400 text-sm">
-                  <p>Nenhum item encontrado no pedido de amostra.</p>
+                  <p>Nenhum item encontrado no pedido de demo.</p>
                   <p className="text-xs mt-1">Use os botões gerais de Homologado / Denegado.</p>
                   <div className="flex gap-3 justify-center mt-4">
                     <button onClick={async () => { const hoje = new Date().toISOString().split('T')[0]; onMoverCliente(c.id, 'proposta', { resultadoAmostra: 'aprovada', dataResultadoAmostra: hoje }); await criarNovoCicloEmProposta(); setShowAvaliarAmostra(false); onClose() }} className="px-4 py-2 bg-green-600 text-white rounded-apple text-sm hover:bg-green-700">✅ Aprovado</button>
@@ -3254,8 +3254,8 @@ export default function ClientePanel({
                           ? '✅ Todos homologados — cliente volta para Proposta e novo card será criado'
                           : '✅ Todos homologados — cliente será movido para Proposta'
                         : algumReprovado && !todosAprovados
-                          ? '⚠️ Resultado parcial — cliente será movido para Amostra Perdida, denegados registrados'
-                          : '🚫 Todos denegados — cliente será movido para Amostra Perdida'}
+                          ? '⚠️ Resultado parcial — cliente será movido para Demo Encerrada, denegados registrados'
+                          : '🚫 Todos denegados — cliente será movido para Demo Encerrada'}
                     </p>
                   )}
                   <div className="flex justify-end gap-3">

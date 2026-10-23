@@ -293,9 +293,9 @@ export default function FunilModals({
         tipoFrete: pedidoFrete,
       })
       confirmAmostra()
-      showToast?.('success', `Pedido ${numero} de amostra enviado com sucesso`)
+      showToast?.('success', `Pedido ${numero} de demo enviado com sucesso`)
     } catch {
-      showToast?.('error', 'Falha ao enviar pedido desta amostra.')
+      showToast?.('error', 'Falha ao enviar pedido desta demo.')
     } finally {
       setPedidoSaving(false)
     }
@@ -357,7 +357,7 @@ export default function FunilModals({
                 <div className="p-4 border-b border-gray-100 space-y-3 flex-shrink-0">
                   {draggedItem?.fromStage === 'amostra_perdida' && (
                     <div className="bg-amber-50 border border-amber-200 rounded-apple p-3">
-                      <p className="text-xs text-amber-800 font-medium">⚠️ Esta é a 2ª tentativa de amostra.</p>
+                      <p className="text-xs text-amber-800 font-medium">⚠️ Esta é a 2ª tentativa de demo.</p>
                       {draggedItem.cliente.motivoReprovacao && <p className="text-xs text-amber-700 mt-0.5">Motivo anterior: {draggedItem.cliente.motivoReprovacao}</p>}
                     </div>
                   )}
@@ -426,11 +426,11 @@ export default function FunilModals({
 
             {/* Footer */}
             <div className="px-4 sm:px-6 py-4 border-t border-gray-200 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
-              <p className="text-xs text-gray-400">Cliente será movido para Amostra após envio</p>
+              <p className="text-xs text-gray-400">Cliente será movido para Demo / Piloto após envio</p>
               <div className="flex gap-3">
                 <button onClick={cancelAmostra} className="px-4 py-2 bg-white border border-gray-300 rounded-apple hover:bg-gray-50 text-sm">Cancelar</button>
                 <button onClick={handleEnviarAmostraPedido} disabled={pedidoItens.length === 0 || !pedidoFrete || pedidoSaving} className="px-5 py-2 bg-yellow-600 text-white rounded-apple hover:bg-yellow-700 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed">
-                  {pedidoSaving ? 'Enviando...' : 'Enviar Amostra'}
+                  {pedidoSaving ? 'Enviando...' : 'Enviar Demo'}
                 </button>
               </div>
             </div>

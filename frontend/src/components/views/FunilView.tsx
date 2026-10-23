@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { Cliente, Vendedor, Interacao, Pedido, FunilViewProps, PropostaHistorico } from '../../types'
 import { diasDesde, getCardUrgencia, getNextAction, mapEtapaAgendor, mapCategoriaPerdaAgendor, sortCards, prazosEtapa } from '../../utils/funil-logic'
 import { stageLabels, subStatusAmostraLabels, subStatusFollowUpLabels } from '../../utils/constants'
@@ -324,8 +324,8 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
   const allStages = [
     { title: 'Leads', key: 'lead', badge: 'bg-emerald-100 text-emerald-800', icon: '🌐', prob: 0.05, gerenteOnly: true },
     { title: 'Prospecção', key: 'prospecção', badge: 'bg-sky-100 text-sky-800', icon: '🔎', prob: 0.10, gerenteOnly: false },
-    { title: 'Amostra', key: 'amostra', badge: 'bg-amber-100 text-amber-800', icon: '🧪', prob: 0.25, gerenteOnly: false },
-    { title: 'Amostra Finalizada', key: 'amostra_perdida', badge: 'bg-orange-100 text-orange-800', icon: '🚫', prob: 0.05, gerenteOnly: false },
+    { title: 'Demo / Piloto', key: 'amostra', badge: 'bg-amber-100 text-amber-800', icon: '💻', prob: 0.25, gerenteOnly: false },
+    { title: 'Demo Encerrada', key: 'amostra_perdida', badge: 'bg-orange-100 text-orange-800', icon: '🚫', prob: 0.05, gerenteOnly: false },
     { title: 'Inativos', key: 'inativo', badge: 'bg-gray-200 text-gray-700', icon: '💤', prob: 0.10, gerenteOnly: false },
     { title: 'Proposta', key: 'proposta', badge: 'bg-indigo-100 text-indigo-800', icon: '📋', prob: 0.40, gerenteOnly: false },
     { title: 'Negociação', key: 'negociacao', badge: 'bg-purple-100 text-purple-800', icon: '🤝', prob: 0.60, gerenteOnly: false },
@@ -726,7 +726,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
         <input type="text" value={filterLocalizacao} onChange={e => setFilterLocalizacao(e.target.value)} placeholder="Local" className="px-2 py-1.5 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 rounded-xl text-xs w-24 focus:outline-none focus:ring-2 focus:ring-primary-400" />
 
         <div className="h-5 w-px bg-gray-300" />
-        <button onClick={() => setHideAmostraPerdida(v => !v)} className={`h-7 w-7 flex items-center justify-center rounded-md text-xs border transition-colors ${hideAmostraPerdida ? 'bg-white border-gray-300 text-gray-400 hover:bg-gray-50' : 'bg-orange-50 text-orange-600 border-orange-200'}`} title={hideAmostraPerdida ? 'Mostrar Amostra Perdida' : 'Ocultar Amostra Perdida'}>
+        <button onClick={() => setHideAmostraPerdida(v => !v)} className={`h-7 w-7 flex items-center justify-center rounded-md text-xs border transition-colors ${hideAmostraPerdida ? 'bg-white border-gray-300 text-gray-400 hover:bg-gray-50' : 'bg-orange-50 text-orange-600 border-orange-200'}`} title={hideAmostraPerdida ? 'Mostrar Demo Encerrada' : 'Ocultar Demo Encerrada'}>
           🚫
         </button>
         <button onClick={() => setHideInativos(v => !v)} className={`h-7 w-7 flex items-center justify-center rounded-md text-xs border transition-colors ${hideInativos ? 'bg-white border-gray-300 text-gray-400 hover:bg-gray-50' : 'bg-gray-100 text-gray-600 border-gray-300'}`} title={hideInativos ? 'Mostrar Inativos' : 'Ocultar Inativos'}>
@@ -1129,12 +1129,12 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
             <div className="bg-red-600 px-6 py-4">
               <h2 className="text-white font-bold text-lg flex items-center gap-2">
-                🔒 Ação Obrigatória — Amostra Vencida
+                🔒 Ação Obrigatória — Demo Vencida
               </h2>
               <p className="text-red-100 text-sm mt-1">
                 {amostraLockedClients.length === 1
-                  ? 'Este cliente está há mais de 45 dias em Amostra sem resultado.'
-                  : `${amostraLockedClients.length} clientes estão há mais de 45 dias em Amostra sem resultado.`}
+                  ? 'Este cliente está há mais de 45 dias em Demo sem resultado.'
+                  : `${amostraLockedClients.length} clientes estão há mais de 45 dias em Demo sem resultado.`}
               </p>
             </div>
             <div className="px-6 py-4 max-h-[400px] overflow-y-auto space-y-3">
@@ -1145,7 +1145,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-semibold text-sm text-gray-900">{c.razaoSocial}</p>
-                        <p className="text-xs text-gray-500">{dias} dias em Amostra</p>
+                        <p className="text-xs text-gray-500">{dias} dias em Demo</p>
                       </div>
                     </div>
                     <div className="flex gap-2 mt-3">
@@ -1170,7 +1170,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                               resultadoAmostra: 'reprovada',
                               dataResultadoAmostra: new Date().toISOString().split('T')[0],
                               categoriaPerda: 'qualidade',
-                              motivoPerda: 'Amostra reprovada (sem mais tentativas)',
+                              motivoPerda: 'Demo reprovada (sem mais tentativas)',
                               dataPerda: new Date().toISOString().split('T')[0],
                             })
                           } else {
@@ -1184,7 +1184,7 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
                         }}
                         className="flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-3 rounded-lg text-sm transition-colors"
                       >
-                        ❌ Reprovada{(c.tentativaAmostra || 0) >= 2 ? ' → Perdido' : ' → Amostra Perdida'}
+                        ❌ Reprovada{(c.tentativaAmostra || 0) >= 2 ? ' → Perdido' : ' → Demo Encerrada'}
                       </button>
                     </div>
                   </div>

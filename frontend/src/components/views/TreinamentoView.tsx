@@ -55,7 +55,7 @@ const DEFAULT_MODULES: ModuloTreinamento[] = [
   { id: 2, ordem: 1, ativo: true, titulo: 'Qualificação BANT', descricao: 'Descobrir orçamento, autoridade, necessidade e timing', objetivo: 'Objetivo: entender o perfil completo antes de propor.', emoji: '🔍', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
   { id: 3, ordem: 2, ativo: true, titulo: 'Objeção: Preço', descricao: 'Lidar com "está caro" e "o concorrente é mais barato"', objetivo: 'Objetivo: reverter objeção de preço e avançar.', emoji: '💸', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
   { id: 4, ordem: 3, ativo: true, titulo: 'Objeção: Prazo & Frete', descricao: 'Negociar prazos de pagamento e condições CIF/FOB', objetivo: 'Objetivo: fechar condições logísticas favoráveis.', emoji: '🚚', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 5, ordem: 4, ativo: true, titulo: 'Solicitação de Amostra', descricao: 'Converter interesse em amostra física com data de retorno', objetivo: 'Objetivo: cliente aceita receber amostra com prazo de feedback.', emoji: '🧪', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 5, ordem: 4, ativo: true, titulo: 'Agendamento de Demo', descricao: 'Converter interesse em demonstração agendada com follow-up', objetivo: 'Objetivo: cliente aceita agendar uma demo com data definida.', emoji: '🧪', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
   { id: 6, ordem: 5, ativo: true, titulo: 'Fechamento & Próximo Passo', descricao: 'Propor ação concreta sem ser agressivo', objetivo: 'Objetivo: cliente confirma pedido ou agenda próxima etapa.', emoji: '🤝', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
   { id: 7, ordem: 6, ativo: true, titulo: 'Pós-Venda & Fidelização', descricao: 'Garantir satisfação e abrir oportunidade de recompra', objetivo: 'Objetivo: cliente satisfeito e nova compra agendada.', emoji: '🌟', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
   { id: 8, ordem: 7, ativo: true, titulo: 'Roleplay Livre', descricao: 'Simule uma call completa do zero ao fechamento', objetivo: 'Objetivo: conduzir toda a jornada comercial.', emoji: '🎯', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
@@ -333,7 +333,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
         `Você é um treinador de vendas da Arena Wolf. Catálogo:\n${produtosTexto}\nCrie perguntas práticas sobre aplicações, diferenciais e argumentos de venda.`
       )
       setQuizPergunta(resp)
-    } catch { setQuizPergunta('Qual é o diferencial do Composto Lácteo Horizonte para uma sorveteria?') }
+    } catch { setQuizPergunta('Qual é o principal benefício do Wolf CRM para o time comercial?') }
     setQuizLoading(false)
   }
 

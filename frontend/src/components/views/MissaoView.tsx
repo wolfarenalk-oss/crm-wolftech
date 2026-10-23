@@ -201,7 +201,7 @@ export default function MissaoView({ clientes, vendedores, loggedUser, showToast
                       </select>
                       <input placeholder="Produtos apresentados (vírgulas)" value={resultado[t.id]?.produtos || ''} onChange={e => setResultado((r: any) => ({ ...r, [t.id]: { ...r?.[t.id], produtos: e.target.value } }))} className="w-full border rounded p-2 text-sm" />
                       <input placeholder="Próximos passos" value={resultado[t.id]?.proximos || ''} onChange={e => setResultado((r: any) => ({ ...r, [t.id]: { ...r?.[t.id], proximos: e.target.value } }))} className="w-full border rounded p-2 text-sm" />
-                      <input type="number" placeholder="Amostras entregues" value={resultado[t.id]?.amostras || 0} onChange={e => setResultado((r: any) => ({ ...r, [t.id]: { ...r?.[t.id], amostras: e.target.value } }))} className="w-full border rounded p-2 text-sm" />
+                      <input type="number" placeholder="Demos entregues" value={resultado[t.id]?.amostras || 0} onChange={e => setResultado((r: any) => ({ ...r, [t.id]: { ...r?.[t.id], amostras: e.target.value } }))} className="w-full border rounded p-2 text-sm" />
                       <button onClick={() => checkoutComDados(t)} className="px-3 py-1.5 bg-green-600 text-white text-xs rounded hover:bg-green-700">Confirmar check-out</button>
                     </div>
                   )}

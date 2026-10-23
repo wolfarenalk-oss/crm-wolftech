@@ -705,7 +705,7 @@ const DashboardView: React.FC<DashboardViewFullProps> = ({ clientes, vendedores,
     const motivosFreq = Object.entries(perdasList.reduce((acc, c) => { if (c.motivoPerda) acc[c.motivoPerda] = (acc[c.motivoPerda] || 0) + 1; return acc }, {} as Record<string, number>)).sort((a, b) => b[1] - a[1]).slice(0, 5)
 
     const telaStages = ['lead', 'prospecção', 'amostra', 'proposta', 'negociacao', 'follow_up']
-    const telaLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Amostra', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up' }
+    const telaLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up' }
     const vendTela = vendedores.filter(v => v.ativo).map(v => {
       const clientesV = clientes.filter(c => c.vendedorId === v.id)
       const duracoes: Record<string, number[]> = {}

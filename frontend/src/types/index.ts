@@ -230,7 +230,7 @@ export interface Produto {
   id: number
   nome: string
   descricao: string
-  categoria: 'sacaria' | 'okey_lac' | 'varejo_lacteo' | 'cafe' | 'outros'
+  categoria: 'saas' | 'projeto' | 'recorrente' | 'midia' | 'treinamento' | 'evento' | 'outros'
   preco: number
   unidade: string
   foto: string

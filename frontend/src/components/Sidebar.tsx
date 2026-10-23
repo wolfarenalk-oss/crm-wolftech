@@ -36,9 +36,9 @@ interface SidebarProps {
 }
 
 const viewsPermitidas: Record<Vendedor['cargo'], ViewType[]> = {
-  gerente: ['dashboard', 'aprovacao', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'omie', 'trafico', 'licitacoes', 'templates', 'treinamento', 'produtos', 'pedidos', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac', 'tabela-precos'],
-  vendedor: ['dashboard', 'ia', 'funil', 'clientes', 'tarefas', 'missao', 'mapa', 'templates', 'treinamento', 'protocolos', 'tabela-precos'],
-  sdr: ['ia', 'funil', 'clientes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'templates', 'treinamento', 'pedidos', 'protocolos', 'tabela-precos'],
+  gerente: ['dashboard', 'aprovacao', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'trafico', 'templates', 'treinamento', 'produtos', 'pedidos', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac'],
+  vendedor: ['dashboard', 'ia', 'funil', 'clientes', 'tarefas', 'missao', 'mapa', 'templates', 'treinamento', 'protocolos'],
+  sdr: ['ia', 'funil', 'clientes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'templates', 'treinamento', 'pedidos', 'protocolos'],
 }
 
 const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
@@ -46,10 +46,10 @@ const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
   { id: 'ia', icon: SparklesIcon, label: '🤖 Assistente IA' },
   { id: 'ia-contexto', icon: DocumentTextIcon, label: '📚 Contexto IA' },
   { id: 'criar-automacao', icon: CogIcon, label: '⚙️ Criar Automação' },
-  { id: 'aprovacao', icon: ClipboardDocumentCheckIcon, label: 'Aprovação de Pedidos' },
+  { id: 'aprovacao', icon: ClipboardDocumentCheckIcon, label: 'Aprovação de Propostas' },
   { id: 'funil', icon: FunnelIcon, label: 'Funil Comercial' },
   { id: 'clientes', icon: UserGroupIcon, label: 'Clientes' },
-  { id: 'pedidos', icon: ShoppingCartIcon, label: 'Pedidos' },
+  { id: 'pedidos', icon: ShoppingCartIcon, label: 'Propostas' },
   { id: 'tarefas', icon: ChartBarIcon, label: 'Tarefas' },
   { id: 'missao', icon: FlagIcon, label: 'Missões' },
   { id: 'mapa', icon: MapIcon, label: 'Mapa' },
@@ -60,17 +60,14 @@ const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
   { id: 'treinamento', icon: AcademicCapIcon, label: '🎓 Academia de Vendas' },
   { id: 'automacoes', icon: PaperAirplaneIcon, label: 'Automações' },
   { id: 'prospeccao', icon: MagnifyingGlassIcon, label: 'Prospecção' },
-  { id: 'baseleads', icon: BeakerIcon, label: '🍦 Base de Leads RF' },
+  { id: 'baseleads', icon: BeakerIcon, label: '📇 Base de Leads' },
   { id: 'social', icon: MagnifyingGlassIcon, label: 'Busca Social' },
   { id: 'integracoes', icon: SparklesIcon, label: 'Integrações' },
   { id: 'equipe', icon: UserGroupIcon, label: 'Equipe' },
   { id: 'relatorios', icon: ChartBarIcon, label: 'Relatórios' },
-  { id: 'omie', icon: CloudArrowUpIcon, label: 'Omie ERP' },
   { id: 'trafico', icon: ChartBarIcon, label: '📊 Tráfego Pago' },
-  { id: 'licitacoes', icon: BuildingLibraryIcon, label: '🏛️ Licitações' },
   { id: 'protocolos', icon: DocumentTextIcon, label: '🐛 Protocolos' },
   { id: 'sac', icon: ChatBubbleLeftIcon, label: '💬 SAC' },
-  { id: 'tabela-precos', icon: ChartBarIcon, label: '💰 Tabela de Preços' },
 ]
 
 export { viewsPermitidas }

@@ -168,11 +168,11 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
       if (sub === 'entregue') return { text: '🔬 Aguardar teste do cliente', color: 'text-gray-500' }
       if (sub === 'em_teste') {
         if (diasEtapa >= 40) return { text: '🚨 Cobrar resultado URGENTE (45d)', color: 'text-red-600' }
-        if (diasEtapa >= 25) return { text: '📞 Follow-up resultado amostra', color: 'text-orange-600' }
+        if (diasEtapa >= 25) return { text: '📞 Follow-up resultado da demo', color: 'text-orange-600' }
         return { text: '⏳ Em teste — aguardar resultado', color: 'text-gray-500' }
       }
       if (diasEtapa >= 40) return { text: '🚨 Cobrar retorno URGENTE', color: 'text-red-600' }
-      if (diasEtapa >= 20) return { text: '📞 Follow-up da amostra', color: 'text-orange-600' }
+      if (diasEtapa >= 20) return { text: '📞 Follow-up da demo', color: 'text-orange-600' }
       return { text: '⏳ Aguardar avaliação', color: 'text-gray-500' }
     }
     case 'proposta':

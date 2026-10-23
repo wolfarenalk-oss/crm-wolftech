@@ -48,7 +48,7 @@ const TemplatesView: React.FC<{ templates: Template[], onAdd: (t: Omit<Template,
         <select value={filterEtapa} onChange={(e) => setFilterEtapa(e.target.value)} className="px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
           <option value="">Todas as etapas</option>
           <option value="prospecção">Prospecção</option>
-          <option value="amostra">Amostra</option>
+          <option value="amostra">Demo / Piloto</option>
           <option value="proposta">Proposta</option>
           <option value="negociacao">Negociação</option>
           <option value="follow_up">Follow-up</option>
@@ -152,7 +152,7 @@ const TemplatesView: React.FC<{ templates: Template[], onAdd: (t: Omit<Template,
                   <label className="block text-sm font-medium text-gray-700 mb-1">Etapa</label>
                   <select value={newEtapa} onChange={(e) => setNewEtapa(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500">
                     <option value="prospecção">Prospecção</option>
-                    <option value="amostra">Amostra</option>
+                    <option value="amostra">Demo / Piloto</option>
                     <option value="proposta">Proposta</option>
                     <option value="negociacao">Negociação</option>
                     <option value="follow_up">Follow-up</option>

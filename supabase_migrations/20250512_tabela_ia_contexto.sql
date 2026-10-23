@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS ia_contexto (
   conteudo TEXT NOT NULL,
   url_arquivo TEXT,
   tamanho_arquivo BIGINT,
-  criado_por UUID REFERENCES vendedores(id) ON DELETE CASCADE,
+  criado_por INTEGER REFERENCES vendedores(id) ON DELETE CASCADE,
   criado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   atualizado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   ativo BOOLEAN DEFAULT true
@@ -28,7 +28,7 @@ CREATE POLICY "Gerentes podem ver contexto da IA" ON ia_contexto
   FOR SELECT USING (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );
@@ -37,7 +37,7 @@ CREATE POLICY "Gerentes podem inserir contexto da IA" ON ia_contexto
   FOR INSERT WITH CHECK (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );
@@ -46,7 +46,7 @@ CREATE POLICY "Gerentes podem atualizar contexto da IA" ON ia_contexto
   FOR UPDATE USING (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );
@@ -55,7 +55,7 @@ CREATE POLICY "Gerentes podem deletar contexto da IA" ON ia_contexto
   FOR DELETE USING (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );

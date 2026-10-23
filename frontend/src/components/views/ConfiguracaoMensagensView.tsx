@@ -45,15 +45,15 @@ const MENSAGENS_INICIAIS: MensagemAutomacao[] = [
   },
   {
     id: 2,
-    nome: 'Aviso de amostra liberada',
+    nome: 'Aviso de demo agendada',
     ativa: true,
     gatilho: 'substatus',
     condicoes: { subStatus: 'liberada' },
     config: {
       canal: 'whatsapp',
       usarIA: false,
-      mensagemFixa: 'Olá! Sua amostra foi liberada e está em processo de faturamento. Em breve entraremos em contato com os detalhes de envio. Obrigado!',
-      instrucoes: 'Notifica cliente quando amostra é aprovada'
+      mensagemFixa: 'Olá! Sua demonstração foi agendada. Em breve entraremos em contato com os detalhes de acesso. Obrigado!',
+      instrucoes: 'Notifica cliente quando a demo é confirmada'
     }
   },
   {

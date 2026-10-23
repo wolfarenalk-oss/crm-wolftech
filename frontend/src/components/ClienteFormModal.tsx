@@ -4,7 +4,7 @@ import type { Cliente, Produto, Vendedor, FormData, Pedido } from '../types'
 import { PlacesEnrich } from './PlacesEnrich'
 import { formatTelefone } from '../utils/validators'
 
-const etapaLabels: Record<string, string> = { 'lead': 'Lead', 'prospecção': 'Prospecção', 'amostra': 'Amostra', 'amostra_perdida': 'Am. Perdida', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up', 'inativo': 'Inativo', 'perdido': 'Perdido' }
+const etapaLabels: Record<string, string> = { 'lead': 'Lead', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'amostra_perdida': 'Demo Enc.', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up', 'inativo': 'Inativo', 'perdido': 'Perdido' }
 const etapaCores: Record<string, string> = { 'lead': 'bg-emerald-100 text-emerald-800', 'prospecção': 'bg-sky-100 text-sky-800', 'amostra': 'bg-amber-100 text-amber-800', 'amostra_perdida': 'bg-orange-100 text-orange-800', 'proposta': 'bg-indigo-100 text-indigo-800', 'negociacao': 'bg-purple-100 text-purple-800', 'follow_up': 'bg-blue-100 text-blue-800', 'inativo': 'bg-gray-200 text-gray-700', 'perdido': 'bg-red-100 text-red-800' }
 
 interface ClienteFormModalProps {
@@ -679,7 +679,7 @@ export default function ClienteFormModal({
               {editingCliente && (() => {
                 // Fonte 1: histórico de compras (pedidos confirmados/enviados/faturados)
                 const meusPedidos = pedidos.filter(pd => pd.clienteId === editingCliente.id && pd.status !== 'cancelado' && pd.status !== 'rascunho')
-                const homologadosMap = new Map<string, { nome: string; data: string; origem: 'Compra' | 'Amostra Aprovada' }>()
+                const homologadosMap = new Map<string, { nome: string; data: string; origem: 'Compra' | 'Demo Aprovada' }>()
                 meusPedidos.forEach(pd => {
                   (pd.itens || []).forEach(it => {
                     const dataRef = pd.dataAprovacao || pd.dataEnvio || pd.dataCriacao
@@ -689,15 +689,15 @@ export default function ClienteFormModal({
                     }
                   })
                 })
-                // Fonte 2: amostras aprovadas (resultadoAmostra === 'aprovada')
+                // Fonte 2: demos aprovadas (resultadoAmostra === 'aprovada')
                 if (editingCliente.resultadoAmostra === 'aprovada') {
                   const dataRef = editingCliente.dataResultadoAmostra || editingCliente.dataHomologacao || ''
                   ;(editingCliente.produtosInteresse || []).forEach(nome => {
                     const existing = homologadosMap.get(nome)
-                    if (!existing || (existing.origem === 'Amostra Aprovada' && dataRef && dataRef > existing.data)) {
-                      homologadosMap.set(nome, { nome, data: dataRef, origem: 'Amostra Aprovada' })
+                    if (!existing || (existing.origem === 'Demo Aprovada' && dataRef && dataRef > existing.data)) {
+                      homologadosMap.set(nome, { nome, data: dataRef, origem: 'Demo Aprovada' })
                     } else if (!existing) {
-                      homologadosMap.set(nome, { nome, data: dataRef, origem: 'Amostra Aprovada' })
+                      homologadosMap.set(nome, { nome, data: dataRef, origem: 'Demo Aprovada' })
                     }
                   })
                 }
@@ -711,7 +711,7 @@ export default function ClienteFormModal({
                     {homologados.length === 0 ? (
                       <div className="border border-dashed border-gray-200 rounded-apple p-4 text-center bg-green-50/30">
                         <p className="text-sm text-gray-500">✅ Nenhum produto homologado ainda.</p>
-                        <p className="text-xs text-gray-400 mt-1">Itens aparecem aqui automaticamente quando há compras ou amostras aprovadas.</p>
+                        <p className="text-xs text-gray-400 mt-1">Itens aparecem aqui automaticamente quando há compras ou demos aprovadas.</p>
                       </div>
                     ) : (
                       <div className="border border-gray-200 rounded-apple divide-y divide-gray-50 bg-white">
@@ -719,7 +719,7 @@ export default function ClienteFormModal({
                           <div key={i} className="flex items-center justify-between px-3 py-2 text-sm">
                             <span className="text-gray-800 flex-1 truncate">{it.nome}</span>
                             <div className="flex items-center gap-3 flex-shrink-0">
-                              <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${it.origem === 'Compra' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{it.origem === 'Compra' ? '🧾 Compra' : '🧪 Amostra Aprovada'}</span>
+                              <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${it.origem === 'Compra' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{it.origem === 'Compra' ? '🧾 Compra' : '💻 Demo Aprovada'}</span>
                               <span className="text-xs text-gray-400 min-w-[80px] text-right">{it.data ? new Date(it.data).toLocaleDateString('pt-BR') : '—'}</span>
                             </div>
                           </div>

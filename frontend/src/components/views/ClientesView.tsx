@@ -178,11 +178,11 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
 
   const etapaConfig: Record<string, { label: string; badge: string; dot: string }> = {
     'prospecção': { label: 'Prospecção', badge: 'bg-blue-50 text-blue-700', dot: 'bg-blue-500' },
-    'amostra': { label: 'Amostra', badge: 'bg-yellow-50 text-yellow-700', dot: 'bg-yellow-500' },
+    'amostra': { label: 'Demo / Piloto', badge: 'bg-yellow-50 text-yellow-700', dot: 'bg-yellow-500' },
     'proposta': { label: 'Proposta', badge: 'bg-indigo-50 text-indigo-700', dot: 'bg-indigo-500' },
     'negociacao': { label: 'Negociação', badge: 'bg-purple-50 text-purple-700', dot: 'bg-purple-500' },
     'follow_up': { label: 'Follow-up', badge: 'bg-blue-50 text-blue-700', dot: 'bg-blue-500' },
-    'amostra_perdida': { label: 'Amostra Perdida', badge: 'bg-orange-50 text-orange-700', dot: 'bg-orange-500' },
+    'amostra_perdida': { label: 'Demo Encerrada', badge: 'bg-orange-50 text-orange-700', dot: 'bg-orange-500' },
     'inativo': { label: 'Inativos', badge: 'bg-gray-100 text-gray-700', dot: 'bg-gray-500' },
     'lead': { label: 'Leads', badge: 'bg-emerald-50 text-emerald-700', dot: 'bg-emerald-500' },
     'perdido': { label: 'Perdido', badge: 'bg-red-50 text-red-700', dot: 'bg-red-500' },
@@ -958,11 +958,11 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
               <select value={draftEtapa} onChange={(e) => setDraftEtapa(e.target.value)} className="w-full px-3 py-1.5 border border-gray-200 rounded-apple text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500">
                 <option value="">Todas</option>
                 <option value="prospecção">Prospecção</option>
-                <option value="amostra">Amostra</option>
+                <option value="amostra">Demo / Piloto</option>
                 <option value="proposta">Proposta</option>
                 <option value="negociacao">Negociação</option>
                 <option value="follow_up">Follow-up</option>
-                <option value="amostra_perdida">Amostra Perdida</option>
+                <option value="amostra_perdida">Demo Encerrada</option>
                 <option value="inativo">Inativos</option>
                 <option value="lead">Leads</option>
                 <option value="perdido">Perdido</option>

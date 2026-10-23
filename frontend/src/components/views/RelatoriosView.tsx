@@ -94,7 +94,7 @@ const RelatoriosView: React.FC<{ clientes: Cliente[], vendedores: Vendedor[], in
     const taxaConversao = totalLeads > 0 ? ((clientesAtivos.length / totalLeads) * 100).toFixed(1) : '0'
     const taxaPerda = totalLeads > 0 ? ((perdidos.length / totalLeads) * 100).toFixed(1) : '0'
     const ticketMedio = leadsAtivos > 0 ? Math.round(totalPipeline / leadsAtivos) : 0
-    const stLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Amostra', 'amostra_perdida': 'Amostra Perdida', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up', 'inativo': 'Inativos', 'perdido': 'Perdido' }
+    const stLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'amostra_perdida': 'Demo Encerrada', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up', 'inativo': 'Inativos', 'perdido': 'Perdido' }
     const catLabels: Record<string, string> = { preco: 'Preço', prazo: 'Prazo', qualidade: 'Qualidade', concorrencia: 'Concorrência', sem_resposta: 'Sem resposta', outro: 'Outro' }
     const pipelineRows = stages.map(s => { const cls = clientes.filter(c => c.etapa === s); return `<tr><td>${stLabels[s]}</td><td style="text-align:center">${cls.length}</td><td style="text-align:right">R$ ${cls.reduce((sum, c) => sum + (c.valorEstimado || 0), 0).toLocaleString('pt-BR')}</td></tr>` }).join('')
     const vendRows = vendedores.filter(v => v.ativo).map(v => { const cv = clientes.filter(c => c.vendedorId === v.id); return `<tr><td>${v.nome}</td><td style="text-align:center">${cv.length}</td><td style="text-align:center">${cv.filter(c => c.etapa === 'follow_up').length}</td><td style="text-align:center">${cv.filter(c => c.etapa === 'perdido').length}</td><td style="text-align:right">R$ ${cv.filter(c => c.etapa !== 'perdido').reduce((s, c) => s + (c.valorEstimado || 0), 0).toLocaleString('pt-BR')}</td></tr>` }).join('')
@@ -275,7 +275,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
       {/* Funil de Conversão */}
       {(() => {
         const funilStages = ['lead', 'prospecção', 'amostra', 'proposta', 'negociacao', 'follow_up']
-        const funilLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Amostra', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up' }
+        const funilLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up' }
         const passaramPor: Record<string, number> = {}
         funilStages.forEach(s => { passaramPor[s] = 0 })
         fc.forEach(c => { const etapas = new Set<string>(); etapas.add(c.etapa); (c.historicoEtapas || []).forEach(h => { etapas.add(h.etapa); if (h.de) etapas.add(h.de) }); funilStages.forEach(s => { if (etapas.has(s)) passaramPor[s]++ }) })
@@ -306,7 +306,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
       {/* Tempo de Tela / Tempo Médio por Etapa */}
       {(() => {
         const funilStages = ['lead', 'prospecção', 'amostra', 'proposta', 'negociacao', 'follow_up']
-        const funilLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Amostra', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up' }
+        const funilLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up' }
         const stColors = ['#10B981', '#0EA5E9', '#F59E0B', '#6366F1', '#A855F7', '#3B82F6']
 
         const duracoesTotais: EtapaDuracao[] = []
@@ -381,7 +381,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
       {/* Tempo de Tela por Vendedor */}
       {(() => {
         const funilStages = ['lead', 'prospecção', 'amostra', 'proposta', 'negociacao', 'follow_up']
-        const funilLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Amostra', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up' }
+        const funilLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up' }
         const vendTela = vendedores.filter(v => v.ativo).map(v => {
           const clientesV = fc.filter(c => c.vendedorId === v.id)
           const duracoes: Record<string, number[]> = {}

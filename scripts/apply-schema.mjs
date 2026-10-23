@@ -12,16 +12,23 @@ if (!TOKEN || !REF) { console.error("Defina SUPABASE_ACCESS_TOKEN e PROJECT_REF"
 
 const migDir = join(root, "supabase", "migrations");
 const mig2Dir = join(root, "supabase_migrations");
+const mig3Dir = join(root, "backend", "migrations");
 
-// Ordem: (1) schemas base 20260619_*, (2) demais migrations por nome, (3) dir secundário, (4) soltos
+// Ordem: (1) schemas base 20260619_*, (2) backend/migrations numeradas, (3) demais por nome, (4) dir secundário, (5) soltos
 const allMig = readdirSync(migDir).filter((f) => f.endsWith(".sql")).sort();
-const base = allMig.filter((f) => f.startsWith("20260619_"));
+// Dependências: vendedores não tem FK; clientes ref vendedores; demais ref clientes/vendedores
+const baseOrder = ["vendedores", "produtos", "clientes", "auxiliares", "historico_etapas", "interacoes", "pedidos", "tarefas_schema", "chat_mensagens", "tarefas_reagendamentos"];
+const base = allMig
+  .filter((f) => f.startsWith("20260619_"))
+  .sort((a, b) => baseOrder.findIndex((k) => a.includes(k)) - baseOrder.findIndex((k) => b.includes(k)));
 const rest = allMig.filter((f) => !f.startsWith("20260619_"));
 const extra = readdirSync(mig2Dir).filter((f) => f.endsWith(".sql")).sort();
+const backendMig = readdirSync(mig3Dir).filter((f) => f.endsWith(".sql")).sort();
 
 const files = [
   ...base.map((f) => join(migDir, f)),
   join(root, "supabase", "bot_config_table.sql"),
+  ...backendMig.map((f) => join(mig3Dir, f)),
   ...rest.map((f) => join(migDir, f)),
   ...extra.map((f) => join(mig2Dir, f)),
   join(root, "supabase_migration_clientes_v2.sql"),
@@ -33,8 +40,10 @@ function idempotentize(sql) {
   return sql
     .replace(/CREATE EXTENSION (?!IF NOT EXISTS)/gi, "CREATE EXTENSION IF NOT EXISTS ")
     .replace(/CREATE (UNIQUE )?INDEX (?!IF NOT EXISTS)/gi, "CREATE $1INDEX IF NOT EXISTS ")
-    .replace(/CREATE POLICY ("[^"]+"|\w+) ON (public\.\w+|\w+)/gi,
-      'DROP POLICY IF EXISTS $1 ON $2;\nCREATE POLICY $1 ON $2')
+    .replace(/CREATE POLICY\s+("([^"]+)"|\w+)\s+ON\s+(\w+\.\w+|\w+)/gi,
+      (m, name, bare, table) => `DROP POLICY IF EXISTS ${name} ON ${table};\nCREATE POLICY ${name} ON ${table}`)
+    .replace(/CREATE\s+(?!OR\s+REPLACE)(?!CONSTRAINT)\s*TRIGGER\s+(\w+)[^;]*?\bON\s+(\w+\.\w+|\w+)/gis,
+      (m, name, table) => `DROP TRIGGER IF EXISTS ${name} ON ${table};\n${m}`)
     .replace(/ADD COLUMN (?!IF NOT EXISTS)/gi, "ADD COLUMN IF NOT EXISTS ")
     .replace(/^ALTER PUBLICATION (\w+) ADD TABLE (?:public\.)?(\w+);?$/gim,
       (_m, pub, tbl) => `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname = '${pub}' AND tablename = '${tbl}') THEN ALTER PUBLICATION ${pub} ADD TABLE public.${tbl}; END IF; END $$;`);

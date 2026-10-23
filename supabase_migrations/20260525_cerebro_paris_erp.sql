@@ -495,7 +495,7 @@ ALTER TABLE rh_folha_pagamento ENABLE ROW LEVEL SECURITY;
 -- Políticas RLS básicas (serão ajustadas conforme necessidade)
 -- Usuários só podem ver seus próprios dados
 CREATE POLICY "Usuários podem ver próprios dados" ON erp_usuarios 
-    FOR ALL USING (vendedor_id = auth.uid());
+    FOR ALL USING (vendedor_id = (SELECT id FROM vendedores WHERE auth_id = auth.uid()));
 
 -- Gerentes podem ver todos os alertas
 CREATE POLICY "Gerentes veem todos alertas" ON erp_alertas 
@@ -503,18 +503,18 @@ CREATE POLICY "Gerentes veem todos alertas" ON erp_alertas
         EXISTS (
             SELECT 1 FROM vendedores v 
             JOIN erp_usuarios eu ON v.id = eu.vendedor_id 
-            WHERE v.cargo = 'gerente' AND v.auth_user_id = auth.uid()
+            WHERE v.cargo = 'gerente' AND v.auth_id = auth.uid()
         )
     );
 
 -- Usuários podem ver/conversar com IA
 CREATE POLICY "Usuários podem usar IA" ON erp_conversas_ia 
-    FOR ALL USING (usuario_id = auth.uid());
+    FOR ALL USING (usuario_id = (SELECT id FROM vendedores WHERE auth_id = auth.uid()));
 
 CREATE POLICY "Usuários podem ver mensagens próprias" ON erp_mensagens_ia 
     FOR ALL USING (
         EXISTS (
             SELECT 1 FROM erp_conversas_ia ec 
-            WHERE ec.id = conversa_id AND ec.usuario_id = auth.uid()
+            WHERE ec.id = conversa_id AND ec.usuario_id = (SELECT id FROM vendedores WHERE auth_id = auth.uid())
         )
     );

@@ -4,7 +4,7 @@ import { getMenuText } from './auth.js'
 import { log } from '../logger.js'
 
 const CAT_LABELS: Record<string, string> = {
-  sacaria: 'Sacaria 25kg', okey_lac: 'Okey Lac 25kg', varejo_lacteo: 'Varejo Lácteo', cafe: 'Café', outros: 'Outros',
+  saas: 'SaaS', projeto: 'Projeto', recorrente: 'Recorrente', midia: 'Mídia', treinamento: 'Treinamento', evento: 'Evento', outros: 'Outros',
 }
 
 function formatCurrency(v: number): string {

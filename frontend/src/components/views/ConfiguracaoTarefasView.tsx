@@ -152,13 +152,13 @@ interface RegraAutomacao {
 const REGRAS_INICIAIS: RegraAutomacao[] = [
   {
     id: 1,
-    nome: 'Follow-up após amostra',
+    nome: 'Follow-up após demo',
     ativa: true,
     gatilho: 'mudanca_etapa',
     condicoes: { etapaDestino: 'amostra' },
     acao: {
-      titulo: 'Follow-up amostra — {cliente}',
-      descricao: 'Verificar se o cliente recebeu e analisou a amostra',
+      titulo: 'Follow-up demo — {cliente}',
+      descricao: 'Verificar se o cliente assistiu à demo e coletar feedback',
       tipo: 'ligacao',
       prioridade: 'media',
       diasPrazo: 20
@@ -166,12 +166,12 @@ const REGRAS_INICIAIS: RegraAutomacao[] = [
   },
   {
     id: 2,
-    nome: 'Cobrança resultado amostra (45 dias)',
+    nome: 'Cobrança resultado demo (45 dias)',
     ativa: true,
     gatilho: 'mudanca_etapa',
     condicoes: { etapaDestino: 'amostra' },
     acao: {
-      titulo: 'Cobrar resultado amostra — {cliente}',
+      titulo: 'Cobrar resultado demo — {cliente}',
       descricao: 'Prazo de 45 dias se aproximando. Cobrar retorno urgente.',
       tipo: 'ligacao',
       prioridade: 'alta',
@@ -186,7 +186,7 @@ const REGRAS_INICIAIS: RegraAutomacao[] = [
     condicoes: { etapaDestino: 'proposta' },
     acao: {
       titulo: 'Preparar proposta — {cliente}',
-      descricao: 'Amostra aprovada. Preparar e enviar proposta comercial.',
+      descricao: 'Demo aprovada. Preparar e enviar proposta comercial.',
       tipo: 'reuniao',
       prioridade: 'alta',
       diasPrazo: 5
@@ -264,13 +264,13 @@ const REGRAS_INICIAIS: RegraAutomacao[] = [
   },
   {
     id: 9,
-    nome: 'Avaliar 2ª tentativa amostra',
+    nome: 'Avaliar 2ª tentativa demo',
     ativa: true,
     gatilho: 'mudanca_etapa',
     condicoes: { etapaDestino: 'amostra_perdida' },
     acao: {
-      titulo: 'Avaliar 2ª tentativa amostra — {cliente}',
-      descricao: 'Amostra reprovada. Avaliar se vale tentar novamente.',
+      titulo: 'Avaliar 2ª tentativa demo — {cliente}',
+      descricao: 'Demo não converteu. Avaliar se vale tentar novamente.',
       tipo: 'reuniao',
       prioridade: 'alta',
       diasPrazo: 3
@@ -705,7 +705,7 @@ const RegraForm: React.FC<RegraFormProps> = ({
             type="text"
             value={regra.nome}
             onChange={e => setRegra(prev => ({ ...prev, nome: e.target.value }))}
-            placeholder="Ex: Follow-up após amostra"
+            placeholder="Ex: Follow-up após demo"
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>

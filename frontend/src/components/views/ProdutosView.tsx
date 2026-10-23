@@ -23,7 +23,7 @@ const ProdutosView: React.FC<{
 
   const [fNome, setFNome] = React.useState('')
   const [fDescricao, setFDescricao] = React.useState('')
-  const [fCategoria, setFCategoria] = React.useState<Produto['categoria']>('sacaria')
+  const [fCategoria, setFCategoria] = React.useState<Produto['categoria']>('saas')
   const [fPreco, setFPreco] = React.useState('')
   const [fUnidade, setFUnidade] = React.useState('kg')
   const [fFoto, setFFoto] = React.useState('')
@@ -45,14 +45,14 @@ const ProdutosView: React.FC<{
 
   const openNew = () => {
     setEditing(null)
-    setFNome(''); setFDescricao(''); setFCategoria('sacaria'); setFPreco(''); setFUnidade('kg')
+    setFNome(''); setFDescricao(''); setFCategoria('saas'); setFPreco(''); setFUnidade('un')
     setFFoto(''); setFSku(''); setFEstoque(''); setFPesoKg(''); setFMargemLucro('')
     setFAtivo(true); setFDestaque(false); setFOmieCodigo(''); setShowModal(true)
   }
 
   const openEdit = (p: Produto) => {
     setEditing(p)
-    setFNome(p.nome); setFDescricao(p.descricao); setFCategoria(p.categoria); setFPreco(String(p.preco)); setFUnidade('kg')
+    setFNome(p.nome); setFDescricao(p.descricao); setFCategoria(p.categoria); setFPreco(String(p.preco)); setFUnidade('un')
     setFFoto(p.foto); setFSku(p.sku || ''); setFEstoque(p.estoque !== undefined ? String(p.estoque) : ''); setFPesoKg(p.pesoKg !== undefined ? String(p.pesoKg) : ''); setFMargemLucro(p.margemLucro !== undefined ? String(p.margemLucro) : '')
     setFAtivo(p.ativo); setFDestaque(p.destaque); setFOmieCodigo(p.omieCodigo || ''); setShowModal(true)
   }
@@ -70,7 +70,7 @@ const ProdutosView: React.FC<{
     if (!fNome.trim() || !fDescricao.trim() || !fPreco) return
     const base = {
       nome: fNome.trim(), descricao: fDescricao.trim(), categoria: fCategoria,
-      preco: parseFloat(fPreco), unidade: 'kg', foto: fFoto,
+      preco: parseFloat(fPreco), unidade: 'un', foto: fFoto,
       sku: fSku.trim() || undefined, omieCodigo: fOmieCodigo.trim() || undefined, estoque: fEstoque ? parseInt(fEstoque) : undefined,
       pesoKg: fPesoKg ? parseFloat(fPesoKg) : undefined, margemLucro: fMargemLucro ? parseFloat(fMargemLucro) : undefined,
       ativo: fAtivo, destaque: fDestaque,
@@ -87,8 +87,8 @@ const ProdutosView: React.FC<{
     setShowModal(false)
   }
 
-  const catLabel: Record<string, string> = { sacaria: 'Sacaria 25kg', okey_lac: 'Okey Lac 25kg', varejo_lacteo: 'Varejo Lácteo', cafe: 'Café', outros: 'Outros' }
-  const catColor: Record<string, string> = { sacaria: 'bg-amber-100 text-amber-800', okey_lac: 'bg-blue-100 text-blue-800', varejo_lacteo: 'bg-purple-100 text-purple-800', cafe: 'bg-yellow-100 text-yellow-900', outros: 'bg-gray-100 text-gray-800' }
+  const catLabel: Record<string, string> = { saas: 'SaaS', projeto: 'Projeto', recorrente: 'Recorrente', midia: 'Mídia', treinamento: 'Treinamento', evento: 'Evento', outros: 'Outros' }
+  const catColor: Record<string, string> = { saas: 'bg-blue-100 text-blue-800', projeto: 'bg-indigo-100 text-indigo-800', recorrente: 'bg-emerald-100 text-emerald-800', midia: 'bg-purple-100 text-purple-800', treinamento: 'bg-amber-100 text-amber-800', evento: 'bg-rose-100 text-rose-800', outros: 'bg-gray-100 text-gray-800' }
 
   const previewProd = produtos.find(p => p.id === previewId)
 
@@ -128,10 +128,12 @@ const ProdutosView: React.FC<{
         <input type="text" placeholder="Buscar por nome ou código..." value={search} onChange={(e) => setSearch(e.target.value)} className="px-4 py-2.5 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 w-full sm:w-72" />
         <select value={filterCategoria} onChange={(e) => setFilterCategoria(e.target.value)} className="px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
           <option value="">Todas categorias</option>
-          <option value="sacaria">Sacaria 25kg</option>
-          <option value="okey_lac">Okey Lac 25kg</option>
-          <option value="varejo_lacteo">Varejo Lácteo</option>
-          <option value="cafe">Café</option>
+          <option value="saas">SaaS</option>
+          <option value="projeto">Projeto</option>
+          <option value="recorrente">Recorrente</option>
+          <option value="midia">Mídia</option>
+          <option value="treinamento">Treinamento</option>
+          <option value="evento">Evento</option>
           <option value="outros">Outros</option>
         </select>
         <select value={filterAtivo} onChange={(e) => setFilterAtivo(e.target.value)} className="px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
@@ -242,7 +244,7 @@ const ProdutosView: React.FC<{
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2"><label className="block text-sm font-medium text-gray-700 mb-1">Nome *</label><input value={fNome} onChange={(e) => setFNome(e.target.value)} placeholder="Ex: Filé de Tilápia Congelado" className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500" /></div>
                 <div className="col-span-2"><label className="block text-sm font-medium text-gray-700 mb-1">Descrição *</label><textarea value={fDescricao} onChange={(e) => setFDescricao(e.target.value)} rows={3} placeholder="Descrição detalhada do produto..." className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none" /></div>
-                <div><label className="block text-sm font-medium text-gray-700 mb-1">Categoria *</label><select value={fCategoria} onChange={(e) => setFCategoria(e.target.value as Produto['categoria'])} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500"><option value="sacaria">Sacaria 25kg</option><option value="okey_lac">Okey Lac 25kg</option><option value="varejo_lacteo">Varejo Lácteo</option><option value="cafe">Café</option><option value="outros">Outros</option></select></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Categoria *</label><select value={fCategoria} onChange={(e) => setFCategoria(e.target.value as Produto['categoria'])} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500"><option value="saas">SaaS</option><option value="projeto">Projeto</option><option value="recorrente">Recorrente</option><option value="midia">Mídia</option><option value="treinamento">Treinamento</option><option value="evento">Evento</option><option value="outros">Outros</option></select></div>
                 <div><label className="block text-sm font-medium text-gray-700 mb-1">SKU</label><input value={fSku} onChange={(e) => setFSku(e.target.value)} placeholder="CONG-001" className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500" /></div>
                 <div><label className="block text-sm font-medium text-gray-700 mb-1">Código Omie</label><input value={fOmieCodigo} onChange={(e) => setFOmieCodigo(e.target.value)} placeholder="12345" className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500" /></div>
                 <div><label className="block text-sm font-medium text-gray-700 mb-1">Preço (R$) *</label><input type="number" step="0.01" value={fPreco} onChange={(e) => setFPreco(e.target.value)} placeholder="0,00" className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500" /></div>

@@ -13,7 +13,7 @@ interface GlobalSearchProps {
 }
 
 const etapaLabels: Record<string, string> = {
-  'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Amostra', 'amostra_perdida': 'Amostra Perdida', 'proposta': 'Proposta',
+  'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'amostra_perdida': 'Demo Encerrada', 'proposta': 'Proposta',
   'negociacao': 'Negociação', 'follow_up': 'Follow-up', 'inativo': 'Inativos', 'perdido': 'Perdido',
 }
 const etapaCores: Record<string, string> = {

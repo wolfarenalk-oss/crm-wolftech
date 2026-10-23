@@ -78,8 +78,8 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
     } else {
       setItensPedido(prev => {
         const existe = prev.find(i => i.produtoId === produto.id)
-        if (existe) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, unidade: 'kg' } : i)
-        return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.omieCodigo || produto.sku || '', unidade: 'kg', preco: 0, quantidade: qtd }]
+        if (existe) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, unidade: 'un' } : i)
+        return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.omieCodigo || produto.sku || '', unidade: 'un', preco: 0, quantidade: qtd }]
       })
     }
   }
@@ -135,7 +135,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
       return
     }
     if (tipoPedido === 'venda' && totalPedido <= 0) { showToast?.('error', 'Valor total deve ser > zero para venda.'); return }
-    if (!tipoFrete) { showToast?.('error', 'Selecione o frete (CIF ou FOB).'); return }
+    if (!tipoFrete) { showToast?.('error', 'Selecione a modalidade de entrega.'); return }
     if (!formaPagamento.trim()) { showToast?.('error', 'Selecione a forma de pagamento.'); return }
     if (!observacoes.trim()) { showToast?.('error', 'Informe as observações do pedido.'); return }
     if (itensPedido.some(i => !i.sku?.trim())) { showToast?.('error', 'Todos os produtos devem ter SKU preenchido.'); return }
@@ -192,8 +192,8 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
   const statusBadge = (s: Pedido['status']) => ({ rascunho: 'bg-gray-100 text-gray-700', enviado: 'bg-amber-100 text-amber-800', confirmado: 'bg-green-100 text-green-800', cancelado: 'bg-red-100 text-red-800', cancelamento_solicitado: 'bg-orange-100 text-orange-800' }[s])
   const statusLabel = (s: Pedido['status']) => ({ rascunho: 'Rascunho', enviado: 'Ag. aprovacao', confirmado: 'Aprovado', cancelado: 'Cancelado', cancelamento_solicitado: 'Cancelamento pendente' }[s])
   const tipoBadge = (t?: Pedido['tipo']) => (t === 'bonificacao' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800')
-  const tipoLabel = (t?: Pedido['tipo']) => (t === 'bonificacao' ? 'Amostra' : 'Venda')
-  const catLabel: Record<string, string> = { sacaria: 'Sacaria 25kg', okey_lac: 'Okey Lac 25kg', varejo_lacteo: 'Varejo Lacteo', cafe: 'Cafe', outros: 'Outros' }
+  const tipoLabel = (t?: Pedido['tipo']) => (t === 'bonificacao' ? 'Demo' : 'Venda')
+  const catLabel: Record<string, string> = { saas: 'SaaS', projeto: 'Projeto', recorrente: 'Recorrente', midia: 'Mídia', treinamento: 'Treinamento', evento: 'Evento', outros: 'Outros' }
   const clienteSelecionado = clientes.find(c => c.id === Number(selectedClienteId))
   const histCount = pedidos.filter(p => isGerente || p.vendedorId === loggedUser.id).length
 
@@ -211,7 +211,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
         </div>
         {tab === 'novo' && itensPedido.length > 0 && (
           <div className="hidden sm:flex items-center gap-2">
-            <span className="text-xs text-gray-500">{itensPedido.length} item(s) | {totalKg} kg</span>
+            <span className="text-xs text-gray-500">{itensPedido.length} item(s) | {totalKg} un</span>
             <span className="text-sm font-bold text-primary-700">R$ {totalPedido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
           </div>
         )}
@@ -315,14 +315,14 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                   <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Tipo do Pedido</p>
                   <div className="grid grid-cols-2 gap-1.5">
                     <button onClick={() => setTipoPedido('venda')} className={`py-1.5 rounded-lg text-xs font-semibold border-2 transition-all ${tipoPedido === 'venda' ? 'border-primary-500 bg-primary-50 text-primary-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}>Venda</button>
-                    <button onClick={() => setTipoPedido('bonificacao')} className={`py-1.5 rounded-lg text-xs font-semibold border-2 transition-all ${tipoPedido === 'bonificacao' ? 'border-amber-500 bg-amber-50 text-amber-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}>Amostra</button>
+                    <button onClick={() => setTipoPedido('bonificacao')} className={`py-1.5 rounded-lg text-xs font-semibold border-2 transition-all ${tipoPedido === 'bonificacao' ? 'border-amber-500 bg-amber-50 text-amber-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}>Demo</button>
                   </div>
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Frete <span className="text-red-400">*</span></p>
+                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Implantação <span className="text-red-400">*</span></p>
                   <div className="grid grid-cols-2 gap-1.5">
-                    <button onClick={() => setTipoFrete('CIF')} className={`py-1.5 rounded-lg text-xs font-semibold border-2 transition-all ${tipoFrete === 'CIF' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}>CIF (Entrega)</button>
-                    <button onClick={() => setTipoFrete('FOB')} className={`py-1.5 rounded-lg text-xs font-semibold border-2 transition-all ${tipoFrete === 'FOB' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}>FOB (Retirada)</button>
+                    <button onClick={() => setTipoFrete('CIF')} className={`py-1.5 rounded-lg text-xs font-semibold border-2 transition-all ${tipoFrete === 'CIF' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}>Com implantação</button>
+                    <button onClick={() => setTipoFrete('FOB')} className={`py-1.5 rounded-lg text-xs font-semibold border-2 transition-all ${tipoFrete === 'FOB' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}>Remoto</button>
                   </div>
                 </div>
                 <div>
@@ -408,10 +408,12 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
               </div>
               <select value={filterCategoria} onChange={(e) => setFilterCategoria(e.target.value)} className="px-2 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-primary-500 bg-gray-50">
                 <option value="">Todas</option>
-                <option value="sacaria">Sacaria</option>
-                <option value="okey_lac">Okey Lac</option>
-                <option value="varejo_lacteo">Varejo</option>
-                <option value="cafe">Cafe</option>
+                <option value="saas">SaaS</option>
+                <option value="projeto">Projeto</option>
+                <option value="recorrente">Recorrente</option>
+                <option value="midia">Mídia</option>
+                <option value="treinamento">Treinamento</option>
+                <option value="evento">Evento</option>
                 <option value="outros">Outros</option>
               </select>
             </div>
@@ -433,7 +435,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                       </div>
                       <p className="text-[10px] text-gray-400">{catLabel[produto.categoria]}{produto.sku ? ` | ${produto.sku}` : ''}</p>
                     </div>
-                    <p className="text-xs font-medium text-gray-400 flex-shrink-0 w-20 text-right">/kg</p>
+                    <p className="text-xs font-medium text-gray-400 flex-shrink-0 w-20 text-right">/un</p>
                     <div className="flex items-center gap-1.5 flex-shrink-0 w-28 justify-end">
                       {noCarrinho ? (
                         <input type="number" min={0.01} step={0.01} value={qtd} onChange={e => setItemQtd(produto, parseFloat(e.target.value) || 0)} onFocus={e => e.target.select()}
@@ -478,7 +480,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                           <span className="text-[10px] text-gray-400">R$</span>
                           <input type="number" min={0} step="0.01" value={item.preco} onChange={e => setItemPreco(item.produtoId, parseFloat(e.target.value))} onFocus={e => e.target.select()} disabled={tipoPedido !== 'venda'}
                             className={`w-16 px-1 py-0.5 border border-gray-200 rounded text-[10px] ${tipoPedido === 'venda' ? 'text-gray-700 bg-white focus:outline-none focus:ring-1 focus:ring-primary-400' : 'text-gray-400 bg-gray-100 cursor-not-allowed'}`} />
-                          <span className="text-[10px] text-gray-400">/ kg</span>
+                          <span className="text-[10px] text-gray-400">/ un</span>
                         </div>
                       </div>
                       <div className="flex items-center flex-shrink-0">
@@ -487,7 +489,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                       </div>
                       <div className="text-right flex-shrink-0 w-16">
                         <p className="text-xs font-bold text-gray-900">R$ {(item.preco * item.quantidade).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
-                        <p className="text-[9px] text-gray-400">{item.quantidade} kg</p>
+                        <p className="text-[9px] text-gray-400">{item.quantidade} un</p>
                       </div>
                       <button onClick={() => setItensPedido(prev => prev.filter(i => i.produtoId !== item.produtoId))}
                         className="w-5 h-5 flex items-center justify-center text-gray-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
@@ -498,7 +500,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                 </div>
                 <div className="flex-shrink-0 border-t border-gray-100 p-3 space-y-2">
                   <div className="flex justify-between text-xs text-gray-500">
-                    <span>{itensPedido.length} produto(s) | {totalKg} kg</span>
+                    <span>{itensPedido.length} produto(s) | {totalKg} un</span>
                   </div>
                   <div className="flex justify-between items-baseline">
                     <span className="text-xs font-medium text-gray-600">Total</span>
@@ -508,7 +510,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                     <div className="text-[10px] text-gray-400 flex items-center gap-1 flex-wrap">
                       <span className="font-medium text-gray-600">{clienteSelecionado.razaoSocial}</span>
                       <span>|</span>
-                      <span>{tipoPedido === 'bonificacao' ? 'Amostra' : 'Venda'}</span>
+                      <span>{tipoPedido === 'bonificacao' ? 'Demo' : 'Venda'}</span>
                       {tipoFrete && <><span>|</span><span>{tipoFrete}</span></>}
                       <span>|</span>
                       <span>{formaPagamento}</span>

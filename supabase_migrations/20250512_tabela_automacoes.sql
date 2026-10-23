@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS automacoes (
   gatilho_tipo TEXT NOT NULL CHECK (gatilho_tipo IN ('tempo', 'evento', 'manual')),
   gatilho_config JSONB DEFAULT '{}',
   acoes JSONB DEFAULT '[]',
-  criado_por UUID REFERENCES vendedores(id) ON DELETE CASCADE,
+  criado_por INTEGER REFERENCES vendedores(id) ON DELETE CASCADE,
   criado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   atualizado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   execucoes INTEGER DEFAULT 0,
@@ -34,7 +34,7 @@ CREATE POLICY "Gerentes podem ver automacoes" ON automacoes
   FOR SELECT USING (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );
@@ -43,7 +43,7 @@ CREATE POLICY "Gerentes podem inserir automacoes" ON automacoes
   FOR INSERT WITH CHECK (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );
@@ -52,7 +52,7 @@ CREATE POLICY "Gerentes podem atualizar automacoes" ON automacoes
   FOR UPDATE USING (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );
@@ -61,7 +61,7 @@ CREATE POLICY "Gerentes podem deletar automacoes" ON automacoes
   FOR DELETE USING (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );
@@ -105,7 +105,7 @@ CREATE POLICY "Gerentes podem ver execucoes" ON automacoes_execucoes
   FOR SELECT USING (
     EXISTS (
       SELECT 1 FROM vendedores 
-      WHERE vendedores.id = auth.uid() 
+      WHERE vendedores.auth_id = auth.uid() 
       AND vendedores.cargo = 'gerente'
     )
   );
@@ -118,7 +118,7 @@ INSERT INTO automacoes (nome, descricao, tipo, gatilho_tipo, gatilho_config, aco
   'mensagem',
   'evento',
   '{"evento": "cliente_etapa", "etapa_destino": "prospecção"}',
-  '[{"tipo": "enviar_mensagem", "configuracao": {"mensagem": "Seja bem-vindo à MF Paris! Estamos muito felizes em ter você como cliente.", "destinatario": "cliente"}, "ordem": 1}]',
+  '[{"tipo": "enviar_mensagem", "configuracao": {"mensagem": "Seja bem-vindo à Arena Wolf! Estamos muito felizes em ter você como cliente.", "destinatario": "cliente"}, "ordem": 1}]',
   (SELECT id FROM vendedores WHERE cargo = 'gerente' LIMIT 1)
 ),
 (

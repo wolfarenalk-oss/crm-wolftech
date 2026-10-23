@@ -56,10 +56,12 @@ interface AprovacaoViewProps {
 }
 
 const catLabel: Record<string, string> = {
-  sacaria: 'Sacaria 25kg',
-  okey_lac: 'Okey Lac 25kg',
-  varejo_lacteo: 'Varejo Lácteo',
-  cafe: 'Café',
+  saas: 'SaaS',
+  projeto: 'Projeto',
+  recorrente: 'Recorrente',
+  midia: 'Mídia',
+  treinamento: 'Treinamento',
+  evento: 'Evento',
   outros: 'Outros',
 }
 
@@ -591,7 +593,7 @@ export default function AprovacaoView({
             onClick={() => setActiveTab('amostras')}
             className={`px-4 py-2 rounded-apple text-sm font-medium transition-colors ${activeTab === 'amostras' ? 'bg-amber-600 text-white' : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'}`}
           >
-            🧪 Amostras {amostrasCancelamentoPendentes.length > 0 && <span className="ml-1.5 bg-white text-amber-600 rounded-full px-1.5 py-0.5 text-[10px] font-bold">{amostrasCancelamentoPendentes.length}</span>}
+            💻 Demos {amostrasCancelamentoPendentes.length > 0 && <span className="ml-1.5 bg-white text-amber-600 rounded-full px-1.5 py-0.5 text-[10px] font-bold">{amostrasCancelamentoPendentes.length}</span>}
           </button>
           <button
             onClick={() => setActiveTab('historico')}
@@ -846,12 +848,12 @@ export default function AprovacaoView({
           {amostrasCancelamentoPendentes.length === 0 ? (
             <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-16 text-center">
               <CheckCircleIcon className="h-16 w-16 text-amber-300 mx-auto mb-4" />
-              <p className="text-lg font-semibold text-gray-700">Nenhum cancelamento de amostra pendente</p>
-              <p className="text-sm text-gray-400 mt-1">Quando um vendedor solicitar cancelamento de amostra, aparecerá aqui.</p>
+              <p className="text-lg font-semibold text-gray-700">Nenhum cancelamento de demo pendente</p>
+              <p className="text-sm text-gray-400 mt-1">Quando um vendedor solicitar cancelamento de demo, aparecerá aqui.</p>
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-sm text-gray-500">{amostrasCancelamentoPendentes.length} cancelamento(s) de amostra aguardando aprovação</p>
+              <p className="text-sm text-gray-500">{amostrasCancelamentoPendentes.length} cancelamento(s) de demo aguardando aprovação</p>
               {amostrasCancelamentoPendentes.map(cliente => {
                 const vendedor = vendedorMap.get(cliente.vendedorId || 0)
                 const isLoading = loadingId === cliente.id
@@ -879,9 +881,9 @@ export default function AprovacaoView({
                           setLoadingId(cliente.id)
                           try {
                             await onAprovarCancelamentoAmostra(cliente)
-                            showToast('success', `Cancelamento da amostra de ${cliente.razaoSocial} aprovado. Cliente voltou para Prospecção.`)
+                            showToast('success', `Cancelamento da demo de ${cliente.razaoSocial} aprovado. Cliente voltou para Prospecção.`)
                           } catch {
-                            showToast('error', 'Erro ao aprovar cancelamento da amostra.')
+                            showToast('error', 'Erro ao aprovar cancelamento da demo.')
                           } finally { setLoadingId(null) }
                         }}
                         disabled={isLoading}

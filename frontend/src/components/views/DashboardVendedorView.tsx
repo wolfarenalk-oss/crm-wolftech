@@ -335,7 +335,7 @@ export default function DashboardVendedorView({
     const inativos = meusClientes.filter(c => (c.diasInativo || 0) > 30 && c.etapa !== 'perdido').length
     const amostrasPendentes = amostras.length
     if (inativos > 0) return `Você tem ${inativos} cliente(s) inativo(s) há mais de 30 dias. Que tal uma rodada de reaquecimento?`
-    if (amostrasPendentes > 0) return `${amostrasPendentes} amostra(s) estão em andamento. Acompanhe o teste para acelerar a conversão.`
+    if (amostrasPendentes > 0) return `${amostrasPendentes} demo(s) estão em andamento. Acompanhe o teste para acelerar a conversão.`
     return 'Bom ritmo! Aproveite para qualificar novos leads e enviar propostas personalizadas.'
   }, [meusClientes, amostras])
 
@@ -803,11 +803,11 @@ Seja direto, use dados concretos, não invente números. Use formatação Markdo
               </div>
             </div>
 
-            {/* Amostras em andamento */}
+            {/* Demos em andamento */}
             <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-5">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Amostras em andamento</h2>
+              <h2 className="text-lg font-bold text-gray-900 mb-4">Demos em andamento</h2>
               {amostras.length === 0 ? (
-                <p className="text-sm text-gray-400">Nenhuma amostra em andamento.</p>
+                <p className="text-sm text-gray-400">Nenhuma demo em andamento.</p>
               ) : (
                 <div className="space-y-2">
                   {amostras.map(c => (
@@ -819,7 +819,7 @@ Seja direto, use dados concretos, não invente números. Use formatação Markdo
                           <p className="text-xs text-gray-500">{c.statusAmostra?.replace('_', ' ')}</p>
                         </div>
                       </div>
-                      <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700 font-medium">Amostra</span>
+                      <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700 font-medium">Demo</span>
                     </div>
                   ))}
                 </div>

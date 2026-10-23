@@ -390,7 +390,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
         `Você é um treinador de vendas da Arena Wolf. Catálogo:\n${produtosTexto}\nCrie perguntas práticas sobre aplicações, diferenciais e argumentos de venda.`
       )
       setQuizPergunta(resp)
-    } catch { setQuizPergunta('Qual é o diferencial do Composto Lácteo Horizonte para uma sorveteria?') }
+    } catch { setQuizPergunta('Qual é o principal benefício do Wolf CRM para o time comercial?') }
     setQuizLoading(false)
   }
 

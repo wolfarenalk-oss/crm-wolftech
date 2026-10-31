@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Operação Baleia — Plano de Marketing e Ação | Wolf Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117; --surface: #161B22; --surface-2: #1C2333;
+    --blue: #1A6FE8; --blue-light: #4DA6FF; --blue-deep: #0A3A8A;
+    --red: #E83030; --chrome: #8AB4D4; --white: #E8F4FF;
+    --muted: #8896AA; --amber: #F0A500; --green: #3FB950; --purple: #A371F7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  body { background: var(--bg); color: var(--white); font-family: 'Inter', system-ui, sans-serif; font-size: 10pt; line-height: 1.55; }
+  .page {
+    width: 210mm; min-height: 296mm; padding: 16mm 15mm 22mm;
+    page-break-after: always; position: relative;
+    background:
+      linear-gradient(rgba(77,166,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,166,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; background-color: var(--bg);
+  }
+  .page:last-child { page-break-after: auto; }
+  .footer {
+    position: absolute; bottom: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Rajdhani'; font-size: 8pt; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+    border-top: 1px solid rgba(77,166,255,0.15); padding-top: 3mm;
+  }
+  .footer .brand { color: var(--blue-light); font-weight: 700; }
+  .pagenum { color: var(--amber); font-weight: 700; }
+  .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .cover .logo { width: 80mm; max-width: 320px; border-radius: 14px; box-shadow: 0 0 70px rgba(26,111,232,0.4); margin-bottom: 11mm; }
+  .cover h1 { font-family: 'Orbitron'; font-size: 34pt; font-weight: 900; letter-spacing: 5px; text-shadow: 0 0 30px rgba(77,166,255,0.5); }
+  .cover h1 span { color: var(--blue-light); }
+  .cover .subtitle { font-family: 'Rajdhani'; font-size: 14pt; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--chrome); margin-top: 5mm; }
+  .cover .rule { width: 60mm; height: 2px; margin: 8mm auto; background: linear-gradient(90deg, transparent, var(--blue-light), transparent); }
+  .cover .meta { font-family: 'Rajdhani'; font-size: 10.5pt; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; line-height: 1.9; }
+  .cover .meta strong { color: var(--amber); font-weight: 600; }
+  h2 { font-family: 'Orbitron'; font-size: 14pt; font-weight: 700; letter-spacing: 1.2px; color: var(--blue-light); margin: 6mm 0 3.5mm; padding-bottom: 2mm; border-bottom: 1px solid rgba(77,166,255,0.25); }
+  h2 .num { color: var(--red); margin-right: 3mm; }
+  h3 { font-family: 'Rajdhani'; font-size: 11.5pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--chrome); margin: 4.5mm 0 2mm; }
+  p { margin-bottom: 2.8mm; }
+  p.muted, .dim { color: var(--muted); }
+  ul { margin: 0 0 3mm 5mm; }
+  li { margin-bottom: 1.4mm; }
+  li::marker { color: var(--blue-light); }
+  strong { color: var(--blue-light); font-weight: 600; }
+  .accent { color: var(--amber); font-weight: 600; }
+  .red { color: var(--red); font-weight: 600; }
+  .green { color: var(--green); font-weight: 600; }
+  .lead { font-size: 11pt; color: var(--chrome); font-weight: 500; border-left: 3px solid var(--blue); padding-left: 4mm; margin-bottom: 4mm; }
+  .card { background: var(--surface); border: 1px solid rgba(77,166,255,0.18); border-radius: 8px; padding: 3.5mm 4.5mm; margin-bottom: 3mm; }
+  .card h4 { font-family: 'Rajdhani'; font-size: 11pt; font-weight: 700; letter-spacing: 0.8px; color: var(--white); margin-bottom: 1.5mm; }
+  .card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 2.5mm; }
+  .callout { background: linear-gradient(135deg, rgba(26,111,232,0.12), rgba(10,58,138,0.08)); border: 1px solid rgba(77,166,255,0.3); border-radius: 8px; padding: 3.5mm 4.5mm; margin: 3.5mm 0; }
+  .callout.warn { border-color: rgba(240,165,0,0.4); background: linear-gradient(135deg, rgba(240,165,0,0.1), transparent); }
+  .callout p:last-child { margin-bottom: 0; }
+  .kpi { text-align: center; }
+  .kpi .val { font-family: 'Orbitron'; font-size: 19pt; font-weight: 900; color: var(--blue-light); display: block; }
+  .kpi .lbl { font-family: 'Rajdhani'; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 9pt; }
+  th { font-family: 'Rajdhani'; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; font-size: 8.5pt; color: var(--blue-light); background: rgba(26,111,232,0.12); padding: 2.5mm 3mm; text-align: left; border-bottom: 2px solid var(--blue); }
+  td { padding: 2.2mm 3mm; border-bottom: 1px solid rgba(77,166,255,0.12); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(77,166,255,0.03); }
+  .hl td { background: rgba(26,111,232,0.14) !important; }
+  .funnel-flow { display: flex; align-items: stretch; margin: 3.5mm 0; }
+  .fstage { flex: 1; background: var(--surface); border: 1px solid rgba(77,166,255,0.3); border-radius: 6px; padding: 2.5mm 1.5mm; text-align: center; }
+  .fstage .sname { font-family: 'Rajdhani'; font-weight: 700; font-size: 9pt; color: var(--white); display: block; }
+  .fstage .sdesc { font-size: 7.5pt; color: var(--muted); display: block; margin-top: 1mm; line-height: 1.35; }
+  .fstage.hot { border-color: var(--amber); background: rgba(240,165,0,0.06); }
+  .fstage.hot .sname { color: var(--amber); }
+  .farrow { align-self: center; color: var(--blue-light); font-size: 13pt; padding: 0 1mm; font-weight: 700; }
+  .phase { border-left: 3px solid var(--blue); padding: 1mm 0 1mm 5mm; margin-bottom: 4mm; }
+  .phase .pnum { font-family: 'Orbitron'; font-weight: 900; color: var(--amber); font-size: 12pt; }
+  .phase .ptitle { font-family: 'Rajdhani'; font-weight: 700; font-size: 12pt; color: var(--white); letter-spacing: 1px; }
+  .phase .ptime { font-family: 'Rajdhani'; font-size: 8.5pt; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+  .quote { font-family: 'Rajdhani'; font-size: 12.5pt; font-weight: 600; color: var(--chrome); font-style: italic; text-align: center; padding: 4mm 8mm; line-height: 1.5; }
+  .script { background: var(--surface-2); border: 1px solid rgba(77,166,255,0.2); border-radius: 8px; padding: 3.5mm 4.5mm; margin-bottom: 3mm; font-size: 9.5pt; }
+  .script .who { font-family: 'Rajdhani'; font-weight: 700; color: var(--amber); font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 1.5mm; }
+  .check { color: var(--green); font-weight: 700; }
+  .pill { display: inline-block; font-family: 'Rajdhani'; font-weight: 700; font-size: 7.5pt; letter-spacing: 0.8px; text-transform: uppercase; padding: 0.8mm 2.5mm; border-radius: 99px; margin: 0.5mm 0.5mm 0.5mm 0; border: 1px solid rgba(77,166,255,0.4); color: var(--blue-light); background: rgba(26,111,232,0.1); }
+</style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf">
+  <h1>OPERAÇÃO <span>BALEIA</span></h1>
+  <div class="subtitle">Top 30 Sharks · Plano de Marketing e Ação</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Estratégia ABM — Account-Based Marketing</strong><br>
+    30 empresas-alvo · apresentação sob medida · contato criativo · piloto → contrato<br>
+    Wolf Tech · Wolf CRM · Documento interno
+  </div>
+</div>
+
+<!-- ==================== 01 O CONCEITO ==================== -->
+<div class="page">
+  <h2><span class="num">01</span>O conceito — por que 30 baleias e não 300 sardinhas</h2>
+  <p class="lead">A operação é simples: escolher <strong>30 empresas famosas</strong> onde o Wolf CRM
+  seria claramente impactante, e tratar cada uma como um <strong>mercado inteiro</strong> — pesquisa dedicada,
+  apresentação sob medida, contato que ninguém mais faria. O objetivo não é fechar 30 — é fisgar baleias.</p>
+
+  <h3>Baleia ≠ empresa rica. Baleia = marca que prova</h3>
+  <p>Uma Cimed, uma Mansão Maromba, uma TCAR — o valor delas não está só no contrato. Está no
+  <strong>efeito de prova social</strong>: quando uma marca conhecida usa seu produto, as próximas 100 vendas
+  ficam 10× mais fáceis. "O CRM que a X usa" é o melhor anúncio que existe — e não se compra, se conquista.</p>
+
+  <div class="callout">
+    <p><strong>A matemática da operação:</strong> 30 alvos → ~20 contatos feitos → ~12 apresentações →
+    ~8 pilotos → <strong>3–5 contratos de referência</strong>. Cada baleia fechada vira case, mídia e porta
+    para o nicho dela inteiro.</p>
+  </div>
+
+  <h3>ABM — o nome técnico do que você descreveu</h3>
+  <p>O que grandes empresas chamam de <strong>Account-Based Marketing</strong> é exatamente o plano:
+  inverter o funil. Em vez de atrair volume e filtrar, <strong>escolhe-se primeiro quem se quer</strong> e
+  constrói-se a campanha inteira ao redor de cada alvo. É a abordagem padrão para vender contratos
+  grandes — só que quase ninguém faz isso no Brasil com disciplina de execução.</p>
+
+  <h3>Por que funciona agora</h3>
+  <ul>
+    <li><strong>O produto prova sozinho:</strong> um piloto do Wolf CRM com WhatsApp nativo + IA executando
+    é uma demo que nenhum concorrente consegue igualar num PowerPoint.</li>
+    <li><strong>Dogfooding:</strong> nós vendemos <em>usando</em> o Wolf CRM — cada interação com o alvo já é demonstração.</li>
+    <li><strong>Fama não exige faturamento gigante:</strong> marcas em crescimento (fitness, suplementos,
+    educação, varejo regional forte) têm dor de funil real e decisor acessível.</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">02</span></div>
+</div>
+
+<!-- ==================== 02 SELEÇÃO ==================== -->
+<div class="page">
+  <h2><span class="num">02</span>Seleção dos 30 — critérios e perfis</h2>
+  <p class="lead">A lista certa vale mais que a execução perfeita. Cada alvo precisa passar por 5 filtros —
+  se não passar em 4, sai da lista.</p>
+
+  <h3>Os 5 filtros de qualificação</h3>
+  <table>
+    <tr><th>Filtro</th><th>Pergunta</th><th>Por quê</th></tr>
+    <tr><td><strong>1 · Fama</strong></td><td>Alguém fora do setor conhece a marca?</td><td class="dim">Prova social só vale se a marca é reconhecida</td></tr>
+    <tr><td><strong>2 · Dor evidente</strong></td><td>Vendem por WhatsApp / time comercial / funil visível?</td><td class="dim">Sem dor de vendas, a demo não emociona</td></tr>
+    <tr><td><strong>3 · Encaixe de produto</strong></td><td>CRM + IA + canais + pós-venda resolvem algo real?</td><td class="dim">Impacto "de certeza" = fit completo</td></tr>
+    <tr><td><strong>4 · Decisor acessível</strong></td><td>Dá pra alcançar quem decide em ≤3 saltos?</td><td class="dim">C-Level mega-blindado = ciclo impossível</td></tr>
+    <tr><td><strong>5 · Ângulo criativo</strong></td><td>Existe um gancho específico para ESSA empresa?</td><td class="dim">Sem personalização, vira spam caro</td></tr>
+  </table>
+
+  <h3>Os 4 arquétipos de baleia (distribua os 30 assim)</h3>
+  <div class="grid2">
+    <div class="card"><h4>Marca nacional em escala</h4><p>Franquias, indústrias e grupos com distribuição ampla — ex.: perfil Cimed. Contrato grande + case gigante.</p></div>
+    <div class="card"><h4>Marca-persona (influencer business)</h4><p>Empresas de criadores — ex.: perfil Mansão Maromba/Toguro. Voz gigante, decisor rápido, case viral.</p></div>
+    <div class="card"><h4>Líder regional forte</h4><p>Concessionárias, redes locais, grupos regionais — ex.: perfil TCAR. Decisor no estado, ciclo curto.</p></div>
+    <div class="card"><h4>Scale-up de vendas agressiva</h4><p>Edtech, SaaS BR, serviços com SDR — sente a dor por usuário do Salesforce/HubSpot na pele.</p></div>
+  </div>
+
+  <h3>Formato da lista (planilha de comando)</h3>
+  <table style="font-size:8.5pt;">
+    <tr><th>#</th><th>Empresa</th><th>Arquétipo</th><th>Dor provável</th><th>Decisor</th><th>Gancho criativo</th><th>Status</th></tr>
+    <tr><td>01–30</td><td class="dim">(nome)</td><td class="dim">arquétipo</td><td class="dim">dores mapeadas</td><td class="dim">nome+cargo</td><td class="dim">o "como vamos chamar atenção"</td><td class="dim">etapa</td></tr>
+  </table>
+  <p class="muted" style="font-size:8.5pt;">A planilha mora dentro do próprio Wolf CRM — cada alvo é um card no funil (dogfooding: a operação inteira é gerida pelo produto que estamos vendendo).</p>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">03</span></div>
+</div>
+
+<!-- ==================== 03 O PLAYBOOK ==================== -->
+<div class="page">
+  <h2><span class="num">03</span>O playbook por alvo — 5 movimentos</h2>
+  <p class="lead">Cada baleia recebe um micro-projeto de 5 movimentos. Sem improviso: o mesmo processo,
+  personalizado 30 vezes.</p>
+
+  <div class="phase">
+    <span class="pnum">M1</span> <span class="ptitle">INTEL — pesquisa do alvo (2–3h por empresa)</span>
+    <div class="ptime">Antes de qualquer contato</div>
+    <ul>
+      <li><strong>Mapear a dor:</strong> como vendem hoje? Quantos vendedores? Reclamações públicas sobre atendimento/demora? Vagas de "vendedor" abertas = crescimento comercial.</li>
+      <li><strong>Mapear as pessoas:</strong> dono, diretor comercial, gerente de vendas — nome, LinkedIn, jeito de falar, o que postam.</li>
+      <li><strong>Mapear o momento:</strong> expansão, novo produto, entrada em e-commerce — timing é tudo.</li>
+      <li><strong>Produzir 1 insight proprietário:</strong> algo sobre o funil DELES que eles mesmos não veem (tempo de resposta no WhatsApp, leads sem follow-up público, concorrente respondendo mais rápido).</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <span class="pnum">M2</span> <span class="ptitle">ARMAR — material sob medida</span>
+    <div class="ptime">1–2 dias por alvo</div>
+    <ul>
+      <li><strong>Apresentação específica:</strong> mesmas lâminas-base, mas capa, exemplos e números feitos para a empresa — incluindo o funil DELES desenhado com as etapas do Wolf.</li>
+      <li><strong>Mini-audit gratuita:</strong> "mapeamos 3 pontos onde seu funil provavelmente perde negócio hoje" — valor entregue antes de pedir qualquer coisa.</li>
+      <li><strong>Piloto desenhado:</strong> escopo, duração e critério de sucesso já escritos com o nome deles.</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <span class="pnum">M3</span> <span class="ptitle">ATACAR — contato criativo (ver seção 04)</span>
+    <div class="ptime">A janela que define a operação</div>
+    <ul>
+      <li>Contato multi-canal orquestrado: o objetivo é <strong>uma conversa</strong>, não uma venda.</li>
+      <li>Se a abordagem falhar: ângulo B depois de 10 dias — nunca a mesma mensagem duas vezes.</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <span class="pnum">M4</span> <span class="ptitle">DEMONSTRAR — apresentação + piloto</span>
+    <div class="ptime">Reunião → piloto de 14–30 dias</div>
+    <ul>
+      <li>Demo ao vivo com dados DELES quando possível — e o momento-mágico: <strong>IA operando o CRM por voz</strong>.</li>
+      <li>Piloto com critério de sucesso escrito antes de começar — sucesso vira contrato automaticamente.</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <span class="pnum">M5</span> <span class="ptitle">EXPLORAR — case e expansão</span>
+    <div class="ptime">Depois do fechamento</div>
+    <ul>
+      <li>Case documentado com números reais → vira munição para as próximas 29.</li>
+      <li>Pedido explícito de indicação: "quem mais deveria usar isso?" — baleia chama baleia.</li>
+    </ul>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">04</span></div>
+</div>
+
+<!-- ==================== 04 CONTATO CRIATIVO ==================== -->
+<div class="page">
+  <h2><span class="num">04</span>O contato criativo — como chamar atenção de quem já é chamado por todos</h2>
+  <p class="lead">Decisor famoso recebe 50 pitches/semana. A regra: <strong>se parece venda, é ignorado;
+  se parece evento, é lembrado.</strong> O arsenal abaixo, do mais barato ao mais ousado.</p>
+
+  <h3>Nível 1 — Digital cirúrgico (base para os 30)</h3>
+  <div class="grid2">
+    <div class="card"><h4>Vídeo-pitch de 60s personalizado</h4><p>Você olhando pra câmera, nome da empresa na tela, mostrando o funil DELES no Wolf CRM. Enviado direto ao decisor no LinkedIn/WhatsApp. Custo zero, efeito absurdo — quase ninguém faz.</p></div>
+    <div class="card"><h4>A mini-audit público-privada</h4><p>"Analisamos o tempo de resposta do seu WhatsApp comercial e encontramos X" — dado real, enviado só pra eles. Curiosidade obriga a resposta.</p></div>
+    <div class="card"><h4>Demo ao contrário</h4><p>Mandar acesso a um ambiente com o catálogo e o funil DELES já montados: "montei seu funil, quer ver?" — prova antes da conversa.</p></div>
+    <div class="card"><h4>Sequência LinkedIn 3-2-1</h4><p>3 interações orgânicas nos posts do decisor → 2 mensagens de valor → 1 convite. Aquecer antes de pedir.</p></div>
+  </div>
+
+  <h3>Nível 2 — A campanha de hashtag (o movimento de mídia)</h3>
+  <div class="callout">
+    <p><strong>Conceito:</strong> transformar a operação em <strong>conteúdo público serializado</strong> —
+    "a série dos 30". Cada ataque documentado vira post/vídeo: os funis encontrados, os insights, os pilotos
+    (com permissão). A campanha vende duas vezes: para os alvos, e para toda a audiência assistindo.</p>
+  </div>
+  <ul>
+    <li><strong>Hashtag própria:</strong> #OperaçãoBaleia (ou #DesafioWolfCRM) — todos os conteúdos sob a mesma marca.</li>
+    <li><strong>O gancho da série:</strong> "Escolhemos as 30 empresas mais difíceis de vender no Brasil e vamos tentar dar um CRM pra cada uma — documentando tudo."</li>
+    <li><strong>Episódios:</strong> 1 alvo = 1 episódio. Formato: a pesquisa, o contato ousado, a resposta — entretenimento + prova de produto.</li>
+    <li><strong>Versão soft (menos exposição):</strong> conteúdo genérico sobre funis perdidos sem citar nomes, e os alvos recebem o material específico em privado.</li>
+    <li><strong>Efeito rede:</strong> alvos que ainda não foram contatados assistem a série e levantam a mão primeiro.</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">05</span></div>
+</div>
+
+<!-- ==================== 04b — NÍVEL 3 ==================== -->
+<div class="page">
+  <h2><span class="num">04·</span>Movimentos ousados — para as 5 prioridade máxima</h2>
+  <p class="lead">As 5 baleias do topo da lista recebem um tratamento que nenhuma empresa oferece:
+  algo físico, ao vivo ou sob medida — porque <strong>ser lembrado é a primeira venda.</strong></p>
+
+  <div class="grid2">
+    <div class="card"><h4>Kit físico "kit de resgate de leads"</h4><p>Caixa no endereço do decisor: QR code pra demo ao vivo + carta de uma página com o funil deles + um convite. Físico corta o ruído digital.</p></div>
+    <div class="card"><h4>O desafio cronometrado</h4><p>"Me dá 15 minutos e seus dados públicos — eu te mostro o seu funil de vendas funcionando num sistema que você não conhece."</p></div>
+    <div class="card"><h4>Evento próprio curado</h4><p>Convidar os 30 para um "Demo Day Wolf" presencial na sede da Arena — experiência + produto + network em uma tarde.</p></div>
+    <div class="card"><h4>Agente de IA dedicado</h4><p>Criar um agente de IA no CRM com o nome e o contexto da empresa e mandar o decisor conversar com ele — "criei um funcionário digital pra você testar".</p></div>
+  </div>
+
+  <h3>Matriz de ataque — qual nível usar em quem</h3>
+  <table>
+    <tr><th>Tier</th><th>Quantidade</th><th>Abordagem</th><th>Nível</th></tr>
+    <tr><td><strong>Prioridade máxima</strong></td><td>5 alvos</td><td>Intel profundo + kit físico / desafio / agente dedicado + vídeo-pitch</td><td class="dim">3 + 1</td></tr>
+    <tr><td><strong>Padrão</strong></td><td>15 alvos</td><td>Vídeo-pitch personalizado + mini-audit + sequência 3-2-1 + série pública</td><td class="dim">1 + 2</td></tr>
+    <tr><td><strong>Onda de espera</strong></td><td>10 alvos</td><td>Série de conteúdo + re-ataque com cases da colheita</td><td class="dim">2</td></tr>
+  </table>
+
+  <div class="callout">
+    <p><strong>A regra de ouro do contato criativo:</strong> todo movimento precisa entregar <strong>valor antes
+    do pedido</strong> — um insight, um funil desenhado, um agente funcionando. Quem chega dando, não é
+    tratado como spam — é tratado como solução.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">06</span></div>
+</div>
+
+<!-- ==================== 05 PILOTO ==================== -->
+<div class="page">
+  <h2><span class="num">05</span>O piloto — estrutura do teste que fecha contrato</h2>
+  <p class="lead">O piloto não é "deixar testar" — é um <strong>contrato pequeno e cronometrado</strong> com
+  critério de sucesso escrito antes de começar. Sucesso definido = decisão fácil.</p>
+
+  <h3>Estrutura padrão do piloto Wolf (14–30 dias)</h3>
+  <table>
+    <tr><th>Elemento</th><th>Definição</th></tr>
+    <tr><td><strong>Escopo</strong></td><td>1 equipe ou unidade (ex.: 3–5 vendedores), 1 funil, 1 canal (WhatsApp)</td></tr>
+    <tr><td><strong>Setup</strong></td><td>Nós configuramos: base importada, funil desenhado, templates, 1 agente de IA</td></tr>
+    <tr><td><strong>Suporte</strong></td><td>Acompanhamento direto Wolf Tech — treinamento de 1 sessão + canal aberto</td></tr>
+    <tr><td><strong>Critério de sucesso</strong></td><td>Escrito com o cliente ANTES: ex. "tempo de resposta &lt; 5min, 100% dos leads com tarefa, relatório semanal gerado por IA"</td></tr>
+    <tr><td><strong>Decisão</strong></td><td>Reunião marcada no fim do piloto: sucesso → proposta comercial de expansão</td></tr>
+  </table>
+
+  <h3>Os 3 momentos de prova dentro do piloto</h3>
+  <ul>
+    <li><strong>Dia 1 — a mágica:</strong> a IA cria cliente, move etapa e agenda tarefa por comando de voz na frente deles.</li>
+    <li><strong>Semana 1 — o hábito:</strong> vendedores usando WhatsApp dentro do CRM e vendo aging dos cards.</li>
+    <li><strong>Fim — o número:</strong> relatório comparando antes/depois — dados deles, nosso produto.</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><strong>Regra de ouro:</strong> piloto sem critério de sucesso vira "vamos testar" eterno. Sempre
+    escreva 3 métricas mensuráveis antes de começar — e a reunião de decisão já sai agendada.</p>
+  </div>
+
+  <h3>O que pode dar errado (e a resposta)</h3>
+  <table>
+    <tr><th>Risco</th><th>Mitigação</th></tr>
+    <tr><td>Time do cliente não engaja</td><td class="dim">Setup total nosso + treinamento de 1h + canal direto — tirar toda fricção</td></tr>
+    <tr><td>Piloto vira consultoria grátis</td><td class="dim">Escopo fechado por escrito; tudo fora do escopo vira fase 2 paga</td></tr>
+    <tr><td>Decisor some durante o piloto</td><td class="dim">Relatório executivo semanal automático — a IA manda o resumo pra ele</td></tr>
+  </table>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">07</span></div>
+</div>
+
+<!-- ==================== 06 CRONOGRAMA ==================== -->
+<div class="page">
+  <h2><span class="num">06</span>Cronograma — 90 dias de operação</h2>
+  <div class="phase">
+    <span class="pnum">FASE 0</span> <span class="ptitle">PREPARAÇÃO</span>
+    <div class="ptime">Semana 1–2 · fundação</div>
+    <ul>
+      <li>Montar a lista dos 30 com os 5 filtros — arquétipos equilibrados.</li>
+      <li>Separar em tiers: <strong>5 prioridade máxima</strong> (movimento ousado) / 15 padrão / 10 crescer depois.</li>
+      <li>Produzir o kit-base: lâminas-mestre, template de mini-audit, contrato de piloto, série de conteúdo pronta.</li>
+      <li>Funil "Operação Baleia" dentro do Wolf CRM com os 30 cards + cadência configurada.</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <span class="pnum">FASE 1</span> <span class="ptitle">ONDA 1 — as 5 prioridade máxima</span>
+    <div class="ptime">Semana 3–5</div>
+    <ul>
+      <li>Intel profundo nas 5 (2–3h cada), material sob medida, ataque criativo nível 3.</li>
+      <li>Lançar a série de conteúdo (#OperaçãoBaleia) — episódio 1 já com o primeiro alvo.</li>
+      <li>Meta: 3 apresentações marcadas, 1 piloto iniciado.</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <span class="pnum">FASE 2</span> <span class="ptitle">ONDA 2 — os 15 padrão</span>
+    <div class="ptime">Semana 5–8</div>
+    <ul>
+      <li>Vídeo-pitch + mini-audit para os 15; cadência 3-2-1 no LinkedIn.</li>
+      <li>Piloto(s) da onda 1 rodando — documentar tudo pra série.</li>
+      <li>Meta: +4 apresentações, 2–3 pilotos ativos.</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <span class="pnum">FASE 3</span> <span class="ptitle">COLHEITA — conversão e case</span>
+    <div class="ptime">Semana 9–12</div>
+    <ul>
+      <li>Reuniões de decisão dos pilotos → contratos + documentação dos cases.</li>
+      <li>Re-ataque nos alvos que não responderam com ângulo B + resultados dos cases.</li>
+      <li>Meta: 3–5 contratos assinados, 1–2 cases públicos produzidos.</li>
+    </ul>
+  </div>
+
+  <h3>O funil da própria operação</h3>
+  <div class="funnel-flow">
+    <div class="fstage"><span class="sname">30 alvos</span><span class="sdesc">lista fechada</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">~20 contatados</span><span class="sdesc">responderam</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">~12 demos</span><span class="sdesc">apresentação</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">~8 pilotos</span><span class="sdesc">teste ativo</span></div><div class="farrow">→</div>
+    <div class="fstage hot"><span class="sname">3–5 baleias</span><span class="sdesc">contratos + cases</span></div>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">08</span></div>
+</div>
+
+<!-- ==================== 07 SCRIPTS ==================== -->
+<div class="page">
+  <h2><span class="num">07</span>Scripts prontos — copiar, adaptar, disparar</h2>
+
+  <div class="script"><span class="who">Vídeo-pitch / primeira mensagem (LinkedIn ou WhatsApp do decisor)</span>
+    "Oi [nome], sou o Rogério da Wolf Tech. Eu sei que você recebe 50 pitches por semana, então vou ser direto:
+    a gente construiu um CRM que faz o Salesforce fazer — e que tem algo que ele não tem: o WhatsApp dentro
+    e uma IA que opera o sistema sozinha. Montei o funil da [empresa] no nosso sistema com dados públicos e
+    gravei 60 segundos pra você ver. Se fizer sentido, eu te mostro ao vivo em 15 min. Se não fizer, ignora —
+    sem sequência chata depois."</div>
+
+  <div class="script"><span class="who">A mini-audit (o insight que obriga resposta)</span>
+    "[Nome], sem compromisso: a gente mediu o tempo de resposta do canal comercial da [empresa] e encontrou
+    [X] — isso geralmente significa [Y negócios morrendo por semana]. É um problema que o nosso CRM resolve
+    no automático. Quer que eu te mostre onde exatamente isso acontece?"</div>
+
+  <div class="script"><span class="who">Depois da demo — o convite do piloto</span>
+    "Você viu o que o sistema faz. Em vez de te pedir pra assinar, proponho o seguinte: 14 dias, uma equipe
+    sua, um funil, tudo configurado por nós. A gente define juntos 3 números de sucesso agora — se bater,
+    a gente conversa sobre expandir. Se não bater, você me deve um café e um feedback sincero. Topo?"</div>
+
+  <div class="script"><span class="who">Re-ataque (ângulo B, +10 dias sem resposta)</span>
+    "[Nome], última mensagem minha, prometo. Saiu o primeiro resultado do piloto que rodamos na [empresa
+    similar]: [número]. Se a [empresa dele] tiver o mesmo problema — e a maioria tem — vale 15 minutos.
+    Se não tiver, esquece que eu existo. 🙂"</div>
+
+  <div class="callout">
+    <p><strong>Tom de voz:</strong> confiante, direto, zero formalidade corporativa — a voz da marca Wolf é
+    a de quem constrói tecnologia de verdade e não tem medo de provar. Sempre ofereça a "saída elegante" —
+    paradoxalmente é o que mais converte.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">09</span></div>
+</div>
+
+<!-- ==================== 08 EXECUÇÃO ==================== -->
+<div class="page">
+  <h2><span class="num">08</span>Execução — ferramentas, métricas e regras</h2>
+
+  <h3>Dogfooding — a operação roda dentro do Wolf CRM</h3>
+  <ul>
+    <li><strong>Funil próprio:</strong> criar o funil "Operação Baleia" com os 30 cards — cada alvo é um cliente/lead no sistema.</li>
+    <li><strong>Cadências:</strong> sequências automáticas de contato por canal configuradas na automação.</li>
+    <li><strong>Tarefas e alertas:</strong> todo alvo tem dono, próximo passo e data — ninguém morre por esquecimento (é o que vendemos, afinal).</li>
+    <li><strong>Relatório semanal por IA:</strong> "relatorioCrm" gerado pela agente toda segunda — status da operação em 1 mensagem.</li>
+    <li><strong>Gravações e interações:</strong> toda call de pitch gravada no CRM — material pra melhorar o discurso.</li>
+  </ul>
+
+  <h3>Métricas da operação (o que medir toda semana)</h3>
+  <div class="grid4">
+    <div class="card kpi"><span class="val">30</span><span class="lbl">alvos qualificados</span></div>
+    <div class="card kpi"><span class="val">≥65%</span><span class="lbl">taxa de resposta ao contato</span></div>
+    <div class="card kpi"><span class="val">≥8</span><span class="lbl">pilotos ativos</span></div>
+    <div class="card kpi"><span class="val">3–5</span><span class="lbl">baleias convertidas</span></div>
+  </div>
+  <ul>
+    <li><strong>Resposta &lt; 40%:</strong> o ângulo de contato está errado — trocar o criativo, não a lista.</li>
+    <li><strong>Demos que não viram piloto:</strong> o pitch vende feature e não dor — reescrever a apresentação na dor.</li>
+    <li><strong>Pilotos que não fecham:</strong> o critério de sucesso estava frouxo — apertar a régua da próxima vez.</li>
+  </ul>
+
+  <h3>Regras da casa</h3>
+  <ul>
+    <li><strong>Nunca pitch genérico</strong> — se não tem personalização, não manda.</li>
+    <li><strong>Nunca a mesma mensagem duas vezes</strong> — re-ataque sempre com ângulo novo.</li>
+    <li><strong>Todo contato vira conteúdo</strong> — a série documenta a jornada (com consentimento).</li>
+    <li><strong>Proteja as baleias:</strong> se um alvo disser "ainda não", ele sai da lista — marca vale mais que insistência.</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><strong>Checklist do primeiro movimento:</strong> lista dos 30 fechada? · 5 prioridade separadas? ·
+    kit-base pronto? · funil criado no CRM? · série de conteúdo com 3 episódios no forno? — só então ataca a onda 1.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Operação Baleia — Top 30 Sharks</span><span class="pagenum">10</span></div>
+</div>
+
+<!-- ==================== FECHAMENTO ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf" style="width: 58mm;">
+  <h2 style="border:none; text-align:center;">A lógica em uma frase</h2>
+  <div class="quote" style="font-size: 15pt; color: var(--white);">
+    "30 empresas famosas, tratadas como 30 mercados.<br>
+    A primeira baleia paga a operação inteira —<br>
+    <span style="color: var(--blue-light);">e vende as próximas cem sozinha.</span>"
+  </div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Operação Baleia</strong> · Wolf Tech · Wolf CRM<br>
+    Documento interno — Versão 1.0 · outubro/2026
+  </div>
+</div>
+
+</body>
+</html>

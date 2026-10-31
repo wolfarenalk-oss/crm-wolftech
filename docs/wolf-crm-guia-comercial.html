@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wolf CRM — Guia Comercial | Wolf Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface-2: #1C2333;
+    --blue: #1A6FE8;
+    --blue-light: #4DA6FF;
+    --blue-deep: #0A3A8A;
+    --red: #E83030;
+    --chrome: #8AB4D4;
+    --white: #E8F4FF;
+    --muted: #8896AA;
+    --amber: #F0A500;
+    --green: #3FB950;
+    --purple: #A371F7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 10pt;
+    line-height: 1.55;
+  }
+  .page {
+    width: 210mm;
+    min-height: 296mm;
+    padding: 16mm 15mm 22mm;
+    page-break-after: always;
+    position: relative;
+    background:
+      linear-gradient(rgba(77,166,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,166,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-color: var(--bg);
+  }
+  .page:last-child { page-break-after: auto; }
+  .footer {
+    position: absolute; bottom: 9mm; left: 15mm; right: 15mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Rajdhani'; font-size: 8pt; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+    border-top: 1px solid rgba(77,166,255,0.15); padding-top: 3mm;
+  }
+  .footer .brand { color: var(--blue-light); font-weight: 700; }
+  .pagenum { color: var(--amber); font-weight: 700; }
+
+  /* ---------- COVER ---------- */
+  .cover {
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; text-align: center;
+  }
+  .cover .logo {
+    width: 88mm; max-width: 340px; border-radius: 14px;
+    box-shadow: 0 0 70px rgba(26,111,232,0.4); margin-bottom: 12mm;
+  }
+  .cover h1 {
+    font-family: 'Orbitron'; font-size: 38pt; font-weight: 900;
+    letter-spacing: 5px; color: var(--white);
+    text-shadow: 0 0 30px rgba(77,166,255,0.5);
+  }
+  .cover h1 span { color: var(--blue-light); }
+  .cover .subtitle {
+    font-family: 'Rajdhani'; font-size: 15pt; font-weight: 600;
+    letter-spacing: 3.5px; text-transform: uppercase;
+    color: var(--chrome); margin-top: 5mm;
+  }
+  .cover .rule {
+    width: 60mm; height: 2px; margin: 8mm auto;
+    background: linear-gradient(90deg, transparent, var(--blue-light), transparent);
+  }
+  .cover .meta {
+    font-family: 'Rajdhani'; font-size: 10.5pt; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase; line-height: 1.9;
+  }
+  .cover .meta strong { color: var(--amber); font-weight: 600; }
+  .cover .badges { display: flex; gap: 4mm; margin-top: 10mm; flex-wrap: wrap; justify-content: center; }
+  .cover .badge {
+    font-family: 'Rajdhani'; font-weight: 700; font-size: 9.5pt; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 2.5mm 6mm; border-radius: 99px;
+    border: 1px solid rgba(77,166,255,0.35); color: var(--blue-light);
+    background: rgba(26,111,232,0.08);
+  }
+
+  /* ---------- TYPO ---------- */
+  h2 {
+    font-family: 'Orbitron'; font-size: 14pt; font-weight: 700;
+    letter-spacing: 1.2px; color: var(--blue-light);
+    margin: 6mm 0 3.5mm; padding-bottom: 2mm;
+    border-bottom: 1px solid rgba(77,166,255,0.25);
+  }
+  h2 .num { color: var(--red); margin-right: 3mm; }
+  h3 {
+    font-family: 'Rajdhani'; font-size: 11.5pt; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--chrome); margin: 4.5mm 0 2mm;
+  }
+  p { margin-bottom: 2.8mm; color: var(--white); }
+  p.muted { color: var(--muted); }
+  ul { margin: 0 0 3mm 5mm; }
+  li { margin-bottom: 1.4mm; }
+  li::marker { color: var(--blue-light); }
+  strong { color: var(--blue-light); font-weight: 600; }
+  .accent { color: var(--amber); font-weight: 600; }
+  .red { color: var(--red); font-weight: 600; }
+  .green { color: var(--green); font-weight: 600; }
+  .purple { color: var(--purple); font-weight: 600; }
+
+  /* ---------- COMPONENTS ---------- */
+  .lead {
+    font-size: 11pt; color: var(--chrome); font-weight: 500;
+    border-left: 3px solid var(--blue); padding-left: 4mm; margin-bottom: 4mm;
+  }
+  .card {
+    background: var(--surface); border: 1px solid rgba(77,166,255,0.18);
+    border-radius: 8px; padding: 4mm 5mm; margin-bottom: 3mm;
+  }
+  .card h4 {
+    font-family: 'Rajdhani'; font-size: 11pt; font-weight: 700;
+    letter-spacing: 0.8px; color: var(--white); margin-bottom: 1.5mm;
+  }
+  .card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 2.5mm; }
+
+  .callout {
+    background: linear-gradient(135deg, rgba(26,111,232,0.12), rgba(10,58,138,0.08));
+    border: 1px solid rgba(77,166,255,0.3); border-radius: 8px;
+    padding: 4mm 5mm; margin: 4mm 0;
+  }
+  .callout.warn { border-color: rgba(240,165,0,0.4); background: linear-gradient(135deg, rgba(240,165,0,0.1), transparent); }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .kpi { text-align: center; }
+  .kpi .val {
+    font-family: 'Orbitron'; font-size: 20pt; font-weight: 900;
+    color: var(--blue-light); display: block;
+  }
+  .kpi .lbl { font-family: 'Rajdhani'; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 3mm 0;
+    font-size: 9pt;
+  }
+  th {
+    font-family: 'Rajdhani'; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; font-size: 8.5pt; color: var(--blue-light);
+    background: rgba(26,111,232,0.12); padding: 2.5mm 3mm; text-align: left;
+    border-bottom: 2px solid var(--blue);
+  }
+  td {
+    padding: 2.2mm 3mm; border-bottom: 1px solid rgba(77,166,255,0.12);
+    color: var(--white); vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(77,166,255,0.03); }
+  td.dim, .dim { color: var(--muted); }
+  .hl td { background: rgba(26,111,232,0.14) !important; }
+  .hl td:first-child { border-left: 3px solid var(--blue-light); }
+
+  /* ---------- FUNNEL DIAGRAM ---------- */
+  .funnel-flow { display: flex; align-items: stretch; gap: 0; margin: 3.5mm 0; }
+  .fstage {
+    flex: 1; background: var(--surface); border: 1px solid rgba(77,166,255,0.3);
+    border-radius: 6px; padding: 2.5mm 2mm; text-align: center; position: relative;
+  }
+  .fstage .sname {
+    font-family: 'Rajdhani'; font-weight: 700; font-size: 9.5pt;
+    letter-spacing: 0.5px; color: var(--white); display: block;
+  }
+  .fstage .sdesc { font-size: 7.5pt; color: var(--muted); display: block; margin-top: 1mm; line-height: 1.35; }
+  .fstage.hot { border-color: var(--amber); background: rgba(240,165,0,0.06); }
+  .fstage.hot .sname { color: var(--amber); }
+  .fstage.cold { border-color: rgba(136,150,170,0.4); }
+  .farrow { align-self: center; color: var(--blue-light); font-size: 14pt; padding: 0 1.2mm; font-weight: 700; }
+  .farrow.down { text-align: center; font-size: 12pt; padding: 1mm 0; }
+
+  .stage-detail { display: flex; gap: 3mm; margin-bottom: 2.5mm; align-items: flex-start; }
+  .stage-num {
+    flex-shrink: 0; width: 7mm; height: 7mm; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron'; font-weight: 700; font-size: 9pt; color: white;
+  }
+  .stage-detail .sd-body { flex: 1; }
+  .stage-detail .sd-title { font-family: 'Rajdhani'; font-weight: 700; font-size: 10.5pt; color: var(--white); letter-spacing: 0.5px; }
+  .stage-detail .sd-title .tag { font-size: 7.5pt; color: var(--amber); margin-left: 2mm; text-transform: uppercase; letter-spacing: 1px; }
+  .stage-detail p { font-size: 9pt; color: var(--muted); margin-bottom: 0.5mm; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline { margin: 4mm 0 4mm 2mm; border-left: 2px solid rgba(77,166,255,0.35); padding-left: 6mm; }
+  .titem { position: relative; margin-bottom: 4mm; }
+  .titem::before {
+    content: ''; position: absolute; left: -8.05mm; top: 1.2mm;
+    width: 3.2mm; height: 3.2mm; border-radius: 50%;
+    background: var(--blue); box-shadow: 0 0 10px rgba(77,166,255,0.7);
+  }
+  .titem.now::before { background: var(--amber); box-shadow: 0 0 10px rgba(240,165,0,0.8); }
+  .titem .tyear { font-family: 'Orbitron'; font-weight: 700; font-size: 9.5pt; color: var(--blue-light); letter-spacing: 1px; }
+  .titem.now .tyear { color: var(--amber); }
+  .titem .ttitle { font-family: 'Rajdhani'; font-weight: 700; font-size: 10.5pt; color: var(--white); }
+  .titem p { font-size: 9pt; color: var(--muted); margin-bottom: 0; }
+
+  .toc td { padding: 2mm 3mm; font-size: 10pt; }
+  .toc .sec { font-family: 'Rajdhani'; font-weight: 700; color: var(--blue-light); width: 12mm; }
+  .toc .pg { text-align: right; color: var(--amber); font-family: 'Rajdhani'; font-weight: 700; width: 12mm; }
+
+  .pill {
+    display: inline-block; font-family: 'Rajdhani'; font-weight: 700;
+    font-size: 7.5pt; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 0.8mm 2.5mm; border-radius: 99px; margin: 0.5mm 0.5mm 0.5mm 0;
+  }
+  .pill.b { border: 1px solid rgba(77,166,255,0.4); color: var(--blue-light); background: rgba(26,111,232,0.1); }
+  .pill.a { border: 1px solid rgba(240,165,0,0.4); color: var(--amber); background: rgba(240,165,0,0.08); }
+  .pill.g { border: 1px solid rgba(63,185,80,0.4); color: var(--green); background: rgba(63,185,80,0.08); }
+  .pill.p { border: 1px solid rgba(163,113,247,0.4); color: var(--purple); background: rgba(163,113,247,0.08); }
+
+  .vs { text-align: center; font-family: 'Orbitron'; font-weight: 900; color: var(--red); font-size: 10pt; }
+  .check { color: var(--green); font-weight: 700; }
+  .x { color: var(--red); font-weight: 700; }
+  .half { color: var(--amber); font-weight: 700; }
+
+  .quote {
+    font-family: 'Rajdhani'; font-size: 13pt; font-weight: 600;
+    color: var(--chrome); font-style: italic; text-align: center;
+    padding: 5mm 10mm; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf">
+  <h1>WOLF <span>CRM</span></h1>
+  <div class="subtitle">Plataforma de Vendas com IA Autônoma</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Guia Comercial Completo</strong> · Material de estudo para a equipe de vendas<br>
+    Wolf Tech · Conglomerado de tecnologia e mídia · Belo Horizonte/MG
+  </div>
+  <div class="badges">
+    <span class="badge">CRM completo</span>
+    <span class="badge">Agentes de IA ilimitados</span>
+    <span class="badge">WhatsApp + Voz nativos</span>
+    <span class="badge">ERP integrado</span>
+    <span class="badge">Academia de Vendas</span>
+  </div>
+  <div class="meta" style="margin-top: 12mm; font-size: 9pt;">
+    Uso interno — versão 1.0 · outubro/2026
+  </div>
+</div>
+
+<!-- ==================== SUMÁRIO ==================== -->
+<div class="page">
+  <h2><span class="num">◆</span>Sumário</h2>
+  <table class="toc">
+    <tr><td class="sec">01</td><td>O que é um CRM de vendas — e por que quem não tem, perde dinheiro</td><td class="pg">03</td></tr>
+    <tr><td class="sec">02</td><td>Os funis de venda — o coração do Wolf CRM</td><td class="pg">05</td></tr>
+    <tr><td class="sec">03</td><td>A evolução das vendas — do caderno aos agentes autônomos</td><td class="pg">09</td></tr>
+    <tr><td class="sec">04</td><td>O mercado de IA — a maior oportunidade da década</td><td class="pg">10</td></tr>
+    <tr><td class="sec">05</td><td>O mercado de CRMs — quem são os players e quanto custam</td><td class="pg">11</td></tr>
+    <tr><td class="sec">06</td><td>Apresentando o Wolf CRM — produto real, em produção</td><td class="pg">12</td></tr>
+    <tr><td class="sec">07</td><td>Catálogo completo de funções</td><td class="pg">13</td></tr>
+    <tr><td class="sec">08</td><td>Academia de Vendas Wolf — treine seu time dentro do CRM</td><td class="pg">16</td></tr>
+    <tr><td class="sec">09</td><td>IA nativa — agentes ilimitados, sem custo por token</td><td class="pg">17</td></tr>
+    <tr><td class="sec">10</td><td>Wolf CRM vs. os gigantes — comparativo direto</td><td class="pg">18</td></tr>
+    <tr><td class="sec">11</td><td>Guia do vendedor — ICP, pitch e contorno de objeções</td><td class="pg">19</td></tr>
+  </table>
+  <div class="callout" style="margin-top: 8mm;">
+    <p><strong>Como usar este guia:</strong> este material foi feito para que qualquer vendedor consiga explicar,
+    demonstrar e vender o Wolf CRM. As seções 01–05 dão o contexto de mercado que embasa a conversa;
+    as seções 06–09 mostram o produto; as seções 10–11 transformam tudo em argumento de venda.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">02</span></div>
+</div>
+
+<!-- ==================== 01 — O QUE É CRM ==================== -->
+<div class="page">
+  <h2><span class="num">01</span>O que é um CRM de vendas</h2>
+  <p class="lead">CRM (Customer Relationship Management) é o sistema que registra, organiza e move cada
+  oportunidade de negócio pelo funil de vendas — do primeiro contato ao pós-venda. Sem CRM, a empresa
+  vende "de cabeça": o lead fica no WhatsApp do vendedor, a proposta fica num e-mail perdido e o
+  follow-up depende da memória de cada um.</p>
+
+  <h3>O problema que o CRM resolve</h3>
+  <p>Empresas sem gestão comercial perdem negócios por causas invisíveis — não por falta de demanda:</p>
+  <ul>
+    <li><strong>Leads esquecidos:</strong> ninguém sabe quem pediu contato há 3 dias — e o concorrente respondeu primeiro.</li>
+    <li><strong>Follow-up inexistente:</strong> fechamentos exigem 5+ contatos — e o vendedor médio desiste no segundo.</li>
+    <li><strong>Zero histórico:</strong> quando um vendedor sai, leva junto todo o relacionamento construído.</li>
+    <li><strong>Cego para o funil:</strong> o gestor não sabe onde os negócios morrem — prospecção, proposta ou negociação.</li>
+  </ul>
+
+  <h3>O que um CRM entrega</h3>
+  <div class="grid3">
+    <div class="card"><h4>Visibilidade</h4><p>Todo lead, cliente, interação e pedido num único lugar — pesquisável em segundos.</p></div>
+    <div class="card"><h4>Processo</h4><p>O funil força a mesma disciplina para todo vendedor: nada avança sem critério.</p></div>
+    <div class="card"><h4>Previsibilidade</h4><p>Pipeline visível = forecast possível. O gestor enxerga o mês antes dele acabar.</p></div>
+    <div class="card"><h4>Continuidade</h4><p>O relacionamento fica na empresa, não no celular do vendedor.</p></div>
+    <div class="card"><h4>Produtividade</h4><p>Automações fazem o trabalho repetitivo — o vendedor vende, o sistema lembra.</p></div>
+    <div class="card"><h4>Gestão</h4><p>Métricas por vendedor, por etapa, por produto — decisão com dado, não com feeling.</p></div>
+  </div>
+
+  <div class="callout" style="padding: 2.5mm 4mm; margin: 2.5mm 0;">
+    <p style="margin-bottom:0;"><strong>Frase para o cliente:</strong> "CRM não é um banco de dados — é a máquina que garante que nenhuma oportunidade morra por esquecimento."</p>
+  </div>
+
+  <h3>Os números que sustentam a conversa</h3>
+  <div class="grid4">
+    <div class="card kpi"><span class="val">+29%</span><span class="lbl">aumento médio em vendas com CRM*</span></div>
+    <div class="card kpi"><span class="val">5+</span><span class="lbl">contatos até o fechamento médio B2B</span></div>
+    <div class="card kpi"><span class="val">80%</span><span class="lbl">dos leads esfriam sem follow-up estruturado</span></div>
+    <div class="card kpi"><span class="val">R$0</span><span class="lbl">custo de um lead recuperado vs. um novo</span></div>
+  </div>
+
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">03</span></div>
+</div>
+
+<!-- ==================== 01b — ANATOMIA DO FUNIL ==================== -->
+<div class="page">
+  <h2><span class="num">01·</span>Anatomia de um funil de vendas</h2>
+  <p class="lead">O funil é a representação da jornada de compra: muitos entram no topo, poucos saem embaixo.
+  Cada etapa é um <strong>critério objetivo</strong> — não uma opinião. O CRM mede onde cada negócio está,
+  quanto tempo ficou parado ali e quem é responsável pelo próximo passo.</p>
+
+  <h3>As 4 zonas de todo funil B2B</h3>
+  <div class="funnel-flow">
+    <div class="fstage cold"><span class="sname">TOPO</span><span class="sdesc">Captura e qualificação de leads — volume e filtro</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage"><span class="sname">MEIO</span><span class="sdesc">Demonstração de valor — prova de que funciona</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage hot"><span class="sname">FUNDO</span><span class="sdesc">Proposta e negociação — decisão e fechamento</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage"><span class="sname">PÓS-VENDA</span><span class="sdesc">Entrega, satisfação e recompra — a receita recorrente</span></div>
+  </div>
+
+  <h3>As 3 métricas que um funil revela</h3>
+  <ul>
+    <li><strong>Conversão por etapa:</strong> dos que entraram em Prospecção, quantos chegaram a Proposta? Onde está o gargalo?</li>
+    <li><strong>Tempo parado (aging):</strong> negócio parado é negócio morrendo. O Wolf CRM mostra dias por etapa por cliente.</li>
+    <li><strong>Velocidade do ciclo:</strong> quanto tempo do primeiro contato ao fechamento — e quem acelera ou trava esse ciclo.</li>
+  </ul>
+
+  <h3>Por que a maioria dos CRMs para no "Ganhou"</h3>
+  <p>Em 95% dos CRMs do mercado, o funil termina quando o pedido é aprovado. Na vida real, é aí que começa
+  o risco: <strong>pedido que não fatura, fatura e não expede, expede e atrasa, entrega e o cliente não recompra.</strong>
+  O Wolf CRM foi desenhado com um princípio diferente: <strong>o funil só termina quando o cliente está satisfeito
+  e pronto para o próximo ciclo.</strong> Por isso ele tem etapas que nenhum concorrente tem — Follow-up e
+  Clientes Inativos, com sub-status que acompanham produção, faturamento, expedição e entrega.</p>
+
+  <div class="callout warn">
+    <p><strong>Insight de venda:</strong> quando o prospect disser "já tenho CRM", pergunte:
+    <em>"o seu CRM acompanha o pedido até a entrega e mede a satisfação depois?"</em> — a resposta quase
+    sempre é não. É exatamente aí que os negócios se perdem depois do fechamento.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">04</span></div>
+</div>
+
+<!-- ==================== 02 — OS FUNIS DO WOLF CRM ==================== -->
+<div class="page">
+  <h2><span class="num">02</span>Os funis de venda do Wolf CRM</h2>
+  <p class="lead">O Wolf CRM não tem um funil — tem uma <strong>arquitetura de funis sobrepostos</strong>:
+  um funil para o vendedor, um funil ampliado para o gerente, sub-funis operacionais dentro de etapas-chave
+  e um funil de pedidos que continua depois da venda até a entrega.</p>
+
+  <h3>Funil do Gerente — 8 etapas (visão completa)</h3>
+  <div class="funnel-flow">
+    <div class="fstage cold"><span class="sname">Lead</span><span class="sdesc">Entrada bruta</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Prospecção</span><span class="sdesc">Qualificação ativa</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Amostra</span><span class="sdesc">Demo / piloto</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Amostra Finalizada</span><span class="sdesc">Ciclo encerrado</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage hot"><span class="sname">Proposta</span><span class="sdesc">Oferta formal</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage hot"><span class="sname">Negociação</span><span class="sdesc">Ajustes e fechamento</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Follow-up</span><span class="sdesc">Pós-venda ativo</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage cold"><span class="sname">Inativos</span><span class="sdesc">Reativar ou arquivar</span></div>
+  </div>
+  <p class="muted" style="font-size: 9pt;">Saída lateral em qualquer etapa: <strong>Perdido</strong> — que pode retornar para Prospecção ou Proposta (recompra/reativação).</p>
+
+  <h3>Funil do Vendedor — 7 etapas</h3>
+  <p>O vendedor opera o mesmo funil, <strong>sem a etapa Lead</strong> — a entrada de leads é responsabilidade
+  do gerente/SDR, que distribui. O vendedor trabalha de Prospecção em diante: foco total em execução.</p>
+  <table>
+    <tr><th>Etapa</th><th>O que acontece aqui</th><th>Transições permitidas</th></tr>
+    <tr><td><strong>Prospecção</strong></td><td>Qualificação do contato: dor, potencial, fit com a oferta</td><td class="dim">→ Lead, Amostra, Perdido</td></tr>
+    <tr><td><strong>Amostra / Demo</strong></td><td>Prova de valor: demonstração, piloto ou amostra controlada com sub-status próprio</td><td class="dim">→ Proposta, Amostra Finalizada</td></tr>
+    <tr><td><strong>Proposta</strong></td><td>Oferta comercial formal enviada ao cliente</td><td class="dim">→ Negociação, Inativo, Perdido</td></tr>
+    <tr><td><strong>Negociação</strong></td><td>Ajuste de preço, prazo, escopo e condições</td><td class="dim">→ Follow-up, Proposta, Perdido</td></tr>
+    <tr><td><strong>Follow-up</strong></td><td>Pedido em execução + satisfação do cliente (ver sub-funil ao lado)</td><td class="dim">→ Proposta (novo ciclo), Negociação, Perdido</td></tr>
+    <tr><td><strong>Inativos</strong></td><td>Clientes sem movimento — fila de reativação automática</td><td class="dim">→ Prospecção, Proposta, Perdido</td></tr>
+    <tr><td><strong>Perdido</strong></td><td>Negócio encerrado — motivo registrado para aprendizado</td><td class="dim">→ Prospecção, Proposta</td></tr>
+  </table>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">05</span></div>
+</div>
+
+<!-- ==================== 02b — SUB-FUNIS ==================== -->
+<div class="page">
+  <h2><span class="num">02·</span>Os sub-funis operacionais</h2>
+  <p class="lead">Dentro de duas etapas do funil principal existem <strong>funis completos escondidos</strong> —
+  com estados próprios, regras de transição e visibilidade para a operação.</p>
+
+  <h3>Sub-funil da Amostra / Demo (prova de valor controlada)</h3>
+  <div class="funnel-flow">
+    <div class="fstage"><span class="sname">Solicitada</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Aguard. Gerente</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Liberada</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Coletada</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Entregue</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Em Teste</span></div><div class="farrow">→</div>
+    <div class="fstage hot"><span class="sname">Aprovada</span></div>
+  </div>
+  <p class="muted" style="font-size: 9pt;">Ramificações: <strong>Reprovada</strong> (feedback registrado, retorna ao ciclo) e
+  <strong>Cancelamento Pendente</strong>. Resultado aprovado move o cliente automaticamente para Proposta e pode gerar novo card.</p>
+  <ul>
+    <li><strong>Governança:</strong> amostra/demo só é liberada com aprovação do gerente — controle de custo e de promessa.</li>
+    <li><strong>Avaliação por item:</strong> cada item da demonstração é homologado individualmente; o sistema sabe o que convenceu o cliente.</li>
+    <li><strong>Rastreio total:</strong> quem solicitou, quando liberou, quando entregou, quanto tempo de teste.</li>
+  </ul>
+
+  <h3>Sub-funil Pós-Venda (do pedido à recompra)</h3>
+  <div class="funnel-flow">
+    <div class="fstage"><span class="sname">Aguard. Aprov.</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Pedido Aprovado</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Em Produção</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Faturado</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Expedido</span></div><div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Entregue</span></div><div class="farrow">→</div>
+    <div class="fstage hot"><span class="sname">Concluído</span></div>
+  </div>
+  <p class="muted" style="font-size: 9pt;">Antes de "Concluído" há ainda <strong>Satisfação Pendente</strong> — o sistema cobra
+  a verificação com o cliente. Estados sincronizados com o ERP (Omie): faturamento e expedição refletem a operação real.</p>
+  <ul>
+    <li><strong>Nenhum CRM mainstream faz isso:</strong> o funil continua depois do "ganhou" até a confirmação de satisfação.</li>
+    <li><strong>Novo ciclo automático:</strong> cliente satisfeito retorna ao funil para recompra — a receita recorrente é sistemática, não acidental.</li>
+    <li><strong>Ocorrências:</strong> problemas no pedido ficam registrados e visíveis para o time inteiro.</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">06</span></div>
+</div>
+
+<!-- ==================== 02d — FUNIS AUXILIARES ==================== -->
+<div class="page">
+  <h2><span class="num">02·</span>Funis auxiliares — pedidos e automação</h2>
+  <p class="lead">Além do funil comercial e dos sub-funis operacionais, dois fluxos menores
+  fecham a arquitetura: o <strong>ciclo de vida do pedido</strong> e o <strong>fluxo das campanhas automáticas</strong>.</p>
+
+  <h3>Funil de Pedidos (aplicação de regras de negócio)</h3>
+  <table>
+    <tr><th>Status do pedido</th><th>Significado</th><th>Regra</th></tr>
+    <tr><td><strong>Rascunho</strong></td><td>Montagem do pedido pelo vendedor</td><td class="dim">itens, tabela de preço, condições</td></tr>
+    <tr><td><strong>Enviado</strong></td><td>Submetido à aprovação</td><td class="dim">regras automáticas podem aprovar na hora</td></tr>
+    <tr><td><strong>Confirmado</strong></td><td>Aprovado — segue ao ERP para faturamento</td><td class="dim">integração Omie</td></tr>
+    <tr><td><strong>Cancelamento solicitado</strong></td><td>Vendedor pediu cancelamento</td><td class="dim">só gerente confirma/rejeita</td></tr>
+    <tr><td><strong>Cancelado</strong></td><td>Encerrado</td><td class="dim">motivo obrigatório</td></tr>
+  </table>
+
+  <h3>Funil de Automação (prospecção em massa)</h3>
+  <div class="funnel-flow">
+    <div class="fstage"><span class="sname">Rascunho</span><span class="sdesc">campanha montada</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Ativa</span><span class="sdesc">jobs disparando</span></div>
+    <div class="farrow">→</div>
+    <div class="fstage"><span class="sname">Pausada</span><span class="sdesc">controle manual</span></div>
+  </div>
+  <p class="muted" style="font-size: 9pt;">Cada job individual: pendente → enviado → erro/pausado — com log completo de execução.</p>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">07</span></div>
+</div>
+
+<!-- ==================== 02c — COMO OPERAR ==================== -->
+<div class="page">
+  <h2><span class="num">02·</span>Como os funis são operados no dia a dia</h2>
+
+  <h3>Kanban visual com regras de transição</h3>
+  <ul>
+    <li><strong>Drag & drop:</strong> o card do cliente se move entre colunas — mas <strong>o sistema bloqueia movimentos inválidos</strong> (um cliente não "pula" de Lead para Negociação).</li>
+    <li><strong>Motivos obrigatórios:</strong> perder, inativar ou mover para trás exige justificativa — o funil gera aprendizado, não só status.</li>
+    <li><strong>Ações atômicas:</strong> mover card + registrar histórico + notificar acontecem numa transação única no banco — nada se perde.</li>
+    <li><strong>Tempo por etapa:</strong> cada card mostra há quantos dias está parado — o funil literalmente aponta onde agir primeiro.</li>
+  </ul>
+
+  <h3>Quem vê o quê (permissões por funil)</h3>
+  <table>
+    <tr><th>Papel</th><th>Funil que enxerga</th><th>Extras</th></tr>
+    <tr><td><strong>Gerente</strong></td><td>8 etapas — inclui Leads + aprovações</td><td class="dim">Aprova amostras, pedidos e cancelamentos; vê todo o time</td></tr>
+    <tr><td><strong>Vendedor</strong></td><td>7 etapas — sua carteira</td><td class="dim">Dashboard próprio, metas, tarefas</td></tr>
+    <tr><td><strong>SDR</strong></td><td>Prospecção + base de leads</td><td class="dim">Qualifica e distribui para vendedores</td></tr>
+  </table>
+
+  <h3>Os gatilhos automáticos do funil</h3>
+  <ul>
+    <li><strong>Regras de aprovação de pedido:</strong> dentro dos limites configurados (desconto, valor, prazo) o pedido aprova sozinho — o gerente só vê exceções.</li>
+    <li><strong>Alerta de inatividade:</strong> cliente parado X dias gera tarefa/notificação automática de reativação.</li>
+    <li><strong>Amostra aprovada → Proposta:</strong> homologação de todos os itens move o cliente e cria o próximo passo.</li>
+    <li><strong>Entrega → Satisfação:</strong> pedido entregue cobra checagem de satisfação antes de concluir.</li>
+    <li><strong>Score de lead:</strong> pontuação automática orienta prioridade de ataque no funil.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Resumo para o vendedor explicar:</strong> "O Wolf CRM tem o funil de vendas completo —
+    do lead à recompra — com dois níveis operacionais dentro das etapas que mais importam: a prova de valor
+    (Amostra/Demo) e a entrega (Follow-up). Nenhum negócio morre invisível: cada card tem dono, prazo e próximo passo."</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">08</span></div>
+</div>
+
+<!-- ==================== 03 — EVOLUÇÃO DAS VENDAS ==================== -->
+<div class="page">
+  <h2><span class="num">03</span>A evolução das vendas</h2>
+  <p class="lead">Cada salto tecnológico dobrou a produtividade do vendedor. Quem adota cedo captura
+  a vantagem; quem espera vira commodity.</p>
+  <div class="timeline">
+    <div class="titem"><span class="tyear">1970–85</span><div class="ttitle">Era do caderno e do rolodex</div><p>Relacionamento na memória do vendedor. Cartão de visita era o banco de dados.</p></div>
+    <div class="titem"><span class="tyear">1985–99</span><div class="ttitle">Planilhas e contact managers</div><p>ACT!, GoldMine e Excel organizam contatos — mas o processo continua na cabeça.</p></div>
+    <div class="titem"><span class="tyear">1999–2010</span><div class="ttitle">CRM na nuvem — nasce o SaaS</div><p>Salesforce prova que software não precisa de servidor próprio. CRM vira assinatura por usuário.</p></div>
+    <div class="titem"><span class="tyear">2010–20</span><div class="ttitle">Mobile + automação de marketing</div><p>HubSpot, Pipedrive, RD: funil visual, cadências e marketing integrado. CRM populariza nas PMEs.</p></div>
+    <div class="titem"><span class="tyear">2020–23</span><div class="ttitle">IA preditiva e canais</div><p>Lead scoring, previsão de fechamento, WhatsApp como canal principal de venda no Brasil.</p></div>
+    <div class="titem now"><span class="tyear">2024–HOJE</span><div class="ttitle">Agentes autônomos de IA</div><p>A IA deixa de sugerir e passa a <strong>executar</strong>: qualificar, agendar, atualizar o CRM, ligar, responder — o "funcionário digital" de vendas.</p></div>
+    <div class="titem now"><span class="tyear">AGORA</span><div class="ttitle">O salto Wolf — IA em infraestrutura própria</div><p>Enquanto o mercado cobra IA por token e por usuário, o Wolf CRM roda agentes ilimitados na infraestrutura do cliente — custo de IA ≈ zero marginal.</p></div>
+  </div>
+  <div class="callout">
+    <p><strong>O padrão histórico é claro:</strong> cada era cria uma nova classe de vencedores. O vendedor
+    que vende o Wolf CRM está oferecendo ao cliente a era seguinte — não uma versão mais barata da era anterior.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">09</span></div>
+</div>
+
+<!-- ==================== 04 — MERCADO DE IA ==================== -->
+<div class="page">
+  <h2><span class="num">04</span>O mercado de IA — contexto para vender</h2>
+  <p class="lead">IA generativa deixou de ser curiosidade e virou infraestrutura de negócio. Para vender
+  o Wolf CRM, o vendedor precisa dominar três conceitos.</p>
+
+  <h3>1. O que é IA generativa (em uma frase)</h3>
+  <p>Modelos treinados em bilhões de textos que conseguem <strong>entender linguagem, raciocinar sobre
+  contexto e agir</strong>. No CRM, isso significa: ler o histórico do cliente, decidir o próximo passo e
+  executar a ação — sem o vendedor clicar em nada.</p>
+
+  <h3>2. A diferença entre "IA que sugere" e "IA que executa"</h3>
+  <table>
+    <tr><th></th><th>IA assistente (o mercado)</th><th>IA agente (Wolf CRM)</th></tr>
+    <tr><td>O que faz</td><td class="dim">Resume, sugere texto, prevê score</td><td><strong>Executa funções dentro do CRM</strong></td></tr>
+    <tr><td>Exemplo</td><td class="dim">"Escreva um e-mail para este lead"</td><td>"Cria o cliente, move pra Proposta, agenda a tarefa e dispara o WhatsApp" — feito.</td></tr>
+    <tr><td>Como cobra</td><td class="dim">Por usuário + por uso (tokens/créditos)</td><td><strong>Incluída na plataforma — sem medidor</strong></td></tr>
+  </table>
+  <p>O Wolf CRM implementa IA como <strong>agente com function calling</strong>: o modelo comanda ~30 funções reais do
+  sistema — criar cliente, mover etapa do funil, criar e aprovar pedido, enviar WhatsApp, disparar ligação, gerar relatório —
+  com permissões por cargo. É funcionário digital, não autocomplete.</p>
+
+  <h3>3. O custo do token — o imposto escondido da IA</h3>
+  <ul>
+    <li><strong>Modelo dominante:</strong> os grandes players vendem IA como <em>add-on</em> — Salesforce cobra Agentforce por conversa; HubSpot cobra créditos Breeze; Microsoft cobra Copilot por usuário.</li>
+    <li><strong>Consequência:</strong> quanto mais a IA trabalha, mais o cliente paga — criando medo de usar o recurso que mais gera valor.</li>
+    <li><strong>O contramodelo Wolf:</strong> a camada de IA roda na <strong>infraestrutura própria da implantação</strong> — o cliente cria quantos agentes quiser, usa quanto quiser, <strong>sem medidor de token</strong>. O custo da IA deixa de ser variável e vira previsível.</li>
+  </ul>
+
+  <h3>Os números do contexto (referência direcional)</h3>
+  <div class="grid4">
+    <div class="card kpi"><span class="val">~30%/ano</span><span class="lbl">crescimento do gasto com IA empresarial</span></div>
+    <div class="card kpi"><span class="val">70%+</span><span class="lbl">das empresas testam IA em vendas</span></div>
+    <div class="card kpi"><span class="val">US$2</span><span class="lbl">por conversa — cobrança de agentes em players líderes</span></div>
+    <div class="card kpi"><span class="val">∞</span><span class="lbl">agentes que o cliente Wolf pode criar</span></div>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">10</span></div>
+</div>
+
+<!-- ==================== 05 — MERCADO DE CRM ==================== -->
+<div class="page">
+  <h2><span class="num">05</span>O mercado de CRMs — quem cobra o quê</h2>
+  <p class="lead">O mercado global de CRM passa de US$80 bilhões — e o modelo de negócio dos gigantes é o mesmo:
+  <strong>preço por usuário por mês + add-ons pagos</strong>. A conta cresce junto com o time.</p>
+  <table>
+    <tr><th>CRM</th><th>Faixa de preço*</th><th>Modelo de IA</th><th>Notas</th></tr>
+    <tr><td><strong>Salesforce Sales Cloud</strong></td><td>US$25–330 /usuário/mês</td><td class="dim">Einstein e Agentforce — add-ons pagos (~US$2/conversa)</td><td class="dim">Líder global; complexidade e TCO altos — precisa de consultoria</td></tr>
+    <tr><td><strong>HubSpot Sales Hub</strong></td><td>US$15–150 /seat/mês</td><td class="dim">Breeze AI — créditos pagos por uso</td><td class="dim">Ótima UX; recursos avançados só nos planos caros</td></tr>
+    <tr><td><strong>Pipedrive</strong></td><td>US$14–99 /usuário/mês</td><td class="dim">IA assistente básica nos planos superiores</td><td class="dim">Foco em pipeline visual; pouco além do funil</td></tr>
+    <tr><td><strong>Zoho CRM</strong></td><td>US$14–52 /usuário/mês</td><td class="dim">Zia AI nos planos superiores</td><td class="dim">Custo bom; UX e ecossistema irregulares</td></tr>
+    <tr><td><strong>RD Station CRM</strong></td><td>~R$100–300+ /mês base</td><td class="dim">Recursos de IA limitados</td><td class="dim">Brasileiro; forte em marketing, fraco em pós-venda</td></tr>
+    <tr><td><strong>Agendor</strong></td><td>~R$56–115 /usuário/mês</td><td class="dim">Assistente básico</td><td class="dim">BR, bom para PME; sem IA agêntica, sem ERP</td></tr>
+  </table>
+  <p class="muted" style="font-size:8pt;">*Preços públicos de referência das tabelas oficiais (valores variam por plano/país — usar como magnitude na conversa).</p>
+
+  <h3>A conta que o prospect nunca fez</h3>
+  <div class="callout warn">
+    <p><strong>Exemplo real — time de 10 vendedores no Salesforce Enterprise:</strong><br>
+      10 × US$165/mês = <strong>US$1.650/mês ≈ US$19.800/ano</strong> só de licenças.<br>
+      + Agentforce para o time, + implementação de consultoria, + integrações =
+      um contrato que passa fácil de <strong>R$200 mil no primeiro ano</strong>.</p>
+  </div>
+  <h3>As 4 verdades incômodas do mercado</h3>
+  <ul>
+    <li><strong>1.</strong> O cliente paga <em>mais</em> justamente quando contrata <em>mais gente</em> — crescimento vira penalidade.</li>
+    <li><strong>2.</strong> Os recursos que realmente diferenciam (IA, automação avançada, API) ficam <strong>presos nos planos caros</strong>.</li>
+    <li><strong>3.</strong> WhatsApp — o canal nº1 de venda no Brasil — é <strong>sempre integração de terceiros</strong> nesses produtos.</li>
+    <li><strong>4.</strong> Nenhum mainstream acompanha o pedido até a entrega: o funil deles acaba no "ganhou".</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">11</span></div>
+</div>
+
+<!-- ==================== 06 — APRESENTANDO ==================== -->
+<div class="page">
+  <h2><span class="num">06</span>Apresentando o Wolf CRM</h2>
+  <p class="lead">O Wolf CRM é a plataforma comercial desenvolvida pela Wolf Tech — nascida dentro de uma
+  operação real de vendas e hoje <strong>em produção em 5 empresas</strong>. Não é protótipo: é o sistema que
+  roda o funil, o WhatsApp, os pedidos e a IA da nossa própria equipe todos os dias.</p>
+
+  <div class="grid4">
+    <div class="card kpi"><span class="val">5</span><span class="lbl">empresas em produção</span></div>
+    <div class="card kpi"><span class="val">30+</span><span class="lbl">funções que a IA executa sozinha</span></div>
+    <div class="card kpi"><span class="val">4</span><span class="lbl">canais nativos: WhatsApp, e-mail, voz, SAC</span></div>
+    <div class="card kpi"><span class="val">1</span><span class="lbl">banco único — CRM + ERP + IA</span></div>
+  </div>
+
+  <h3>A arquitetura (para quem pergunta sobre tecnologia)</h3>
+  <table>
+    <tr><th>Camada</th><th>Tecnologia</th><th>O que isso significa para o cliente</th></tr>
+    <tr><td><strong>Aplicação web</strong></td><td>React + TypeScript + PWA</td><td class="dim">Funciona no navegador e instala como app no celular — sem loja, sem deploy</td></tr>
+    <tr><td><strong>Banco de dados</strong></td><td>Supabase (PostgreSQL + Realtime + RLS)</td><td class="dim">Dados do cliente isolados por regras de segurança em nível de linha; tela atualiza ao vivo</td></tr>
+    <tr><td><strong>Backend/Bot</strong></td><td>Node.js auto-hospedado (Express)</td><td class="dim">A infraestrutura é da implantação — não há SaaS intermediário cobrando por usuário</td></tr>
+    <tr><td><strong>IA</strong></td><td>LLM com function calling + voz (ElevenLabs/TTS)</td><td class="dim">Agentes ilimitados configuráveis no banco — sem medidor de token</td></tr>
+    <tr><td><strong>Canais</strong></td><td>WhatsApp (Baileys), SMTP/IMAP, Twilio</td><td class="dim">Canais dentro do produto — zero integração de terceiros para o essencial</td></tr>
+    <tr><td><strong>ERP</strong></td><td>Módulo próprio (Cérebro Wolf) + sync Omie</td><td class="dim">Pedido aprovado vira faturamento/expedição — CRM e ERP no mesmo fluxo</td></tr>
+  </table>
+
+  <div class="callout">
+    <p><strong>O argumento-mestre:</strong> "O Wolf CRM faz o que o Salesforce faz — funil, automação,
+    relatórios, canais, IA — <strong>por uma fração do investimento</strong>. E faz o que o Salesforce não faz:
+    agentes de IA ilimitados sem custo por token, WhatsApp nativo, funil pós-venda até a entrega e ERP embutido."</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">12</span></div>
+</div>
+
+<!-- ==================== 07 — CATÁLOGO ==================== -->
+<div class="page">
+  <h2><span class="num">07</span>Catálogo completo de funções</h2>
+
+  <h3>Comercial / Funil</h3>
+  <div class="grid2">
+    <div class="card"><h4>Pipeline Kanban duplo</h4><p>Funil do vendedor (7 etapas) e funil ampliado do gerente (8 etapas) com transições validadas, motivos obrigatórios e aging por card.</p></div>
+    <div class="card"><h4>Cliente 360°</h4><p>Cadastro completo (CNPJ/CPF com validação), contatos, histórico de etapas, interações, pedidos, documentos e notas — tudo numa tela.</p></div>
+    <div class="card"><h4>Pedidos com governança</h4><p>Montagem por itens e tabelas de preço, aprovação automática por regras configuráveis, cancelamento com dupla checagem, envio ao ERP.</p></div>
+    <div class="card"><h4>Produtos + Simulador de Preços</h4><p>Catálogo com tabelas A/B, condições de pagamento e simulador que calcula margem e cenários em tempo real.</p></div>
+    <div class="card"><h4>Tarefas inteligentes</h4><p>Follow-ups, recorrência, templates por etapa do funil, vínculo com cliente e com ações da automação.</p></div>
+    <div class="card"><h4>Propostas e histórico</h4><p>Registro de versões de proposta por cliente — o vendedor nunca perde o fio da negociação.</p></div>
+  </div>
+
+  <h3>Canais de comunicação (nativos)</h3>
+  <div class="grid2">
+    <div class="card"><h4>WhatsApp multi-sessão</h4><p>Bot oficial por Baileys: cada vendedor conecta o seu número via QR, envia recebe e registra no CRM. Sessão dedicada de SAC com número próprio.</p></div>
+    <div class="card"><h4>E-mail integrado</h4><p>Centro de e-mail SMTP/IMAP dentro do CRM — envia, recebe e vincula mensagens ao cliente. Templates por etapa do funil.</p></div>
+    <div class="card"><h4>Voz completa</h4><p>Click-to-call, gravação de chamadas no banco, transcrição por IA, Twilio Voice e chamadas com agente de voz em tempo real.</p></div>
+    <div class="card"><h4>SAC omnichannel</h4><p>Fila de atendimento WhatsApp dedicada com protocolo automático — atendimento rastreável fora do funil comercial.</p></div>
+  </div>
+
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">13</span></div>
+</div>
+
+<!-- ==================== 07b — CATÁLOGO CONT. ==================== -->
+<div class="page">
+  <h3 style="margin-top:0;">Prospecção e aquisição</h3>
+  <div class="grid2">
+    <div class="card"><h4>Base de Leads</h4><p>Importação CSV/Excel, enriquecimento por Receita Federal (CNPJ) e Google Places — lead chega qualificado.</p></div>
+    <div class="card"><h4>Mapa Comercial</h4><p>Clientes e leads geolocalizados no mapa com rotas de visita — planejamento de campo por região.</p></div>
+    <div class="card"><h4>Licitações (PNCP)</h4><p>Monitoramento de editais públicos no Portal Nacional de Contratações — fonte de receita que o concorrente não enxerga.</p></div>
+    <div class="card"><h4>Prospecção social</h4><p>Busca social de leads + cadências automáticas de e-mail e WhatsApp com jobs agendados.</p></div>
+  </div>
+
+  <h3>Automação e gestão</h3>
+  <div class="grid2">
+    <div class="card"><h4>Cadências e campanhas</h4><p>Sequências automáticas multi-canal por etapa do funil, com jobs agendados e log de execução completo.</p></div>
+    <div class="card"><h4>Regras automáticas</h4><p>Auto-rules de negócio: alertas de inatividade, aprovação condicional, movimentos disparados por evento.</p></div>
+    <div class="card"><h4>Dashboards por papel</h4><p>Visão do gerente (funil, time, metas) e do vendedor (carteira, tarefas, comissões) com gráficos em tempo real.</p></div>
+    <div class="card"><h4>Equipe e permissões</h4><p>Gerente / vendedor / SDR com escopo de dados por RLS no banco — cada um vê só o que deve.</p></div>
+    <div class="card"><h4>Tempo de tela e produtividade</h4><p>Monitoramento de atividade da equipe com relatórios gerenciais — gestão de operação remota.</p></div>
+    <div class="card"><h4>Chat interno + notificações</h4><p>Comunicação do time dentro do CRM e central de notificações em tempo real ligada a eventos do funil.</p></div>
+    <div class="card"><h4>Missões e protocolos</h4><p>Sistema de missões comerciais com despesas e protocolos de atendimento — gamificação e controle.</p></div>
+    <div class="card"><h4>Importação/Exportação</h4><p>CSV e Excel nativos — migração de base em minutos, sem projeto de dados.</p></div>
+  </div>
+
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">14</span></div>
+</div>
+
+<!-- ==================== 07c — CÉREBRO WOLF ==================== -->
+<div class="page">
+  <h2><span class="num">07·</span>Catálogo de funções — Cérebro Wolf e integrações</h2>
+  <h3>Cérebro Wolf — o ERP dentro do CRM</h3>
+  <div class="grid2">
+    <div class="card"><h4>Financeiro</h4><p>Contas, lançamentos, fluxo de caixa e categorias — o financeiro nasce do pedido, sem redigitação.</p></div>
+    <div class="card"><h4>Logística</h4><p>Estoque, movimentações, frotas e transportadoras — entrega rastreada dentro do pós-venda.</p></div>
+    <div class="card"><h4>Produção</h4><p>Ordens de produção e etapas — o pedido aprovado vira ordem direto.</p></div>
+    <div class="card"><h4>RH</h4><p>Funcionários, registro de ponto e folha — backoffice na mesma plataforma.</p></div>
+    <div class="card"><h4>BI + KPIs</h4><p>Indicadores, alertas, previsões e recomendações geradas por IA sobre os dados da operação.</p></div>
+    <div class="card"><h4>Documentos</h4><p>Gestão documental por categoria vinculada a clientes e pedidos.</p></div>
+  </div>
+
+  <h3>Integrações enterprise</h3>
+  <ul>
+    <li><strong>Omie ERP:</strong> sincronização bidirecional de clientes, produtos, pedidos, documentos e logística — multi-empresa.</li>
+    <li><strong>Google Maps/Places:</strong> geolocalização, enriquecimento e rotas.</li>
+    <li><strong>Receita Federal:</strong> consulta e enriquecimento automático de CNPJ.</li>
+    <li><strong>Tráfego pago:</strong> painel de marketing com métricas de campanha.</li>
+    <li><strong>SSO entre sistemas:</strong> portal único do grupo — um login abre CRM, ERP e os demais produtos.</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">15</span></div>
+</div>
+
+<!-- ==================== 08 — ACADEMIA ==================== -->
+<div class="page">
+  <h2><span class="num">08</span>Academia de Vendas Wolf</h2>
+  <p class="lead">Todo CRM diz que "capacita o time". O Wolf CRM <strong>tem a capacitação dentro</strong>:
+  uma academia de vendas completa, com treino por voz contra agentes de IA, módulos por produto,
+  ranking e histórico — sem plataforma de treinamento separada.</p>
+
+  <h3>Roleplay por voz com IA — o campo de treino</h3>
+  <ul>
+    <li><strong>Call simulada de verdade:</strong> o vendedor conversa por voz com um agente de IA (ElevenLabs conversational) que atua como cliente — com personas configuráveis.</li>
+    <li><strong>Perfis de treinamento:</strong> cliente difícil, consultivo, apressado, indeciso — o gerente cria personas com prompt próprio e o agente atua no personagem.</li>
+    <li><strong>Módulos por objetivo:</strong> abertura, qualificação, contorno de objeções, apresentação de produto, negociação, fechamento — mais o <strong>Roleplay Livre</strong>, a call completa do zero ao fechamento.</li>
+    <li><strong>Trilha por produto:</strong> módulos ligados ao catálogo real — o vendedor treina vendendo o que vai vender.</li>
+    <li><strong>Dificuldade progressiva:</strong> módulos marcados por nível (iniciante → avançado).</li>
+  </ul>
+
+  <h3>Histórico e gestão do treino</h3>
+  <ul>
+    <li><strong>Sessões gravadas no banco</strong> (roleplay_sessions): o vendedor revê a própria evolução; o gerente vê a de todos.</li>
+    <li><strong>Visão gerencial:</strong> quem treina, em qual módulo, com que frequência — capacitação medida, não presumida.</li>
+    <li><strong>Quiz e avaliação:</strong> verificação de conhecimento por módulo.</li>
+  </ul>
+
+  <h3>Academia para candidatos — recrutamento embutido</h3>
+  <ul>
+    <li><strong>Links com validade:</strong> o gerente gera um link por candidato (ex.: 7 dias) — a pessoa treina na academia <strong>sem precisar de conta no sistema</strong>.</li>
+    <li><strong>Teste antes de contratar:</strong> o candidato faz roleplay real antes de entrar no time — o processo seletivo vira simulação de trabalho.</li>
+    <li><strong>Onboarding acelerado:</strong> o novo vendedor já entra treinando no processo e nos produtos da casa.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Como vender isso:</strong> "Plataformas de treinamento comercial custam a mensalidade de
+    mais um software. No Wolf, a academia usa a <strong>mesma IA, o mesmo catálogo e o mesmo banco</strong> do
+    CRM — o vendedor treina onde trabalha, e o gerente mede o treino onde mede as vendas."</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">16</span></div>
+</div>
+
+<!-- ==================== 09 — IA NATIVA ==================== -->
+<div class="page">
+  <h2><span class="num">09</span>IA nativa — agentes ilimitados, sem custo por token</h2>
+  <p class="lead">Esta é a maior diferença técnica do Wolf CRM — e a mais fácil de provar em demonstração.</p>
+
+  <h3>O agente que opera o CRM</h3>
+  <p>O assistente de IA do Wolf não é chatbot de FAQ: ele tem <strong>function calling</strong> — acesso a
+  ~30 funções reais do sistema, executadas com a permissão do cargo de quem fala:</p>
+  <div class="grid2">
+    <div>
+      <p><strong>O vendedor pede, a IA faz:</strong></p>
+      <ul>
+        <li>"Cria o cliente X com esses dados" → <strong>createCliente</strong></li>
+        <li>"Move ele pra Proposta" → <strong>moverClienteEtapa</strong></li>
+        <li>"Agenda follow-up sexta" → <strong>createTarefa</strong></li>
+        <li>"Manda o template no WhatsApp" → <strong>sendWhatsApp</strong></li>
+        <li>"Liga pra ele" → <strong>startCall</strong></li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>E o gerencial:</strong></p>
+      <ul>
+        <li>"Gera o relatório do funil" → <strong>relatorioCrm</strong></li>
+        <li>"Aprova o pedido 1234" → <strong>aprovarPedido</strong> <span class="dim">(gerente)</span></li>
+        <li>"Envia pro Omie" → <strong>enviarPedidoOmie</strong></li>
+        <li>"Cadastra o produto novo" → <strong>createProduto</strong></li>
+        <li>"Sugere a melhor mensagem" → IA contextual com o histórico real do cliente</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Agentes ilimitados — o multiplicador</h3>
+  <ul>
+    <li><strong>Crie agentes por especialidade:</strong> a tabela <em>erp_agentes_ia</em> permite criar quantos agentes o cliente quiser — cada um com <strong>nome, especialidade, capacidades e prompt de sistema próprios</strong>: um agente SDR, um de propostas, um de SAC, um analista de BI.</li>
+    <li><strong>IA no WhatsApp:</strong> agente que conversa com clientes pelo próprio canal, responde e registra no CRM.</li>
+    <li><strong>Agente de voz:</strong> ligações com IA em tempo real (roteirização, atendimento, treinamento).</li>
+    <li><strong>Sem medidor:</strong> como a camada de IA roda na infraestrutura da implantação, <strong>não existe cobrança por token, por conversa ou por usuário</strong> — o cliente escala IA sem medo da fatura.</li>
+  </ul>
+
+  <div class="callout warn">
+    <p><strong>Contrast selling:</strong> "No Salesforce, cada conversa de agente custa ~US$2 e cada usuário
+    com IA custa um add-on. No Wolf, o 10º agente custa o mesmo que o 1º: <strong>zero.</strong>"</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">17</span></div>
+</div>
+
+<!-- ==================== 10 — COMPARATIVO ==================== -->
+<div class="page">
+  <h2><span class="num">10</span>Wolf CRM vs. os gigantes</h2>
+  <table style="font-size:8.5pt;">
+    <tr><th>Capacidade</th><th class="vs">WOLF CRM</th><th class="vs">Salesforce</th><th class="vs">HubSpot</th><th class="vs">Pipedrive</th></tr>
+    <tr><td>Funil Kanban completo</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
+    <tr class="hl"><td><strong>Funil pós-venda até a entrega</strong></td><td class="check">✔ nativo</td><td class="x">✖</td><td class="x">✖</td><td class="x">✖</td></tr>
+    <tr><td>WhatsApp no produto</td><td class="check">✔ nativo multi-sessão</td><td class="half">integração paga</td><td class="half">integração paga</td><td class="half">integração paga</td></tr>
+    <tr><td>E-mail integrado</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
+    <tr class="hl"><td><strong>IA que executa no CRM</strong></td><td class="check">✔ ~30 funções</td><td class="half">Agentforce pago/conversa</td><td class="half">Breeze por créditos</td><td class="x">✖</td></tr>
+    <tr class="hl"><td><strong>Agentes de IA ilimitados</strong></td><td class="check">✔ sem custo extra</td><td class="x">✖</td><td class="x">✖</td><td class="x">✖</td></tr>
+    <tr><td>Agente de voz + academia</td><td class="check">✔ nativo</td><td class="x">✖</td><td class="x">✖</td><td class="x">✖</td></tr>
+    <tr><td>ERP integrado</td><td class="check">✔ Cérebro Wolf + Omie</td><td class="half">ecossistema pago</td><td class="x">✖</td><td class="x">✖</td></tr>
+    <tr><td>Aprovação automática de pedidos</td><td class="check">✔ regras nativas</td><td class="half">customização/consultoria</td><td class="half">parcial</td><td class="x">✖</td></tr>
+    <tr><td>Licitações, mapa, receita CNPJ</td><td class="check">✔ nativo</td><td class="x">✖</td><td class="x">✖</td><td class="x">✖</td></tr>
+    <tr><td>Academia de vendas embutida</td><td class="check">✔ roleplay por voz</td><td class="x">✖</td><td class="x">✖</td><td class="x">✖</td></tr>
+    <tr class="hl"><td><strong>Custo</strong></td><td class="check">fração do investimento</td><td class="x">US$165+/usuário + add-ons</td><td class="x">até US$150/seat</td><td class="half">US$14–99/usuário</td></tr>
+  </table>
+
+  <div class="callout" style="padding: 3mm 4mm;">
+    <p style="margin-bottom:0;"><strong>Como posicionar:</strong> não vendemos "CRM barato" — vendemos <strong>mais produto por menos dinheiro</strong>: WhatsApp nativo, funil até a entrega e IA ilimitada.</p>
+  </div>
+
+  <h3>A matemática da conversa (exemplo com 10 usuários)</h3>
+  <table style="font-size:8.5pt;">
+    <tr><th>Stack Salesforce</th><th>Wolf CRM</th></tr>
+    <tr><td class="dim">Licenças ~US$19.800/ano + IA por conversa + integração WhatsApp paga + projeto de ERP = <strong class="red" style="font-weight:700;">R$200 mil+ no ano 1</strong></td><td class="check">Licenças em fração + IA ilimitada inclusa + WhatsApp nativo + ERP embutido = <strong style="font-weight:700;">ROI em semanas</strong></td></tr>
+  </table>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">18</span></div>
+</div>
+
+<!-- ==================== 11 — GUIA DO VENDEDOR ==================== -->
+<div class="page">
+  <h2><span class="num">11</span>Guia do vendedor — pitch e objeções</h2>
+
+  <h3>Perfil ideal de cliente (ICP)</h3>
+  <ul>
+    <li><strong>PMEs e médias empresas B2B</strong> com time comercial de 3 a 50 pessoas — sentem dor de funil mas não pagam Salesforce.</li>
+    <li><strong>Quem vende pelo WhatsApp</strong> — praticamente todo o varejo e distribuição B2B brasileira.</li>
+    <li><strong>Operações com pedido físico</strong> (distribuidoras, indústrias, representação) — precisam do pós-venda até a entrega.</li>
+    <li><strong>Empresas que querem IA</strong> mas travam no custo por usuário/token dos grandes.</li>
+  </ul>
+
+  <h3>Elevator pitch (30 segundos)</h3>
+  <div class="quote">"O Wolf CRM é a plataforma de vendas que faz o que o Salesforce faz —
+  funil, automação, relatórios, canais — por uma fração do investimento. E vai além:
+  WhatsApp nativo, pedido acompanhado até a entrega, academia de vendas embutida e
+  agentes de IA ilimitados que operam o CRM de verdade — sem custo por token."</div>
+
+  <h3>Objeções e respostas</h3>
+  <table>
+    <tr><th>Objeção</th><th>Resposta</th></tr>
+    <tr><td>"Já uso outro CRM."</td><td>"Perfeito — então você já sente a dor. O seu acompanha o pedido até a entrega? Tem WhatsApp dentro, sem integração? A IA executa no sistema ou só sugere texto?"</td></tr>
+    <tr><td>"Nunca ouvi falar, é seguro?"</td><td>"Produto em produção em 5 empresas, banco PostgreSQL com isolamento por linha, infra própria — seus dados não passam por um SaaS intermediário."</td></tr>
+    <tr><td>"IA assim deve ser caro."</td><td>"É o contrário: nossa IA roda na infraestrutura da implantação — sem custo por token, por conversa ou por usuário. Você cria quantos agentes quiser."</td></tr>
+    <tr><td>"Salesforce é padrão de mercado."</td><td>"Padrão de preço também: US$165/usuário + add-ons. Você paga pela marca. Nós entregamos a mesma capacidade central — e mais, no pós-venda."</td></tr>
+    <tr><td>"Meu time não vai usar."</td><td>"Por isso a Academia está dentro: o vendedor treina por voz com IA antes de falar com cliente de verdade — e você acompanha o treino no mesmo painel das vendas."</td></tr>
+  </table>
+
+  <div class="callout">
+    <p><strong>Regra de ouro da demonstração:</strong> mostre nesta ordem — (1) o kanban com aging,
+    (2) o WhatsApp dentro do cliente, (3) a IA executando uma ação real por comando de voz,
+    (4) o pedido andando no sub-funil até entrega. Fecha com a pergunta:
+    <em>"o seu CRM faz isso hoje?"</em></p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Guia Comercial — Wolf CRM</span><span class="pagenum">19</span></div>
+</div>
+
+<!-- ==================== FECHAMENTO ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf" style="width: 60mm;">
+  <h2 style="border:none; text-align:center;">O resumo em uma frase</h2>
+  <div class="quote" style="font-size: 16pt; color: var(--white);">
+    "O Wolf CRM é o Salesforce<br>que a sua empresa pode pagar —<br>
+    <span style="color: var(--blue-light);">com a IA que o Salesforce não tem.</span>"
+  </div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Wolf Tech</strong> · Belo Horizonte/MG<br>
+    Documento interno para a equipe comercial<br>
+    Versão 1.0 — outubro/2026
+  </div>
+</div>
+
+</body>
+</html>

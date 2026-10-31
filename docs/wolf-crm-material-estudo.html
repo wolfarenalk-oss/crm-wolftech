@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wolf CRM — Material de Estudo</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117; --surface: #161B22; --surface-2: #1C2333;
+    --blue: #1A6FE8; --blue-light: #4DA6FF; --blue-deep: #0A3A8A;
+    --red: #E83030; --chrome: #8AB4D4; --white: #E8F4FF;
+    --muted: #8896AA; --amber: #F0A500; --green: #3FB950; --purple: #A371F7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  body { background: var(--bg); color: var(--white); font-family: 'Inter', system-ui, sans-serif; font-size: 10pt; line-height: 1.55; }
+  .page { width: 210mm; min-height: 296mm; padding: 16mm 15mm 22mm; page-break-after: always; position: relative;
+    background: linear-gradient(rgba(77,166,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(77,166,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; background-color: var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  .footer { position: absolute; bottom: 9mm; left: 15mm; right: 15mm; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Rajdhani'; font-size: 8pt; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border-top: 1px solid rgba(77,166,255,0.15); padding-top: 3mm; }
+  .footer .brand { color: var(--blue-light); font-weight: 700; }
+  .pagenum { color: var(--amber); font-weight: 700; }
+  .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .cover .logo { width: 78mm; max-width: 320px; border-radius: 14px; box-shadow: 0 0 70px rgba(26,111,232,0.45); margin-bottom: 11mm; }
+  .cover h1 { font-family: 'Orbitron'; font-size: 32pt; font-weight: 900; letter-spacing: 4px; text-shadow: 0 0 30px rgba(77,166,255,0.5); }
+  .cover h1 span { color: var(--blue-light); }
+  .cover .subtitle { font-family: 'Rajdhani'; font-size: 14pt; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--chrome); margin-top: 5mm; }
+  .cover .rule { width: 60mm; height: 2px; margin: 8mm auto; background: linear-gradient(90deg, transparent, var(--blue-light), transparent); }
+  .cover .meta { font-family: 'Rajdhani'; font-size: 10.5pt; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; line-height: 1.9; }
+  .cover .meta strong { color: var(--amber); font-weight: 600; }
+  h2 { font-family: 'Orbitron'; font-size: 14pt; font-weight: 700; letter-spacing: 1.2px; color: var(--blue-light); margin: 5mm 0 3.5mm; padding-bottom: 2mm; border-bottom: 1px solid rgba(77,166,255,0.25); }
+  h2 .num { color: var(--red); margin-right: 3mm; }
+  h3 { font-family: 'Rajdhani'; font-size: 11.5pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--chrome); margin: 4.5mm 0 2mm; }
+  p { margin-bottom: 2.8mm; }
+  .dim { color: var(--muted); }
+  ul { margin: 0 0 3mm 5mm; }
+  li { margin-bottom: 1.4mm; }
+  li::marker { color: var(--blue-light); }
+  strong { color: var(--blue-light); font-weight: 600; }
+  .accent { color: var(--amber); font-weight: 600; }
+  .lead { font-size: 11pt; color: var(--chrome); font-weight: 500; border-left: 3px solid var(--blue); padding-left: 4mm; margin-bottom: 4mm; }
+  .card { background: var(--surface); border: 1px solid rgba(77,166,255,0.18); border-radius: 8px; padding: 3.5mm 4.5mm; margin-bottom: 3mm; }
+  .card h4 { font-family: 'Rajdhani'; font-size: 11pt; font-weight: 700; letter-spacing: 0.8px; color: var(--white); margin-bottom: 1.5mm; }
+  .card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .callout { background: linear-gradient(135deg, rgba(26,111,232,0.12), rgba(10,58,138,0.08)); border: 1px solid rgba(77,166,255,0.3); border-radius: 8px; padding: 3.5mm 4.5mm; margin: 3.5mm 0; }
+  .callout.warn { border-color: rgba(240,165,0,0.4); background: linear-gradient(135deg, rgba(240,165,0,0.1), transparent); }
+  .callout p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 9pt; }
+  table.dense td { padding: 1.6mm 2mm; font-size: 8pt; }
+  table.dense th { padding: 2mm 2mm; font-size: 8pt; }
+  th { font-family: 'Rajdhani'; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; font-size: 8.5pt; color: var(--blue-light); background: rgba(26,111,232,0.12); padding: 2.5mm 3mm; text-align: left; border-bottom: 2px solid var(--blue); }
+  td { padding: 2.2mm 3mm; border-bottom: 1px solid rgba(77,166,255,0.12); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(77,166,255,0.03); }
+  .hl td { background: rgba(26,111,232,0.14) !important; }
+  .money { font-family: 'Rajdhani'; font-weight: 700; color: var(--amber); }
+  .quote { font-family: 'Rajdhani'; font-size: 13pt; font-weight: 600; color: var(--chrome); font-style: italic; text-align: center; padding: 4mm 8mm; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf">
+  <h1>MATERIAL DE <span>ESTUDO</span></h1>
+  <div class="subtitle">CRM · Funil de vendas · Dores do empresário · O mercado vs. o Wolf</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Base teórica e comparativa — equipe comercial</strong><br>
+    Wolf Tech · uso interno de treinamento
+  </div>
+</div>
+
+<!-- ==================== 01 O QUE É CRM ==================== -->
+<div class="page">
+  <h2><span class="num">01</span>O que é um CRM</h2>
+  <p class="lead"><strong>CRM (Customer Relationship Management)</strong> é o sistema que registra,
+  organiza e executa todo o relacionamento comercial de uma empresa — do primeiro contato ao pós-venda.</p>
+
+  <h3>O problema que ele resolve</h3>
+  <p>Sem CRM, a venda vive na memória do vendedor: conversas perdidas no WhatsApp pessoal, follow-up que
+  depende de lembrança, proposta que esquece de voltar. O CRM transforma isso em <strong>processo</strong>:
+  cada lead tem dono, estágio, próxima ação e histórico — a empresa para de perder dinheiro por desatenção.</p>
+
+  <h3>O que um CRM guarda</h3>
+  <ul>
+    <li><strong>Clientes e leads:</strong> cadastro completo, origem, segmento, valor potencial.</li>
+    <li><strong>Oportunidades:</strong> cada negociação como um card no funil, com estágio e previsão.</li>
+    <li><strong>Interações:</strong> ligações, e-mails, mensagens de WhatsApp, visitas — linha do tempo completa.</li>
+    <li><strong>Tarefas:</strong> follow-ups agendados, lembretes, cadências automáticas.</li>
+    <li><strong>Pedidos e receita:</strong> o que foi vendido, quando, por quanto — o histórico financeiro.</li>
+  </ul>
+
+  <h3>Por que virou obrigatório</h3>
+  <ul>
+    <li>Vendas virou um <strong>jogo de dados</strong>: quem mede conversão por estágio descobre onde perde negócio — quem não mede, chuta.</li>
+    <li>O cliente responde em <strong>minutos</strong>, não dias — quem tem cadência automática chega antes.</li>
+    <li>Gestor sem CRM gerencia <strong>opinião</strong>; com CRM gerencia <strong>número</strong>.</li>
+  </ul>
+  <div class="callout">
+    <p><strong>Frase para fixar:</strong> "CRM não é onde a venda acontece — é onde a venda deixa de depender
+    de sorte e vira processo."</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">02</span></div>
+</div>
+
+<!-- ==================== 02 FUNIL ==================== -->
+<div class="page">
+  <h2><span class="num">02</span>O funil de vendas</h2>
+  <p class="lead">O funil é o <strong>mapa do processo comercial</strong>: todo lead entra no topo e vai
+  avançando de estágio em estágio até fechar — ou sair. Ele existe porque a venda não é um evento, é uma progressão.</p>
+
+  <h3>As 7 etapas do funil Wolf (vendedor)</h3>
+  <table>
+    <tr><th>Estágio</th><th>O que é</th><th>O que acontece aqui</th></tr>
+    <tr><td><strong>1. Prospecção</strong></td><td class="dim">Contato frio</td><td class="dim">Primeira abordagem — ligação, WhatsApp, e-mail</td></tr>
+    <tr><td><strong>2. Qualificação</strong></td><td class="dim">Tem fit?</td><td class="dim">Dor, poder de decisão, orçamento, timing</td></tr>
+    <tr><td><strong>3. Apresentação</strong></td><td class="dim">Demonstração</td><td class="dim">Solução apresentada, proposta montada</td></tr>
+    <tr><td><strong>4. Negociação</strong></td><td class="dim">Ajuste fino</td><td class="dim">Objeções, condições, escopo e prazo</td></tr>
+    <tr><td><strong>5. Amostra/Demo</strong></td><td class="dim">Prova</td><td class="dim">Cliente testa — piloto, demo guiada, trial</td></tr>
+    <tr><td><strong>6. Fechamento</strong></td><td class="dim">Contrato</td><td class="dim">Assinatura, condições finais aceitas</td></tr>
+    <tr><td><strong>7. Pós-venda</strong></td><td class="dim">Relacionamento</td><td class="dim">Entrega, satisfação, indicação, cross-sell</td></tr>
+  </table>
+
+  <h3>Como trabalhar o funil (a disciplina diária)</h3>
+  <ul>
+    <li><strong>Todo card tem próxima ação:</strong> um card sem tarefa agendada é um card morrendo.</li>
+    <li><strong>O funil anda em cadência:</strong> cada estágio tem tempo máximo — card parado 7 dias acende alerta.</li>
+    <li><strong>Qualificar cedo, desistir rápido:</strong> lead ruim no topo é melhor que lead ruim no fim — qualificação é onde se economiza tempo.</li>
+    <li><strong>Mover é evidência:</strong> só avança estágio quando aconteceu algo real (reunião feita, proposta enviada) — não por otimismo.</li>
+    <li><strong>Revisão semanal:</strong> varrer o funil top-down — onde está travado? qual estágio vaza mais?</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">03</span></div>
+</div>
+
+<!-- ==================== 03 FUNIL AVANÇADO ==================== -->
+<div class="page">
+  <h2><span class="num">03</span>O funil por dentro — nível avançado</h2>
+
+  <h3>Os funis sobrepostos do Wolf CRM</h3>
+  <table>
+    <tr><th>Funil</th><th>Quem vê</th><th>Papel</th></tr>
+    <tr><td><strong>Funil do vendedor</strong></td><td class="dim">Vendedor</td><td class="dim">7 estágios — da prospecção ao pós-venda</td></tr>
+    <tr><td><strong>Funil do gerente</strong></td><td class="dim">Gestor</td><td class="dim">8 estágios — enxerga leads antes de virarem negociação</td></tr>
+    <tr><td><strong>Sub-funil Amostra/Demo</strong></td><td class="dim">Vendedor</td><td class="dim">Status internos da prova: enviada, recebida, testada, devolvida</td></tr>
+    <tr><td><strong>Pós-venda</strong></td><td class="dim">Equipe</td><td class="dim">Entrega → acompanhamento → satisfação → recorrência</td></tr>
+    <tr><td><strong>Funil de pedidos</strong></td><td class="dim">Operação</td><td class="dim">Cada fechamento vira pedido com status próprio</td></tr>
+  </table>
+
+  <h3>As métricas que o funil revela</h3>
+  <ul>
+    <li><strong>Conversão por estágio:</strong> quantos % passam de prospecção → qualificação → fechamento — mostra onde o time perde.</li>
+    <li><strong>Velocidade:</strong> tempo médio que um negócio leva pra fechar — funil rápido é funil saudável.</li>
+    <li><strong>Taxa de estagnação:</strong> cards sem movimento — a gordura morta do funil.</li>
+    <li><strong>Forecast:</strong> soma do que está nos estágios finais × probabilidade — o que vai fechar no mês.</li>
+  </ul>
+
+  <h3>Erros clássicos no funil</h3>
+  <ul>
+    <li><strong>Funil de vitrine:</strong> cards parados que ninguém toca — só serve pra impressão na reunião.</li>
+    <li><strong>Pular estágio:</strong> apresentar sem qualificar = proposta jogada fora.</li>
+    <li><strong>Romantismo:</strong> manter negócio morto "porque vai fechar" — funil honesto fecha mais que funil bonito.</li>
+    <li><strong>Pós-venda vazio:</strong> fechar e sumir — o cliente que compra de novo custa 5x menos que um novo.</li>
+  </ul>
+  <div class="callout warn">
+    <p><strong>Regra de ouro:</strong> o funil não é relatório — é ferramenta de trabalho. Se o card não
+    mudou, a negociação não aconteceu.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">04</span></div>
+</div>
+
+<!-- ==================== 04 DORES ==================== -->
+<div class="page">
+  <h2><span class="num">04</span>As dores do empresário</h2>
+  <p class="lead">Todo dono de empresa sente as mesmas dores — só muda o nome que ele dá a elas.
+  O CRM existe para sanar cada uma.</p>
+
+  <div class="grid2">
+    <div class="card"><h4>"Não sei o que o vendedor faz"</h4><p>Histórico completo de cada lead — quem ligou, quando, o que foi dito. Fim da gestão às cegas.</p></div>
+    <div class="card"><h4>"Lead quente esfria esperando"</h4><p>Cadência automática de follow-up — ninguém espera o vendedor lembrar.</p></div>
+    <div class="card"><h4>"O WhatsApp pessoal some com o cliente"</h4><p>WhatsApp corporativo integrado — a conversa fica na empresa, não no celular do vendedor.</p></div>
+    <div class="card"><h4>"Proposta enviada e nunca mais"</h4><p>Cards no funil com lembrete — a proposta que não volta gera alerta, não silêncio.</p></div>
+    <div class="card"><h4>"Cada vendedor vende de um jeito"</h4><p>Funil + templates + cadências padronizam o processo — o bom vira o normal.</p></div>
+    <div class="card"><h4>"Quando o vendedor sai, leva o cliente"</h4><p>O histórico é da empresa — trocar de vendedor não zera o relacionamento.</p></div>
+    <div class="card"><h4>"Não sei de onde vem o cliente"</h4><p>Origem registrada por lead — mostra qual canal paga o investimento.</p></div>
+    <div class="card"><h4>"Fecho o mês sem saber o que vem"</h4><p>Forecast do funil — enxerga o que vai fechar antes do mês virar.</p></div>
+  </div>
+
+  <h3>As dores que custam mais</h3>
+  <table>
+    <tr><th>Dor</th><th>Custo real</th><th>O que o CRM faz</th></tr>
+    <tr><td><strong>Follow-up esquecido</strong></td><td class="dim">Leads pagos que morrem por falta de toque</td><td class="dim">Cadência automática — ninguém esquece</td></tr>
+    <tr><td><strong>Tempo de resposta</strong></td><td class="dim">Cliente fecha com quem respondeu primeiro</td><td class="dim">IA + automação respondem na hora</td></tr>
+    <tr><td><strong>Gestor sem número</strong></td><td class="dim">Decide por feeling, erra por feeling</td><td class="dim">Dashboard de conversão por estágio</td></tr>
+    <tr><td><strong>Vendedor virou atendente</strong></td><td class="dim">Horas de operacional, poucas de venda</td><td class="dim">Automação tira o robô do humano</td></tr>
+  </table>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">05</span></div>
+</div>
+
+<!-- ==================== 05 MERCADO ==================== -->
+<div class="page">
+  <h2><span class="num">05</span>O mercado de CRM — o que os outros cobram</h2>
+  <p class="lead">Os grandes players cobram <strong>por usuário, por mês</strong> — e o que o Wolf CRM entrega
+  por R$90 mil único, o mercado cobra por ano por assento.</p>
+
+  <table>
+    <tr><th>CRM</th><th>Preço de entrada</th><th>Preço real a escala</th><th>O que falta</th></tr>
+    <tr><td><strong>Salesforce</strong></td><td class="dim">US$25–80/usuário/mês</td><td class="money">US$330+/usuário/mês no plano com IA</td><td class="dim">IA (Einstein) cobrada à parte — token/edição</td></tr>
+    <tr><td><strong>HubSpot</strong></td><td class="dim">grátis básico</td><td class="money">US$100–150+/usuário/mês no tier útil</td><td class="dim">Automação boa trancada no plano caro</td></tr>
+    <tr><td><strong>Pipedrive</strong></td><td class="dim">US$14–29/usuário/mês</td><td class="dim">~US$99/usuário/mês no topo</td><td class="dim">Sem IA própria de execução</td></tr>
+    <tr><td><strong>Zoho CRM</strong></td><td class="dim">US$14–52/usuário/mês</td><td class="dim">preço sobe com módulos</td><td class="dim">Interface datada, IA limitada</td></tr>
+    <tr><td><strong>RD Station</strong></td><td class="dim">R$200–700/mês</td><td class="dim">escala por contatos + extras</td><td class="dim">Foco marketing — CRM fraco</td></tr>
+    <tr class="hl"><td><strong>Wolf CRM</strong></td><td class="dim"><strong>R$90.000 único</strong></td><td class="money"><strong>fixo — sem assento</strong></td><td class="dim"><strong>tudo incluso, sem medidor</strong></td></tr>
+  </table>
+
+  <h3>A conta que ninguém mostra</h3>
+  <ul>
+    <li><strong>Salesforce, 10 usuários:</strong> US$330×10 = US$3.300/mês = ~<strong>R$200 mil/ano</strong> — só licença, sem IA nem implementação.</li>
+    <li><strong>HubSpot, 10 usuários úteis:</strong> ~R$80–120 mil/ano — e automação decente pede tier acima.</li>
+    <li><strong>O modelo por assento é um imposto de crescimento:</strong> cada vendedor contratado aumenta a conta. O Wolf não cobra por crescer.</li>
+  </ul>
+  <div class="callout">
+    <p><strong>O argumento que fecha:</strong> em 12 meses, um time de 10 pessoas paga mais de R$200 mil em
+    licença de CRM — e ainda precisa pagar a IA por token. O Wolf CRM custa R$90 mil <strong>uma vez</strong>,
+    com a IA ilimitada inclusa.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">06</span></div>
+</div>
+
+<!-- ==================== 06 DIFERENCIAIS ==================== -->
+<div class="page">
+  <h2><span class="num">06</span>Por que o Wolf faz mais</h2>
+  <p class="lead">Os CRMs do mercado vendem <strong>assentos e medidores</strong>. O Wolf vende
+  <strong>resultado</strong> — e os diferenciais abaixo não existem nem no plano mais caro dos concorrentes.</p>
+
+  <h3>1 · Agentes de IA ilimitados</h3>
+  <ul>
+    <li>Cada empresa cria <strong>agentes infinitos</strong> — um por função: qualificação, follow-up, cobrança, reativação.</li>
+    <li>IA com <strong>function calling</strong> — não só responde: cria tarefa, move card, agenda reunião, registra interação.</li>
+    <li><strong>Sem custo por token</strong> — a IA roda em infraestrutura dedicada, sem medidor de uso.</li>
+  </ul>
+
+  <h3>2 · SDR com IA — texto e voz</h3>
+  <ul>
+    <li>O lead chega e a IA qualifica <strong>antes do vendedor tocar</strong> — responde, coleta dados, pré-aquece.</li>
+    <li>Follow-up automático por cadência configurável — nenhum lead esquecido por carga humana.</li>
+    <li><strong>SDR por voz:</strong> a IA liga de verdade — ligação telefônica com voz sintetizada em tempo real, conversa, qualifica e agenda.</li>
+  </ul>
+
+  <h3>3 · Academia de vendas embutida</h3>
+  <ul>
+    <li><strong>Roleplay por voz com IA</strong> — o vendedor treina a conversa contra perfis simulados, com nota.</li>
+    <li>Módulos por produto, quiz de conhecimento, histórico gerencial — o treinamento é medido.</li>
+    <li>Links de candidato sem login — recrutamento treinando quem ainda nem entrou.</li>
+  </ul>
+
+  <h3>4 · Automações infinitas pelo usuário</h3>
+  <ul>
+    <li>O próprio cliente monta automações — gatilho, condição, ação — sem código e sem ticket de suporte.</li>
+    <li>Automação de cadência, tarefa, mensagem, mudança de estágio — o usuário desenha o processo, a plataforma executa.</li>
+    <li>Nos concorrentes, isso exige o plano mais caro — aqui é padrão.</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">07</span></div>
+</div>
+
+<!-- ==================== 07 DIFERENCIAIS 2 ==================== -->
+<div class="page">
+  <h2><span class="num">07</span>SDR por voz — a IA que liga sozinha</h2>
+
+  <h3>SDR por voz — a IA que liga sozinha</h3>
+  <ul>
+    <li>O Wolf CRM tem um <strong>módulo de voz próprio</strong>: ligações telefônicas via Twilio com <strong>TTS em tempo real</strong> — a IA fala, entende e responde como um SDR.</li>
+    <li>Ela liga pro lead, roda o script de qualificação, coleta respostas, agenda reunião e <strong>registra tudo no card</strong> — sem um humano discar um número.</li>
+    <li>Chamadas em escala: dispara dezenas de ligações simultâneas — um humano leva o dia inteiro, a IA leva minutos.</li>
+  </ul>
+
+  <h3>A economia do SDR por voz</h3>
+  <table>
+    <tr><th>Item</th><th>SDR humano</th><th>SDR por voz (Wolf)</th></tr>
+    <tr><td>Custo mensal</td><td class="dim">R$5–7 mil (salário + encargos + ferramentas)</td><td class="money">centavos/min de telefonia</td></tr>
+    <tr><td>Ligações/dia</td><td class="dim">50–80 com pausas e rejeição</td><td class="money">centenas, em paralelo</td></tr>
+    <tr><td>Rampa</td><td class="dim">2–3 meses até produzir</td><td class="money">dia 1 — script pronto</td></tr>
+    <tr><td>Disponibilidade</td><td class="dim">8h/dia, férias, turnover</td><td class="money">24h — liga na hora do lead</td></tr>
+    <tr><td>Consistência</td><td class="dim">varia por humor e experiência</td><td class="money">script perfeito em toda ligação</td></tr>
+    <tr><td>Custo anual</td><td class="money">~R$70–85 mil</td><td class="money">fração — só telefonia</td></tr>
+  </table>
+  <p class="dim" style="font-size:9pt;">Um SDR humano faz ~60 ligações/dia e converte uma fração em reunião. A IA liga em massa,
+  qualifica na hora do interesse e entrega ao vendedor só quem respondeu com fit — <strong>o custo do
+  primeiro contato cai de salário para centavos por minuto.</strong></p>
+
+  <h3>Canais nativos — sem integração de terceiro</h3>
+  <ul>
+    <li><strong>WhatsApp multi-sessão</strong> via Baileys — vários números, bot próprio, histórico central.</li>
+    <li><strong>E-mail envio + recebimento</strong> (IMAP) dentro do CRM — a caixa fica no histórico do cliente.</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">08</span></div>
+</div>
+
+<!-- ==================== 08 O RESTO DO ARSENAL ==================== -->
+<div class="page">
+  <h2><span class="num">08</span>O resto do arsenal</h2>
+
+  <h3>ERP embutido — o Cérebro Wolf</h3>
+  <ul>
+    <li>Financeiro, logística, RH, documentos — dentro do mesmo sistema, sem pagar ERP à parte.</li>
+    <li>Integração <strong>Omie</strong> nativa — pedidos e produtos sincronizados com o ERP contábil.</li>
+  </ul>
+
+  <h3>O que só existe aqui</h3>
+  <table>
+    <tr><th>Capacidade</th><th>Mercado</th><th>Wolf CRM</th></tr>
+    <tr><td>Agentes de IA</td><td class="dim">1 por plano, cobrado por token</td><td><strong>infinitos, sem medidor</strong></td></tr>
+    <tr><td>SDR automatizado</td><td class="dim">bot simples ou add-on</td><td><strong>IA que qualifica de verdade</strong></td></tr>
+    <tr><td>Academia de vendas</td><td class="dim">não existe — LMS externo</td><td><strong>embutida, com roleplay por voz</strong></td></tr>
+    <tr><td>Automação</td><td class="dim">trancada no tier caro</td><td><strong>infinita, pelo usuário</strong></td></tr>
+    <tr><td>Modelo de cobrança</td><td class="dim">por assento × por mês × por token</td><td><strong>R$90k uma vez, sem assento</strong></td></tr>
+    <tr><td>ERP</td><td class="dim">sistema separado</td><td><strong>Cérebro Wolf dentro do CRM</strong></td></tr>
+  </table>
+  <div class="callout warn">
+    <p><strong>O ponto final do estudo:</strong> o mercado cobra por usuário, por mês, por módulo e por token.
+    O Wolf cobra uma vez — e entrega a plataforma inteira com os diferenciais que os concorrentes nem vendem.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">09</span></div>
+</div>
+
+<!-- ==================== 09 A PROVA ==================== -->
+<div class="page">
+  <h2><span class="num">09</span>A prova — nenhum CRM tem esse ecossistema</h2>
+  <p class="lead">Não é opinião, é <strong>inventário</strong>: capacidade por capacidade contra os maiores do mundo.</p>
+
+  <table class="dense">
+    <tr><th>Capacidade</th><th>Salesforce</th><th>HubSpot</th><th>Zoho</th><th>Pipedrive</th><th>RD</th><th>Wolf</th></tr>
+    <tr><td><strong>Agentes de IA ilimitados</strong></td><td class="dim">Einstein — pago/token</td><td class="dim">Breeze — créditos</td><td class="dim">Zia limitada</td><td class="dim">—</td><td class="dim">—</td><td class="money">✔ infinitos</td></tr>
+    <tr><td><strong>SDR por voz (liga sozinho)</strong></td><td class="dim">análise, não liga</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="money">✔ nativo</td></tr>
+    <tr><td><strong>Academia de vendas embutida</strong></td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="money">✔ nativo</td></tr>
+    <tr><td><strong>ERP embutido</strong></td><td class="dim">sistema à parte</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="money">✔ Cérebro Wolf</td></tr>
+    <tr><td><strong>Automações ilimitadas pelo usuário</strong></td><td class="dim">tier caro</td><td class="dim">tier caro</td><td class="dim">limitada</td><td class="dim">básica</td><td class="dim">marketing only</td><td class="money">✔ infinitas</td></tr>
+    <tr><td><strong>WhatsApp multi-sessão nativo</strong></td><td class="dim">parceiro pago</td><td class="dim">add-on</td><td class="dim">add-on</td><td class="dim">add-on</td><td class="dim">add-on</td><td class="money">✔ Baileys nativo</td></tr>
+    <tr><td><strong>IA sem custo por token</strong></td><td class="dim">✖</td><td class="dim">✖</td><td class="dim">✖</td><td class="dim">—</td><td class="dim">—</td><td class="money">✔ zero token</td></tr>
+    <tr><td><strong>Sem cobrança por usuário</strong></td><td class="dim">✖</td><td class="dim">✖</td><td class="dim">✖</td><td class="dim">✖</td><td class="dim">✖</td><td class="money">✔ ilimitado</td></tr>
+  </table>
+
+  <div class="callout">
+    <p><strong>Leitura da matriz:</strong> o Salesforce — o maior CRM do mundo, ~US$30 bi de receita — não tem
+    academia de vendas, não liga por voz, não dá agentes ilimitados e cobra cada token de IA. O Wolf entrega
+    tudo isso de fábrica. <strong>Nenhum concorrente preenche a linha inteira.</strong></p>
+  </div>
+
+  <h3>E a conta continua vencendo</h3>
+  <table class="dense">
+    <tr><th></th><th>Salesforce (10 usuários)</th><th>HubSpot (10 usuários)</th><th>Wolf CRM</th></tr>
+    <tr><td>Custo anual de licença</td><td class="money">~R$200 mil/ano</td><td class="money">~R$80–120 mil/ano</td><td class="money">R$90 mil <strong>único</strong></td></tr>
+    <tr><td>IA por uso</td><td class="dim">+ token Einstein</td><td class="dim">+ créditos Breeze</td><td class="money">R$0 — ilimitada</td></tr>
+    <tr><td>Voz/SDR</td><td class="dim">+ parceiro</td><td class="dim">—</td><td class="money">incluído</td></tr>
+    <tr><td>Academia</td><td class="dim">+ LMS externo</td><td class="dim">—</td><td class="money">incluída</td></tr>
+    <tr><td>Em 3 anos</td><td class="money">~R$600 mil+</td><td class="money">~R$300 mil+</td><td class="money">R$90 mil</td></tr>
+  </table>
+  <p class="dim" style="font-size:9pt;">O ecossistema mais barato <strong>e</strong> o mais completo — as duas
+  colunas que normalmente andam separadas. Essa é a assimetria que o documento inteiro prova.</p>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Estudo</span><span class="pagenum">10</span></div>
+</div>
+
+<!-- ==================== FECHAMENTO ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf" style="width: 56mm;">
+  <h2 style="border:none; text-align:center;">A síntese do estudo</h2>
+  <div class="quote" style="font-size: 14pt; color: var(--white);">
+    "O CRM é onde a venda deixa de depender de sorte.<br>
+    O funil é o mapa — a disciplina é o que o move.<br>
+    <span style="color: var(--blue-light);">E o Wolf faz tudo que o mercado faz —</span><br>
+    <span style="color: var(--blue-light);">com IA que nenhum deles vende por assento.</span>"
+  </div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Material de Estudo</strong> · Wolf Tech · uso interno de treinamento<br>
+    Base para o Guia Comercial e o Material de Negociação
+  </div>
+</div>
+
+</body>
+</html>

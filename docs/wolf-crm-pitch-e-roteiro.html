@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wolf CRM — Pitch de Vendas e Roteiro</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117; --surface: #161B22;
+    --blue: #1A6FE8; --blue-light: #4DA6FF; --blue-deep: #0A3A8A;
+    --red: #E83030; --chrome: #8AB4D4; --white: #E8F4FF;
+    --muted: #8896AA; --amber: #F0A500; --green: #3FB950;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  body { background: var(--bg); color: var(--white); font-family: 'Inter', system-ui, sans-serif; font-size: 10pt; line-height: 1.55; }
+  .page { width: 210mm; min-height: 296mm; padding: 16mm 15mm 22mm; page-break-after: always; position: relative;
+    background: linear-gradient(rgba(77,166,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(77,166,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; background-color: var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  .footer { position: absolute; bottom: 9mm; left: 15mm; right: 15mm; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Rajdhani'; font-size: 8pt; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border-top: 1px solid rgba(77,166,255,0.15); padding-top: 3mm; }
+  .footer .brand { color: var(--blue-light); font-weight: 700; }
+  .pagenum { color: var(--amber); font-weight: 700; }
+  .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .cover .logo { width: 78mm; max-width: 320px; border-radius: 14px; box-shadow: 0 0 70px rgba(26,111,232,0.45); margin-bottom: 11mm; }
+  .cover h1 { font-family: 'Orbitron'; font-size: 30pt; font-weight: 900; letter-spacing: 4px; text-shadow: 0 0 30px rgba(77,166,255,0.5); }
+  .cover h1 span { color: var(--blue-light); }
+  .cover .subtitle { font-family: 'Rajdhani'; font-size: 13pt; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--chrome); margin-top: 5mm; }
+  .cover .rule { width: 60mm; height: 2px; margin: 8mm auto; background: linear-gradient(90deg, transparent, var(--blue-light), transparent); }
+  .cover .meta { font-family: 'Rajdhani'; font-size: 10.5pt; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; line-height: 1.9; }
+  .cover .meta strong { color: var(--amber); font-weight: 600; }
+  h2 { font-family: 'Orbitron'; font-size: 14pt; font-weight: 700; letter-spacing: 1.2px; color: var(--blue-light); margin: 5mm 0 3.5mm; padding-bottom: 2mm; border-bottom: 1px solid rgba(77,166,255,0.25); }
+  h2 .num { color: var(--red); margin-right: 3mm; }
+  h3 { font-family: 'Rajdhani'; font-size: 11.5pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--chrome); margin: 4.5mm 0 2mm; }
+  p { margin-bottom: 2.8mm; }
+  .dim { color: var(--muted); }
+  ul { margin: 0 0 3mm 5mm; }
+  li { margin-bottom: 1.4mm; }
+  li::marker { color: var(--blue-light); }
+  strong { color: var(--blue-light); font-weight: 600; }
+  .accent { color: var(--amber); font-weight: 600; }
+  .lead { font-size: 11pt; color: var(--chrome); font-weight: 500; border-left: 3px solid var(--blue); padding-left: 4mm; margin-bottom: 4mm; }
+  .card { background: var(--surface); border: 1px solid rgba(77,166,255,0.18); border-radius: 8px; padding: 3.5mm 4.5mm; margin-bottom: 3mm; }
+  .card h4 { font-family: 'Rajdhani'; font-size: 11pt; font-weight: 700; letter-spacing: 0.8px; color: var(--white); margin-bottom: 1.5mm; }
+  .card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .callout { background: linear-gradient(135deg, rgba(26,111,232,0.12), rgba(10,58,138,0.08)); border: 1px solid rgba(77,166,255,0.3); border-radius: 8px; padding: 3.5mm 4.5mm; margin: 3.5mm 0; }
+  .callout.warn { border-color: rgba(240,165,0,0.4); background: linear-gradient(135deg, rgba(240,165,0,0.1), transparent); }
+  .callout p:last-child { margin-bottom: 0; }
+  .script { background: rgba(26,111,232,0.07); border-left: 3px solid var(--blue-light); border-radius: 0 8px 8px 0; padding: 3mm 4mm; margin: 2.5mm 0; font-size: 9.5pt; }
+  .script .who { font-family: 'Rajdhani'; font-weight: 700; font-size: 8pt; letter-spacing: 1.5px; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: 1mm; }
+  .script.cliente { border-left-color: var(--muted); background: rgba(136,150,170,0.06); }
+  .script.cliente .who { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 9pt; }
+  th { font-family: 'Rajdhani'; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; font-size: 8.5pt; color: var(--blue-light); background: rgba(26,111,232,0.12); padding: 2.5mm 3mm; text-align: left; border-bottom: 2px solid var(--blue); }
+  td { padding: 2.2mm 3mm; border-bottom: 1px solid rgba(77,166,255,0.12); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(77,166,255,0.03); }
+  .money { font-family: 'Rajdhani'; font-weight: 700; color: var(--amber); }
+  .quote { font-family: 'Rajdhani'; font-size: 13pt; font-weight: 600; color: var(--chrome); font-style: italic; text-align: center; padding: 4mm 8mm; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf">
+  <h1>PITCH &amp; <span>ROTEIRO</span></h1>
+  <div class="subtitle">O que falar, quando falar e como fechar · Wolf CRM</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Documento operacional — equipe comercial</strong><br>
+    Elevator pitch · Discovery · Demo · Fechamento · Objeções · Wolf Tech
+  </div>
+</div>
+
+<!-- ==================== 01 O PITCH ==================== -->
+<div class="page">
+  <h2><span class="num">01</span>O pitch — três versões</h2>
+  <p class="lead">O pitch não é um texto decorado — é uma <strong>estrutura</strong>: dor → promessa → prova → convite.
+  Memorize a lógica, adapte as palavras.</p>
+
+  <h3>Versão elevador — 20 segundos</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "A gente resolve o problema que todo dono de empresa tem: <strong>vendedor que esquece follow-up,
+    cliente que some no WhatsApp pessoal e gestor que não sabe o que tá acontecendo</strong>.
+    O Wolf CRM é a plataforma que centraliza tudo — funil, WhatsApp, pedidos — com <strong>IA que trabalha
+    de verdade</strong>: agentes ilimitados, SDR que liga por voz, e academia que treina o time.
+    É o que o Salesforce faz — sem cobrar por usuário, por mês e por token."</div>
+
+  <h3>Versão reunião — 60 segundos</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Deixa eu te mostrar uma conta: quanto a sua empresa perde por mês em lead que ninguém respondeu,
+    proposta que ninguém voltou e cliente que sumiu no celular de um vendedor que saiu?
+    <strong>O Wolf CRM resolve as três</strong> — e faz o que nenhum CRM do mercado faz:
+    agentes de IA <strong>ilimitados</strong> sem custo por token, um SDR que <strong>liga por voz</strong> e qualifica sozinho,
+    automações que você configura sem código, e uma academia de vendas embutida que treina o time com roleplay de voz.
+    A gente roda isso em 5 empresas. E o modelo é simples: <strong>investimento único — não cobramos por assento, por mês e por token</strong>,
+    como Salesforce e HubSpot fazem."</div>
+
+  <h3>Versão demo — a promessa completa</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Em 30 minutos eu te mostro: o funil que não deixa lead morrer, a IA que executa tarefa de verdade
+    (não só responde — cria card, move estágio, agenda), o SDR por voz que liga e qualifica antes do vendedor tocar,
+    e o ERP integrado que fecha a conta no final. <strong>Ao final você decide se faz sentido testar 3 dias
+    no seu funil real.</strong>"</div>
+
+  <div class="callout">
+    <p><strong>Regra do pitch:</strong> nunca abra com o produto — abra com a dor. O cliente só ouve
+    "agentes ilimitados de IA" depois que reconheceu "meu vendedor esquece follow-up".</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Pitch &amp; Roteiro</span><span class="pagenum">02</span></div>
+</div>
+
+<!-- ==================== 02 PRIMEIRA ABORDAGEM ==================== -->
+<div class="page">
+  <h2><span class="num">02</span>Primeira abordagem — prospecção</h2>
+  <p class="lead">Objetivo da abordagem fria <strong>não é vender</strong> — é conseguir 20 minutos de reunião.
+  Curta, personalizada, com um gancho.</p>
+
+  <h3>Ligação fria — 90 segundos</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Oi [nome], aqui é [seu nome] da Wolf Tech — sei que você não esperava minha ligação, posso tomar 30 segundos?"</div>
+  <div class="script"><span class="who">Vendedor</span>
+    "Trabalho com empresas de [segmento] que perdem venda por um motivo simples: <strong>o follow-up morre
+    no WhatsApp do vendedor</strong>. A gente resolve isso com um CRM que tem IA que trabalha de verdade —
+    inclusive um SDR que liga por voz e qualifica o lead antes do seu vendedor tocar.
+    <strong>Vale 20 minutos pra eu te mostrar como fica no funil da sua empresa?</strong>"</div>
+  <div class="script cliente"><span class="who">Cliente — "não tenho tempo"</span></div>
+  <div class="script"><span class="who">Vendedor</span>
+    "Justo — por isso mesmo são só 20 minutos. Se não fizer sentido, eu desapareço. Quinta às 14h ou sexta às 10h?"</div>
+
+  <h3>WhatsApp frio — mensagem única</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Oi [nome], [seu nome] da Wolf Tech aqui. Vi que a [empresa] trabalha com [segmento/equipe comercial] —
+    uma pergunta rápida: <strong>hoje você consegue ver, em uma tela, o que cada vendedor fez com cada lead?</strong>
+    Se a resposta for 'não sei', vale uma conversa de 20 min. Te mando um vídeo de 60s do que a gente faz?"</div>
+
+  <h3>E-mail frio — assunto que abre</h3>
+  <div class="card">
+    <h4>Assunto: "Quanto [empresa] perde em lead esquecido?"</h4>
+    <p>[Nome],<br><br>
+    Empresas de [segmento] perdem funil não por vendedor ruim — por <strong>processo que depende de memória</strong>.<br><br>
+    O Wolf CRM resolve com o que nenhum CRM oferece junto: agentes de IA ilimitados sem custo de token,
+    SDR por voz que qualifica sozinho e academia que treina o time — sem cobrar por usuário ou por token.<br><br>
+    Vale 20 min essa semana? — [seu nome], Wolf Tech</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Pitch &amp; Roteiro</span><span class="pagenum">03</span></div>
+</div>
+
+<!-- ==================== 03 DISCOVERY ==================== -->
+<div class="page">
+  <h2><span class="num">03</span>Discovery — qualificação</h2>
+  <p class="lead">A reunião de discovery <strong>não é apresentação</strong> — é diagnóstico. Quem pergunta
+  controla a conversa. Objetivo: entender se tem fit e quanto a dor custa.</p>
+
+  <h3>Abertura</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Antes de mostrar qualquer coisa, quero entender como a [empresa] vende hoje — se não fizer sentido,
+    eu te falo direto. Combinado?"</div>
+
+  <h3>As 8 perguntas que abrem a dor</h3>
+  <table>
+    <tr><th>Pergunta</th><th>O que revela</th></tr>
+    <tr><td>"Como um lead novo entra no processo hoje?"</td><td class="dim">Existe processo ou caos?</td></tr>
+    <tr><td>"Você consegue ver tudo que o vendedor fez com um cliente?"</td><td class="dim">Visibilidade do gestor</td></tr>
+    <tr><td>"Onde fica a conversa do WhatsApp com o cliente?"</td><td class="dim">Celular pessoal = risco</td></tr>
+    <tr><td>"Quantos leads chegam por mês — e quantos viram proposta?"</td><td class="dim">Conversão real</td></tr>
+    <tr><td>"O que acontece quando um vendedor sai da empresa?"</td><td class="dim">Dor de histórico perdido</td></tr>
+    <tr><td>"Quanto tempo o vendedor gasta com operacional vs. vendendo?"</td><td class="dim">Custo de automação</td></tr>
+    <tr><td>"Você usa algum CRM hoje? Por que não resolveu?"</td><td class="dim">Concorrente + frustração</td></tr>
+    <tr><td>"Se resolvesse isso, quanto valeria por mês pra empresa?"</td><td class="dim">Ancoragem de valor</td></tr>
+  </table>
+
+  <h3>Fechando o discovery</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Pelo que você me contou — [dor 1] e [dor 2] — isso é exatamente o que a gente resolve.
+    Vou te mostrar em 20 minutos como fica no funil da sua empresa. Quinta ou sexta?"</div>
+
+  <div class="callout warn">
+    <p><strong>Critério de fit:</strong> se a empresa não tem equipe comercial, não sente dor de follow-up
+    ou não investe em crescimento — <strong>não é cliente</strong>. Funil honesto: desqualificar cedo
+    economiza a demo.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Pitch &amp; Roteiro</span><span class="pagenum">04</span></div>
+</div>
+
+<!-- ==================== 04 DEMO ==================== -->
+<div class="page">
+  <h2><span class="num">04</span>A demo — como conduzir</h2>
+  <p class="lead">A demo não é tour de tela — é <strong>resposta à dor</strong>. Cada módulo que você mostra
+  precisa responder a algo que o cliente contou no discovery.</p>
+
+  <h3>Estrutura de 30 minutos</h3>
+  <table>
+    <tr><th>Tempo</th><th>Bloco</th><th>O que mostrar</th></tr>
+    <tr><td class="dim">0–5</td><td><strong>Recap da dor</strong></td><td class="dim">"Você me disse X — vou te mostrar como resolve"</td></tr>
+    <tr><td class="dim">5–12</td><td><strong>O funil</strong></td><td class="dim">Cards, estágios, sub-funis — a dor de "lead esquecido"</td></tr>
+    <tr><td class="dim">12–18</td><td><strong>A IA</strong></td><td class="dim">Agente executando: criar tarefa, mover card — e criar um agente novo ao vivo</td></tr>
+    <tr><td class="dim">18–23</td><td><strong>SDR por voz</strong></td><td class="dim">Ligação da IA ao vivo — o momento que para a reunião</td></tr>
+    <tr><td class="dim">23–27</td><td><strong>Ecossistema</strong></td><td class="dim">WhatsApp multi-sessão, academia, Cérebro Wolf (ERP)</td></tr>
+    <tr><td class="dim">27–30</td><td><strong>A conta</strong></td><td class="dim">R$90k único vs. concorrente por assento</td></tr>
+  </table>
+
+  <h3>Os 3 momentos que fecham</h3>
+  <ul>
+    <li><strong>"Cria um agente agora"</strong> — crie um agente de IA novo na frente dele. Mostrar ilimitado é mais forte que falar ilimitado.</li>
+    <li><strong>"A IA liga pra você agora"</strong> — dispare uma ligação do SDR por voz pro celular dele durante a demo. Ninguém esquece.</li>
+    <li><strong>"Quanto vocês pagam em CRM hoje?"</strong> — multiplique a resposta por 12 e mostre o lado a lado. R$90k único vira pechincha.</li>
+  </ul>
+
+  <h3>Transição para o fechamento</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Isso é o padrão — agora imagina com a sua base, seu funil, seu WhatsApp.
+    A forma mais honesta de você decidir é <strong>ver funcionando de verdade</strong>: a gente monta um piloto
+    de 3 dias na sua operação. Se bater o critério que a gente definir junto, vira contrato. Faz sentido?"</div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Pitch &amp; Roteiro</span><span class="pagenum">05</span></div>
+</div>
+
+<!-- ==================== 05 OBJEÇÕES ==================== -->
+<div class="page">
+  <h2><span class="num">05</span>Objeções — resposta pronta</h2>
+
+  <h3>"É caro — R$90 mil"</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Caro comparado a quê? O Salesforce pra 10 usuários custa <strong>mais de R$200 mil por ano</strong> —
+    e ainda cobra a IA por token. A gente é <strong>investimento único</strong>: em 6 meses você já economizou
+    a diferença. E tem o plano anual à vista com 10% de desconto."</div>
+
+  <h3>"Já uso o [HubSpot/Pipedrive/etc]"</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Ótimo — significa que você já sabe o valor de um CRM. A pergunta é: o seu te dá <strong>SDR por voz,
+    agentes ilimitados sem custo de token e academia de vendas embutida</strong>?
+    Se der, fica com ele. Se não, a gente conversa."</div>
+
+  <h3>"Preciso pensar"</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Claro — pensa em quê especificamente? Se é o investimento, a gente fala de condição.
+    Se é dúvida se funciona na sua operação, é exatamente pra isso que existe o piloto de 3 dias —
+    <strong>você decide com o produto rodando, não com a promessa</strong>."</div>
+
+  <h3>"E se não funcionar na minha empresa?"</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Por isso o piloto existe — 3 dias, critério de sucesso escrito antes de começar.
+    Se não bater, você não assina. <strong>O risco é meu, não seu.</strong>"</div>
+
+  <h3>"Meu time não vai usar"</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "Essa é a dor número um de CRM — e a gente resolve com a <strong>Academia embutida</strong>: o vendedor
+    treina com roleplay de voz com IA, tem nota, o gestor acompanha. Não é 'instala e torce' —
+    é implantação com treinamento incluso."</div>
+
+  <h3>"Temos pouco volume pra justificar"</h3>
+  <div class="script"><span class="who">Vendedor</span>
+    "O Wolf não escala por usuário — é investimento único. E o SDR por voz <strong>gera</strong> o volume:
+    ele liga, qualifica e agenda sozinho. O CRM não só organiza a venda — <strong>cria oportunidade</strong>."</div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Pitch &amp; Roteiro</span><span class="pagenum">06</span></div>
+</div>
+
+<!-- ==================== 06 FECHAMENTO ==================== -->
+<div class="page">
+  <h2><span class="num">06</span>Fechamento — como pedir a venda</h2>
+
+  <h3>Os 3 fechamentos que funcionam aqui</h3>
+  <table>
+    <tr><th>Técnica</th><th>Script</th><th>Quando</th></tr>
+    <tr><td><strong>Piloto</strong></td><td class="dim">"3 dias rodando na sua operação, critério escrito. Se bater, vira contrato."</td><td class="dim">cliente indeciso</td></tr>
+    <tr><td><strong>Alternativa</strong></td><td class="dim">"Prefere começar parcelado ou aproveita o anual à vista com 10%?"</td><td class="dim">cliente quente</td></tr>
+    <tr><td><strong>Custo da inação</strong></td><td class="dim">"Cada mês que passa são X leads morrendo sem follow-up. Quinta que vem já estamos implantando."</td><td class="dim">cliente enrolando</td></tr>
+  </table>
+
+  <h3>Condições que o vendedor pode oferecer (sem diretoria)</h3>
+  <ul>
+    <li><strong>Anual à vista:</strong> R$81.000 — desconto oficial de 10%.</li>
+    <li><strong>Parcelamento:</strong> até 12x — a combinar.</li>
+    <li><strong>Piloto:</strong> 3 dias, critério de sucesso escrito — vira contrato automático.</li>
+    <li><strong>NUNCA:</strong> desconto abaixo de R$90k fora do à vista — <strong>não existe</strong>.</li>
+  </ul>
+
+  <h3>O pós-fechamento</h3>
+  <ul>
+    <li>Mesmo dia: e-mail de confirmação com resumo + próximos passos + data de implantação.</li>
+    <li>48h: kickoff agendado — não deixe esfriar.</li>
+    <li>Mova o card pra "Fechamento" no próprio funil Wolf — <strong>a casa usa o que vende</strong>.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>A regra final:</strong> você não está vendendo software — está vendendo <strong>fim do lead
+    esquecido, do WhatsApp pessoal e do gestor cego</strong>. O CRM é o meio. A dor resolvida é o produto.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Pitch &amp; Roteiro</span><span class="pagenum">07</span></div>
+</div>
+
+<!-- ==================== FECHAMENTO ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf" style="width: 56mm;">
+  <h2 style="border:none; text-align:center;">A lógica inteira em uma frase</h2>
+  <div class="quote" style="font-size: 14pt; color: var(--white);">
+    "Abra com a dor, prove com a demo,<br>
+    desarme a objeção com o piloto —<br>
+    <span style="color: var(--blue-light);">e nunca, nunca, negocie o preço.</span>"
+  </div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Pitch &amp; Roteiro de Vendas</strong> · Wolf Tech · v1.0<br>
+    Companheiro do Guia Comercial, Material de Estudo e Material de Negociação
+  </div>
+</div>
+
+</body>
+</html>

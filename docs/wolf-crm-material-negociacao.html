@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Wolf CRM — Material de Negociação e Comissão</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117; --surface: #161B22; --surface-2: #1C2333;
+    --blue: #1A6FE8; --blue-light: #4DA6FF; --blue-deep: #0A3A8A;
+    --red: #E83030; --chrome: #8AB4D4; --white: #E8F4FF;
+    --muted: #8896AA; --amber: #F0A500; --green: #3FB950; --purple: #A371F7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  body { background: var(--bg); color: var(--white); font-family: 'Inter', system-ui, sans-serif; font-size: 10pt; line-height: 1.55; }
+  .page { width: 210mm; min-height: 296mm; padding: 16mm 15mm 22mm; page-break-after: always; position: relative;
+    background: linear-gradient(rgba(77,166,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(77,166,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; background-color: var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  .footer { position: absolute; bottom: 9mm; left: 15mm; right: 15mm; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Rajdhani'; font-size: 8pt; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border-top: 1px solid rgba(77,166,255,0.15); padding-top: 3mm; }
+  .footer .brand { color: var(--blue-light); font-weight: 700; }
+  .pagenum { color: var(--amber); font-weight: 700; }
+  .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .cover .logo { width: 78mm; max-width: 320px; border-radius: 14px; box-shadow: 0 0 70px rgba(26,111,232,0.45); margin-bottom: 11mm; }
+  .cover h1 { font-family: 'Orbitron'; font-size: 32pt; font-weight: 900; letter-spacing: 4px; text-shadow: 0 0 30px rgba(77,166,255,0.5); }
+  .cover h1 span { color: var(--blue-light); }
+  .cover .subtitle { font-family: 'Rajdhani'; font-size: 14pt; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--chrome); margin-top: 5mm; }
+  .cover .rule { width: 60mm; height: 2px; margin: 8mm auto; background: linear-gradient(90deg, transparent, var(--blue-light), transparent); }
+  .cover .meta { font-family: 'Rajdhani'; font-size: 10.5pt; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; line-height: 1.9; }
+  .cover .meta strong { color: var(--amber); font-weight: 600; }
+  h2 { font-family: 'Orbitron'; font-size: 14pt; font-weight: 700; letter-spacing: 1.2px; color: var(--blue-light); margin: 5mm 0 3.5mm; padding-bottom: 2mm; border-bottom: 1px solid rgba(77,166,255,0.25); }
+  h2 .num { color: var(--red); margin-right: 3mm; }
+  h3 { font-family: 'Rajdhani'; font-size: 11.5pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--chrome); margin: 4.5mm 0 2mm; }
+  p { margin-bottom: 2.8mm; }
+  p.muted, .dim { color: var(--muted); }
+  ul { margin: 0 0 3mm 5mm; }
+  li { margin-bottom: 1.4mm; }
+  li::marker { color: var(--blue-light); }
+  strong { color: var(--blue-light); font-weight: 600; }
+  .accent { color: var(--amber); font-weight: 600; }
+  .red { color: var(--red); font-weight: 600; }
+  .green { color: var(--green); font-weight: 600; }
+  .lead { font-size: 11pt; color: var(--chrome); font-weight: 500; border-left: 3px solid var(--blue); padding-left: 4mm; margin-bottom: 4mm; }
+  .card { background: var(--surface); border: 1px solid rgba(77,166,255,0.18); border-radius: 8px; padding: 3.5mm 4.5mm; margin-bottom: 3mm; }
+  .card h4 { font-family: 'Rajdhani'; font-size: 11pt; font-weight: 700; letter-spacing: 0.8px; color: var(--white); margin-bottom: 1.5mm; }
+  .card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 2.5mm; }
+  .callout { background: linear-gradient(135deg, rgba(26,111,232,0.12), rgba(10,58,138,0.08)); border: 1px solid rgba(77,166,255,0.3); border-radius: 8px; padding: 3.5mm 4.5mm; margin: 3.5mm 0; }
+  .callout.warn { border-color: rgba(240,165,0,0.4); background: linear-gradient(135deg, rgba(240,165,0,0.1), transparent); }
+  .callout p:last-child { margin-bottom: 0; }
+  .kpi { text-align: center; }
+  .kpi .val { font-family: 'Orbitron'; font-size: 18pt; font-weight: 900; color: var(--blue-light); display: block; }
+  .kpi .lbl { font-family: 'Rajdhani'; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 9pt; }
+  th { font-family: 'Rajdhani'; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; font-size: 8.5pt; color: var(--blue-light); background: rgba(26,111,232,0.12); padding: 2.5mm 3mm; text-align: left; border-bottom: 2px solid var(--blue); }
+  td { padding: 2.2mm 3mm; border-bottom: 1px solid rgba(77,166,255,0.12); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(77,166,255,0.03); }
+  .hl td { background: rgba(26,111,232,0.14) !important; }
+  .money { font-family: 'Rajdhani'; font-weight: 700; color: var(--amber); }
+  .quote { font-family: 'Rajdhani'; font-size: 13pt; font-weight: 600; color: var(--chrome); font-style: italic; text-align: center; padding: 4mm 8mm; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf">
+  <h1>MATERIAL DE <span>NEGOCIAÇÃO</span></h1>
+  <div class="subtitle">Política comercial Wolf CRM · Preço · Comissão · Cenários</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Documento interno — diretoria comercial</strong><br>
+    Ticket de referência R$90 mil · Ticket mínimo R$90 mil · Wolf Tech
+  </div>
+</div>
+
+<!-- ==================== 01 MODELO ==================== -->
+<div class="page">
+  <h2><span class="num">01</span>Modelo de preço</h2>
+  <p class="lead">O Wolf CRM é vendido como <strong>projeto high-ticket</strong>: implantação + plataforma
+  + IA em infraestrutura dedicada. O preço é único e não negociável abaixo do piso.</p>
+
+  <h3>Estrutura de preço</h3>
+  <table>
+    <tr><th>Componente</th><th>Valor</th><th>Regra</th></tr>
+    <tr><td><strong>Ticket de referência</strong></td><td class="money">R$ 90.000</td><td class="dim">Preço de lista — implantação completa + plataforma</td></tr>
+    <tr><td><strong>Preço mínimo</strong></td><td class="money">R$ 90.000</td><td class="dim">Piso rígido — nenhum desconto negociado abaixo disso</td></tr>
+    <tr><td><strong>Plano anual à vista</strong></td><td class="money">R$ 81.000</td><td class="dim">Benefício oficial: 10% de desconto no pagamento único anual</td></tr>
+    <tr><td><strong>Acima de R$ 90k</strong></td><td class="dim">escopo custom</td><td class="dim">Integrações extras, multi-unidades, SLA dedicado</td></tr>
+  </table>
+
+  <h3>Por que o piso é rígido</h3>
+  <ul>
+    <li><strong>Protege a comissão:</strong> a comissão do vendedor é fixa em R$5k — o piso garante que a margem nunca depende de barganha.</li>
+    <li><strong>Protege o ticket:</strong> vender abaixo de R$90k destrói o posicionamento high-ticket e contamina a rede de referências.</li>
+    <li><strong>Simplifica a mesa:</strong> a negociação é sobre <strong>escopo e prazo</strong>, nunca sobre preço — o vendedor não tem alçada de desconto.</li>
+  </ul>
+
+  <h3>O que entra nos R$90 mil</h3>
+  <ul>
+    <li>Implantação completa: funil configurado, base migrada, equipe treinada pela Academia Wolf.</li>
+    <li>Plataforma: CRM + funis + automações + WhatsApp multi-sessão + e-mail + relatórios.</li>
+    <li><strong>IA operacional:</strong> agente com function calling + agentes customizáveis ilimitados — sem medidor de token.</li>
+    <li>Suporte dedicado no período de rampa + atualizações contínuas.</li>
+  </ul>
+  <div class="callout">
+    <p><strong>Âncora de valor (a conta do cliente):</strong> um CRM médio custa 1 vendedor por mês de salário.
+    O Wolf CRM custa ~R$7.500/mês diluído no ano — menos que um SDR júnior — e devolve horas de follow-up
+    perdido, pedidos que não morrem e uma IA que trabalha 24h sem crachá.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Negociação</span><span class="pagenum">02</span></div>
+</div>
+
+<!-- ==================== 02 COMISSÃO ==================== -->
+<div class="page">
+  <h2><span class="num">02</span>Estrutura de comissão — vendedor</h2>
+  <p class="lead">O vendedor ganha <strong>comissão fixa de R$5.000 por venda fechada</strong> no piso —
+  previsível, simples e forte. Acima de R$90k, ganha variável escalonada sobre o excedente.</p>
+
+  <h3>Comissão por venda</h3>
+  <table>
+    <tr><th>Faixa do negócio</th><th>Comissão</th><th>% efetiva</th></tr>
+    <tr class="hl"><td><strong>R$90.000 (piso)</strong></td><td class="money">R$5.000</td><td class="dim">5,6%</td></tr>
+    <tr><td>R$90–120k</td><td class="dim">R$5.000 + <strong>6%</strong> sobre o excedente</td><td class="dim">~5,8–6,2%</td></tr>
+    <tr><td>R$120–200k</td><td class="dim">R$5.000 + 6% (90–120) + <strong>8%</strong> sobre a faixa</td><td class="dim">~6,5–7,2%</td></tr>
+    <tr><td>Acima de R$200k</td><td class="dim">faixas anteriores + <strong>10%</strong> sobre o excedente</td><td class="dim">7,5%+</td></tr>
+  </table>
+
+  <h3>Exemplos calculados</h3>
+  <table>
+    <tr><th>Venda</th><th>Comissão</th><th>Conta</th></tr>
+    <tr><td>R$90.000</td><td class="money">R$5.000</td><td class="dim">fixa</td></tr>
+    <tr><td>R$81.000 (anual à vista)</td><td class="money">R$5.000</td><td class="dim">fixa mantida — o desconto é benefício oficial</td></tr>
+    <tr><td>R$120.000</td><td class="money">R$6.800</td><td class="dim">5.000 + 6%×30.000</td></tr>
+    <tr><td>R$150.000</td><td class="money">R$9.200</td><td class="dim">5.000 + 1.800 + 8%×30.000</td></tr>
+    <tr><td>R$250.000</td><td class="money">R$15.200</td><td class="dim">5.000 + 1.800 + 6.400 + 10%×50.000</td></tr>
+  </table>
+
+  <h3>Regras de pagamento</h3>
+  <ul>
+    <li><strong>Sem clawback:</strong> comissão paga é comissão definitiva — a empresa assume o risco de inadimplência.</li>
+    <li><strong>Pagamento:</strong> 50% na assinatura do contrato + 50% no primeiro recebimento do cliente.</li>
+    <li><strong>Alçada zero:</strong> o vendedor não negocia preço — negocia escopo, prazo e forma de pagamento.</li>
+    <li><strong>Desconto à vista não afeta comissão:</strong> os R$5k permanecem mesmo no anual à vista (R$81k).</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Negociação</span><span class="pagenum">03</span></div>
+</div>
+
+<!-- ==================== 03 DIRETOR ==================== -->
+<div class="page">
+  <h2><span class="num">03</span>Pacote do diretor de vendas (Felipe)</h2>
+  <p class="lead">O diretor é remunerado por <strong>resultado do time + resultado próprio</strong> —
+  vende quando quer, mas é pago principalmente pelo que a equipe entrega.</p>
+
+  <h3>Composição</h3>
+  <table>
+    <tr><th>Componente</th><th>Valor</th><th>Gatilho</th></tr>
+    <tr><td><strong>Venda própria</strong></td><td class="money">R$5.000</td><td class="dim">Por venda fechada por ele — mesma régua do vendedor</td></tr>
+    <tr><td><strong>Override do time</strong></td><td class="money">R$1.500</td><td class="dim">Por venda fechada por QUALQUER vendedor da equipe</td></tr>
+    <tr><td><strong>Kicker de meta</strong></td><td class="money">R$3.000</td><td class="dim">Time atinge 4+ vendas no mês</td></tr>
+  </table>
+
+  <h3>Cenários mensais do Felipe</h3>
+  <table>
+    <tr><th>Vendas do time</th><th>Vendas próprias</th><th>Override</th><th>Kicker</th><th>Total</th></tr>
+    <tr><td>3</td><td>0</td><td class="dim">R$4.500</td><td class="dim">—</td><td class="money">R$4.500</td></tr>
+    <tr><td>4</td><td>1</td><td class="dim">R$6.000</td><td class="dim">R$3.000</td><td class="money">R$14.000</td></tr>
+    <tr><td>6</td><td>1</td><td class="dim">R$9.000</td><td class="dim">R$3.000</td><td class="money">R$17.000</td></tr>
+    <tr><td>10</td><td>2</td><td class="dim">R$15.000</td><td class="dim">R$3.000</td><td class="money">R$28.000</td></tr>
+  </table>
+  <p class="muted" style="font-size:8.5pt;">*Override calculado sobre vendas da equipe (exclui as próprias quando já comissionadas como vendedor — definir na implantação se aplica também).</p>
+
+  <div class="callout warn">
+    <p><strong>Alinhamento do diretor:</strong> o kicker amarra o Felipe à meta coletiva — ele ganha mais
+    quando o TIME ganha mais, não quando vende no lugar do time. É o desenho que mantém o diretor
+    gerenciando em vez de competindo com vendedor.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Negociação</span><span class="pagenum">04</span></div>
+</div>
+
+<!-- ==================== 04 CENÁRIOS ==================== -->
+<div class="page">
+  <h2><span class="num">04</span>Cenários — vendedor e empresa</h2>
+
+  <h3>Ganho do vendedor por volume</h3>
+  <table>
+    <tr><th>Vendas/mês</th><th>Comissão</th><th>Nota</th></tr>
+    <tr><td>1</td><td class="money">R$5.000</td><td class="dim">mínimo de consistência</td></tr>
+    <tr><td>3</td><td class="money">R$15.000</td><td class="dim">volume saudável</td></tr>
+    <tr><td>5</td><td class="money">R$25.000</td><td class="dim">vendedor forte</td></tr>
+    <tr><td>8</td><td class="money">R$40.000</td><td class="dim">top performer</td></tr>
+  </table>
+  <p class="muted">*Sem contar variável — vendas acima do piso somam mais.</p>
+
+  <h3>Margem da empresa por venda (com imposto de 15%)</h3>
+  <table>
+    <tr><th>Componente</th><th>R$90.000 parcelado</th><th>R$81.000 anual à vista</th></tr>
+    <tr><td>Receita bruta</td><td>R$90.000</td><td>R$81.000</td></tr>
+    <tr><td>Imposto (15%)</td><td class="dim">−R$13.500</td><td class="dim">−R$12.150</td></tr>
+    <tr><td>Comissão vendedor</td><td class="dim">−R$5.000</td><td class="dim">−R$5.000</td></tr>
+    <tr><td>Override diretor</td><td class="dim">−R$1.500</td><td class="dim">−R$1.500</td></tr>
+    <tr><td>Custo operação</td><td class="dim">−R$1.200</td><td class="dim">−R$1.200</td></tr>
+    <tr class="hl"><td><strong>Margem líquida</strong></td><td class="money">R$68.800 (76%)</td><td class="money">R$61.150 (75%)</td></tr>
+  </table>
+
+  <h3>Resultado mensal (escritório R$18.000)</h3>
+  <table>
+    <tr><th>Vendas/mês</th><th>Receita líquida*</th><th>Custos diretos</th><th>Escritório</th><th>Resultado</th></tr>
+    <tr><td>1</td><td>R$76.500</td><td class="dim">R$7.700</td><td class="dim">R$18.000</td><td class="green">+R$50.800</td></tr>
+    <tr><td>3</td><td>R$229.500</td><td class="dim">R$23.100</td><td class="dim">R$18.000</td><td class="green">+R$188.400</td></tr>
+    <tr><td>5</td><td>R$382.500</td><td class="dim">R$38.500</td><td class="dim">R$18.000</td><td class="green">+R$326.000</td></tr>
+    <tr><td>10</td><td>R$765.000</td><td class="dim">R$77.000</td><td class="dim">R$18.000</td><td class="green">+R$670.000</td></tr>
+  </table>
+  <div class="callout" style="margin-top:2.5mm;">
+    <p><strong>Leitura da estrutura:</strong> o breakeven é &lt;1 venda/mês — a política é desenhada para
+    escala, não para sobrevivência. O time é pago bem em volume sem comprimir a margem da casa.</p>
+  </div>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Negociação</span><span class="pagenum">05</span></div>
+</div>
+
+<!-- ==================== 05 POLÍTICA ==================== -->
+<div class="page">
+  <h2><span class="num">05</span>Política comercial — regras consolidadas</h2>
+  <table>
+    <tr><th>Regra</th><th>Definição</th></tr>
+    <tr><td><strong>Preço</strong></td><td class="dim">R$90.000 — piso rígido, sem alçada de desconto para vendedor</td></tr>
+    <tr><td><strong>À vista anual</strong></td><td class="dim">R$81.000 — 10% de benefício oficial; comissão preservada</td></tr>
+    <tr><td><strong>Comissão vendedor</strong></td><td class="dim">R$5.000 fixo por venda + variável escalonada (6/8/10% por faixa) acima de R$90k</td></tr>
+    <tr><td><strong>Diretor</strong></td><td class="dim">R$5.000 por venda própria + R$1.500 override por venda do time + R$3.000 kicker em 4+ vendas/mês</td></tr>
+    <tr><td><strong>Pagamento</strong></td><td class="dim">50% assinatura + 50% primeiro recebimento</td></tr>
+    <tr><td><strong>Clawback</strong></td><td class="dim">Não há — comissão liquidada é definitiva</td></tr>
+    <tr><td><strong>Desconto</strong></td><td class="dim">Nenhum — negociação acontece em escopo, prazo e forma de pagamento</td></tr>
+    <tr><td><strong>Piloto/teste</strong></td><td class="dim">Piloto de 3 dias com critério de sucesso escrito — vira contrato automaticamente</td></tr>
+  </table>
+
+  <h3>O que o vendedor pode negociar (sem pedir alçada)</h3>
+  <ul>
+    <li><strong>Escopo:</strong> número de unidades, canais ativos, volume de implantação, SLA.</li>
+    <li><strong>Prazo:</strong> cronograma de implantação, data de go-live, duração do piloto.</li>
+    <li><strong>Forma de pagamento:</strong> parcelamento (sugerir 6–12x), entrada + saldo, ou à vista com o desconto oficial.</li>
+  </ul>
+
+  <h3>O que exige diretoria</h3>
+  <ul>
+    <li>Qualquer proposta abaixo de R$90k — <strong>não existe</strong>.</li>
+    <li>Escopo fora do catálogo (desenvolvimento custom, integração nova) — vira adendo precificado.</li>
+    <li>Prazo de pagamento &gt; 12x ou carência inicial &gt; 60 dias.</li>
+  </ul>
+  <div class="footer"><span class="brand">WOLF TECH</span><span>Material de Negociação</span><span class="pagenum">06</span></div>
+</div>
+
+<!-- ==================== FECHAMENTO ==================== -->
+<div class="page cover">
+  <img class="logo" src="../frontend/public/logo-wolf.jpg" alt="Wolf" style="width: 56mm;">
+  <h2 style="border:none; text-align:center;">A estrutura em uma frase</h2>
+  <div class="quote" style="font-size: 15pt; color: var(--white);">
+    "Piso de R$90 mil, comissão fixa forte,<br>
+    variável que paga quem vende grande —<br>
+    <span style="color: var(--blue-light);">e nenhuma barganha possível no preço.</span>"
+  </div>
+  <div class="rule"></div>
+  <div class="meta">
+    <strong>Material de Negociação</strong> · Wolf Tech · v1.0 · outubro/2026<br>
+    Uso interno — diretoria comercial
+  </div>
+</div>
+
+</body>
+</html>

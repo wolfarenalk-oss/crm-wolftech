@@ -1,15 +1,15 @@
-functionsDirectory = "C:\\Users\\Rogério\\gm paris\\netlify\\functions"
+functionsDirectory = "C:\\Users\\Rogério\\Desktop\\arena wolf\\wolf-crm\\netlify\\functions"
 functionsDirectoryOrigin = "config"
+headersOrigin = "config"
 redirectsOrigin = "config"
 plugins = []
-headers = []
 
 [build]
-publish = "C:\\Users\\Rogério\\gm paris\\frontend\\dist"
+publish = "C:\\Users\\Rogério\\Desktop\\arena wolf\\wolf-crm\\frontend\\dist"
 publishOrigin = "config"
 commandOrigin = "config"
 command = "cd frontend && npm install && npm run build"
-functions = "C:\\Users\\Rogério\\gm paris\\netlify\\functions"
+functions = "C:\\Users\\Rogério\\Desktop\\arena wolf\\wolf-crm\\netlify\\functions"
 
 [build.environment]
 NODE_VERSION = "18"
@@ -30,6 +30,91 @@ VITE_BOT_URL = "https://grupomfparis-production.up.railway.app"
 [functions]
 
 [functions."*"]
+
+[[headers]]
+for = "/index.html"
+
+[headers.values]
+Cache-Control = "no-cache, no-store, must-revalidate"
+Pragma = "no-cache"
+Expires = "0"
+
+[[headers]]
+for = "/sw.js"
+
+[headers.values]
+Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+for = "/manifest.json"
+
+[headers.values]
+Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+for = "/*"
+
+[headers.values]
+X-Frame-Options = "DENY"
+X-XSS-Protection = "1; mode=block"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+for = "/assets/*"
+
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/.netlify/functions/tts-edge"
+
+[headers.values]
+Cache-Control = "public, max-age=600, s-maxage=600"
+Netlify-Vary = "query"
+Access-Control-Allow-Origin = "*"
+Access-Control-Allow-Headers = "Content-Type, Authorization"
+
+[[headers]]
+for = "/.netlify/functions/gemini-edge"
+
+[headers.values]
+Cache-Control = "public, max-age=300, s-maxage=300"
+Netlify-Vary = "query"
+Access-Control-Allow-Origin = "*"
+Access-Control-Allow-Headers = "Content-Type, Authorization"
+
+[[headers]]
+for = "/.netlify/functions/*"
+
+[headers.values]
+Access-Control-Allow-Origin = "*"
+Access-Control-Allow-Headers = "Content-Type, Authorization"
+Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+
+[[redirects]]
+from = "/api/tts-edge"
+to = "/.netlify/functions/tts-edge"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/api/gemini-edge"
+to = "/.netlify/functions/gemini-edge"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
 
 [[redirects]]
 from = "/*"

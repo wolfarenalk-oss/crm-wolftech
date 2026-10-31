@@ -1331,24 +1331,25 @@ app.use('/api/gemini-stream', requireAuth, geminiStreamRouter)
 // Streaming de áudio via WebSocket para delay mínimo
 app.use('/api/tts-websocket', requireAuth, ttsWebSocketRouter)
 
-// ─── Sync individual de cliente → Omie (qualquer usuário logado que cadastre cliente) ───
-app.post('/api/omie/sync/cliente/:id', requireAuth, rateLimit(10, 60_000), async (req, res) => {
-  try {
-    const clienteId = Number(req.params.id)
-    if (!clienteId) { res.status(400).json({ success: false, error: 'ID inválido' }); return }
-    const { syncPushSingleCliente } = await import('./omie/sync.js')
-    const result = await syncPushSingleCliente(clienteId)
-    res.json(result)
-  } catch (err: any) {
-    log.error({ err }, 'Erro ao enviar cliente ao Omie')
-    res.status(500).json({ success: false, error: err.message })
-  }
-})
-
-// ─── Omie ERP Routes (protegidos por auth + gerente) ───
-// Documentos fiscais do pedido: vendedores podem acessar (service restringe ao próprio pedido)
-app.use('/api/omie', requireAuth, omieDocsRouter)
-app.use('/api/omie', requireAuth, requireGerente, omieRouter)
+// ─── Omie ERP — DESABILITADO (Wolf Tech não usa Omie) ───
+// Rotas Omie só são montadas quando OMIE_ENABLED=true (nunca no deploy Wolf).
+const OMIE_ENABLED = process.env.OMIE_ENABLED === 'true'
+if (OMIE_ENABLED) {
+  app.post('/api/omie/sync/cliente/:id', requireAuth, rateLimit(10, 60_000), async (req, res) => {
+    try {
+      const clienteId = Number(req.params.id)
+      if (!clienteId) { res.status(400).json({ success: false, error: 'ID inválido' }); return }
+      const { syncPushSingleCliente } = await import('./omie/sync.js')
+      const result = await syncPushSingleCliente(clienteId)
+      res.json(result)
+    } catch (err: any) {
+      log.error({ err }, 'Erro ao enviar cliente ao Omie')
+      res.status(500).json({ success: false, error: err.message })
+    }
+  })
+  app.use('/api/omie', requireAuth, omieDocsRouter)
+  app.use('/api/omie', requireAuth, requireGerente, omieRouter)
+}
 app.use('/api/places', requireAuth, placesRouter)
 app.use('/api/trafico', requireAuth, requireGerente, traficoRouter)
 app.use('/api/leads-rf', requireAuth, leadsRfRouter)
@@ -1420,22 +1421,24 @@ app.post('/api/pedidos/:id/aprovar', requireAuth, requireGerente, async (req, re
     }
 
     // 2. Responder IMEDIATAMENTE ao frontend (não bloquear pelo Omie)
-    res.json({ success: true, pedido_aprovado: true, omie: { pending: true } })
+    res.json({ success: true, pedido_aprovado: true, omie: OMIE_ENABLED ? { pending: true } : { success: true } })
 
-    // 3. Enviar ao Omie em background (fire-and-forget)
-    onPedidoAprovado(pedidoId, tabela).then(async (omieResult) => {
-      try {
-        if (omieResult.success) {
-          await supabase.from('pedidos').update({ omie_erro: null, omie_codigo: omieResult.omie_codigo || null }).eq('id', pedidoId)
-        } else {
-          await supabase.from('pedidos').update({
-            omie_erro: omieResult.error || 'Erro desconhecido ao enviar para o Omie',
-          }).eq('id', pedidoId)
-        }
-      } catch { /* non-critical */ }
-    }).catch((err) => {
-      log.error({ err, pedidoId }, 'Erro background Omie após aprovação')
-    })
+    // 3. Enviar ao Omie em background (fire-and-forget) — só quando habilitado
+    if (OMIE_ENABLED) {
+      onPedidoAprovado(pedidoId, tabela).then(async (omieResult) => {
+        try {
+          if (omieResult.success) {
+            await supabase.from('pedidos').update({ omie_erro: null, omie_codigo: omieResult.omie_codigo || null }).eq('id', pedidoId)
+          } else {
+            await supabase.from('pedidos').update({
+              omie_erro: omieResult.error || 'Erro desconhecido ao enviar para o Omie',
+            }).eq('id', pedidoId)
+          }
+        } catch { /* non-critical */ }
+      }).catch((err) => {
+        log.error({ err, pedidoId }, 'Erro background Omie após aprovação')
+      })
+    }
   } catch (err: any) {
     log.error({ err, pedidoId }, 'Erro ao aprovar pedido')
     res.status(500).json({ success: false, error: err.message })
@@ -1998,14 +2001,16 @@ async function start() {
   }, 5 * 60 * 1000)
   log.info('⏰ Scheduler de jobs: a cada 5 minutos')
 
-  // Cron: sync Omie logistics a cada 3 minutos (com guard anti-overlap)
-  let logisticsRunning = false
-  setInterval(async () => {
-    if (logisticsRunning) return
-    logisticsRunning = true
-    try { await syncOmieLogistics() } catch (err) { log.error({ err }, 'Erro no sync logístico Omie') } finally { logisticsRunning = false }
-  }, 3 * 60 * 1000)
-  log.info('🚚 Sync logístico Omie: a cada 3 minutos')
+  // Cron: sync Omie logistics a cada 3 minutos — desabilitado (Wolf Tech não usa Omie)
+  if (OMIE_ENABLED) {
+    let logisticsRunning = false
+    setInterval(async () => {
+      if (logisticsRunning) return
+      logisticsRunning = true
+      try { await syncOmieLogistics() } catch (err) { log.error({ err }, 'Erro no sync logístico Omie') } finally { logisticsRunning = false }
+    }, 3 * 60 * 1000)
+    log.info('🚚 Sync logístico Omie: a cada 3 minutos')
+  }
 
   // Backup diário da base para o bucket `backups` (verifica a cada hora; gera 1/dia)
   runDailyBackup().catch(err => log.warn({ err }, 'Backup diário falhou no boot'))

@@ -18,7 +18,7 @@ import { supabase } from '../lib/supabase'
 // a 10s timeout which is too short for AI + TTS combined
 const BOT_URL = (
   (import.meta as any).env?.VITE_BOT_URL ||
-  'https://grupowolf-crm.up.railway.app'
+  'https://wolf-crm-backend-production.up.railway.app'
 )
 
 // Verificação de ambiente

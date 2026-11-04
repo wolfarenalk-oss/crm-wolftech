@@ -271,8 +271,8 @@ function vendedorFromDb(row: any): Vendedor {
     telefone: row.telefone || '',
     cargo: row.cargo,
     avatar: row.nome ? row.nome.split(' ').filter(Boolean).slice(0, 2).map((p: string) => p[0]).join('').toUpperCase() : '',
-    metaVendas: Number(row.meta_vendas) || 0,
-    metaLeads: row.meta_leads || 0,
+    metaVendas: Number(row.meta_faturamento) || 0,
+    metaLeads: 0,
     metaConversao: Number(row.meta_conversao) || 0,
     ativo: row.ativo,
     usuario: row.email, // usuario = email no Supabase Auth
@@ -535,7 +535,7 @@ export async function insertVendedor(v: Omit<Vendedor, 'id'>): Promise<Vendedor>
   const { data, error } = await supabase.from('vendedores').insert({
     nome: v.nome, email: v.email, telefone: v.telefone,
     cargo: v.cargo,
-    meta_vendas: v.metaVendas, meta_leads: v.metaLeads, meta_conversao: v.metaConversao,
+    meta_faturamento: v.metaVendas, meta_conversao: v.metaConversao,
     ativo: v.ativo,
   }).select().single()
   if (error) throw error
@@ -568,8 +568,7 @@ export async function updateVendedor(id: number, v: Partial<Vendedor>): Promise<
   if (v.telefone !== undefined) row.telefone = v.telefone
   if (v.cargo !== undefined) row.cargo = v.cargo
   // avatar é derivado do nome (coluna nao existe na tabela)
-  if (v.metaVendas !== undefined) row.meta_vendas = v.metaVendas
-  if (v.metaLeads !== undefined) row.meta_leads = v.metaLeads
+  if (v.metaVendas !== undefined) row.meta_faturamento = v.metaVendas
   if (v.metaConversao !== undefined) row.meta_conversao = v.metaConversao
   if (v.ativo !== undefined) row.ativo = v.ativo
   const { error } = await supabase.from('vendedores').update(row).eq('id', id)

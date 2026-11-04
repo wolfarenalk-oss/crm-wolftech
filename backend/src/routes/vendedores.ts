@@ -44,8 +44,7 @@ vendedoresRouter.post('/', async (req, res) => {
         email,
         telefone: vendedorData.telefone || null,
         cargo: vendedorData.cargo || 'vendedor',
-        meta_vendas: vendedorData.metaVendas || null,
-        meta_leads: vendedorData.metaLeads || null,
+        meta_faturamento: vendedorData.metaVendas || null,
         meta_conversao: vendedorData.metaConversao || null,
         ativo: vendedorData.ativo !== undefined ? vendedorData.ativo : true,
       })

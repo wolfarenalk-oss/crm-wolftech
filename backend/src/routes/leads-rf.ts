@@ -19,12 +19,15 @@ leadsRfRouter.get('/buscar', async (req, res) => {
     let query = supabase
       .from('leads_rf')
       .select(
-        'cnpj,cnpj_basico,razao_social,nome_fantasia,cnae,municipio,uf,logradouro,bairro,cep,telefone,email,importado',
+        'cnpj,cnpj_basico,razao_social,nome_fantasia,cnae,segmento,municipio,uf:estado_sigla,logradouro,bairro,cep,telefone,email,importado',
         { count: 'exact' }
       )
 
-    if (uf)        query = query.eq('uf', uf)
-    if (cnae)      query = query.eq('cnae', cnae)
+    if (uf)        query = query.eq('estado_sigla', uf)
+    if (cnae) {
+      const cnaes = cnae.split(',').map(s => s.trim()).filter(Boolean)
+      query = query.in('cnae', cnaes)
+    }
     if (municipio) query = query.ilike('municipio', `%${municipio}%`)
     if (q)         query = query.or(`razao_social.ilike.%${q}%,nome_fantasia.ilike.%${q}%`)
 
@@ -82,7 +85,7 @@ leadsRfRouter.get('/municipios', async (req, res) => {
     const { data, error } = await supabase
       .from('leads_rf')
       .select('municipio')
-      .eq('uf', uf)
+      .eq('estado_sigla', uf)
       .order('municipio', { ascending: true })
     if (error) { res.status(500).json({ success: false, error: error.message }); return }
     const municipios = [...new Set((data || []).map((r: any) => r.municipio).filter(Boolean))].sort()

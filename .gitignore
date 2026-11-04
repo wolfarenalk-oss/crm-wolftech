@@ -18,3 +18,10 @@ test-results/
 
 # Local Netlify folder
 .netlify
+
+# dados RF dump (pesados)
+rf-cnpj-data/
+video/*.mp4
+video/frames*/
+video/audio*/
+video/capturas*/

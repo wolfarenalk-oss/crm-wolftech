@@ -941,8 +941,16 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
 
 // ─── COMPONENTE LIGAR (usa useConversation do ElevenLabs) ───────────
 const ELEVENLABS_AGENT_ID = import.meta.env.VITE_ELEVENLABS_AGENT_ID || ''
-const VOZ_MASCULINA = 'aU2vcrnwi348Gnc2Y1si'
-const VOZ_FEMININA = 'RGymW84CSmfVugnA5tvA'
+const VOZ_MASCULINA = 'JbtmZKGqWs5YPYHzxSDV' // Lug — brasileiro conversacional
+const VOZ_FEMININA = 'P5sGFFRJfG9S2mevGUay' // Jhenyfer — brasileira natural
+// Voz natural distinta por persona — cada cliente soa como uma pessoa diferente
+const VOZ_POR_PERFIL: Record<number, string> = {
+  1: 'JbtmZKGqWs5YPYHzxSDV', // João (direto, impaciente) → Lug — carismático, energético
+  2: 'cCd5pjwRv69hyjEKrf0o', // Carlos (técnico, detalhista) → Renan Matheus — natural, acessível
+  3: '1DXriIY2zhyCt1cj8onn', // Márcio (corporativo, frio) → Cirilo — firme, tom médio-grave
+  4: 'P5sGFFRJfG9S2mevGUay', // Ana (sofisticada) → Jhenyfer — feminina natural
+  5: 'KbMqd9nQU3VmbdKwrzfS', // Roberto (negociador) → Augusto Norte — grave, experiente
+}
 
 export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, setPerfilId, vendedor, historico, setHistorico, produtos, onSaveSessao }: {
   modulos: ModuloTreinamento[]
@@ -1046,7 +1054,7 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
               : 'Alô?',
           },
           tts: {
-            voiceId: isFeminino ? VOZ_FEMININA : VOZ_MASCULINA,
+            voiceId: VOZ_POR_PERFIL[perfilAtual?.id ?? 0] || (isFeminino ? VOZ_FEMININA : VOZ_MASCULINA),
           },
         },
       })

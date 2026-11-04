@@ -8,13 +8,40 @@ import { PlacesEnrich } from '../PlacesEnrich'
 const BOT_URL = import.meta.env.VITE_BOT_URL || 'http://localhost:3001'
 
 const SEGMENTOS = [
-  { label: '🎮 Recreação & Lazer', cnae: '9329800', desc: 'Lan houses, arenas gamer e espaços de lazer' },
+  // Prioridade comercial Wolf — empresas com força de vendas
+  { label: '🚛 Atacado / Distribuidores', cnae: '4691500', desc: 'Atacado não especializado' },
+  { label: '🚚 Atacado Alimentar', cnae: '4632001', desc: 'Distribuidoras de gêneros alimentícios' },
+  { label: '📦 Atacado Alimentício', cnae: '4637199', desc: 'Atacado alimentício diverso' },
+  { label: '🍺 Distribuidora de Bebidas', cnae: '4635402,4635499', desc: 'Distribuidoras de bebidas' },
+  { label: '� Atacado Sorvetes', cnae: '4637106', desc: 'Distribuidoras de sorvetes' },
+  { label: '👔 Atacado Vestuário', cnae: '4641902', desc: 'Distribuidoras de roupas' },
+  { label: '💊 Atacado Farmácia', cnae: '4644302', desc: 'Distribuidoras de medicamentos' },
+  { label: '🔧 Auto Peças', cnae: '4530703', desc: 'Peças e acessórios automotivos' },
+  // Imobiliário e construção
+  { label: '🏠 Imobiliárias', cnae: '6821801,6821802', desc: 'Corretagem de imóveis' },
+  { label: '🏢 Adm. Imobiliária', cnae: '6822600', desc: 'Gestão e administração de imóveis' },
+  { label: '🏗️ Construtoras', cnae: '4120400', desc: 'Construção de edifícios' },
+  { label: '🧱 Material de Construção', cnae: '4751201', desc: 'Lojas de material de construção' },
+  { label: '🛋️ Lojas de Móveis', cnae: '4754701', desc: 'Comércio de móveis' },
+  { label: '🛡️ Corretoras de Seguros', cnae: '6622300', desc: 'Corretoras e seguradoras' },
+  // Indústrias com representantes
+  { label: '🍦 Fábrica de Sorvetes', cnae: '1053800', desc: 'Sorveterias e fabricantes que vendem no PDV' },
+  { label: '🥛 Laticínios', cnae: '1052000', desc: 'Fabricantes de laticínios e derivados' },
+  { label: '🍽️ Fábrica de Alimentos', cnae: '1099602', desc: 'Indústria alimentícia em geral' },
+  { label: '👕 Fábrica de Roupas', cnae: '1411802', desc: 'Confecções de vestuário sob encomenda' },
+  { label: '🧵 Confecção Vestuário', cnae: '1412601', desc: 'Vestuário íntimo e peças de vestuário' },
+  { label: '🛏️ Têxtil / Cama e Banho', cnae: '1322700', desc: 'Artefatos têxteis para uso doméstico' },
+  { label: '🏬 Varejo Vestuário', cnae: '4781400', desc: 'Lojas de roupas' },
+  { label: '🛏️ Cama, Mesa e Banho', cnae: '4783101', desc: 'Lojas de utilidades domésticas' },
+  // Serviços B2B
   { label: '💻 Software sob Encomenda', cnae: '6201501', desc: 'Fábricas de software e agências dev' },
   { label: '📱 Agências de Publicidade', cnae: '7311400', desc: 'Agências e produtoras de conteúdo' },
-  { label: '🎪 Organização de Eventos', cnae: '8230001', desc: 'Promotoras e produtoras de eventos' },
+  { label: '� Consultoria Empresarial', cnae: '7020400', desc: 'Consultorias de gestão e negócios' },
   { label: '📚 Treinamento Profissional', cnae: '8599604', desc: 'Escolas de treinamento corporativo' },
-  { label: '🏢 Consultoria Empresarial', cnae: '7020400', desc: 'Consultorias de gestão e negócios' },
+  { label: '� Organização de Eventos', cnae: '8230001', desc: 'Promotoras e produtoras de eventos' },
   { label: '🏥 Clínicas e Consultórios', cnae: '8630503', desc: 'Clínicas médicas e odontológicas' },
+  { label: '💪 Academias', cnae: '9313100', desc: 'Academias de ginástica e musculação' },
+  { label: '� Recreação & Lazer', cnae: '9329899', desc: 'Lan houses, arenas gamer e espaços de lazer' },
 ]
 
 const UFS = [
@@ -28,6 +55,7 @@ interface LeadRf {
   razao_social: string
   nome_fantasia: string
   cnae: string
+  segmento?: string
   municipio: string
   uf: string
   logradouro: string
@@ -305,7 +333,7 @@ const LeadDetailModal: React.FC<{
               <span className="text-xs bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-semibold">✅ Já no CRM</span>
             )}
             <span className="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full font-mono">
-              {SEGMENTOS.find(s => s.cnae === lead.cnae)?.label || lead.cnae}
+              {lead.segmento || SEGMENTOS.find(s => s.cnae === lead.cnae)?.label || lead.cnae}
             </span>
             <span className="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full">{lead.uf}</span>
           </div>
@@ -541,7 +569,7 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
           <div>
             <h1 className="text-xl font-bold text-gray-900">📇 Base de Leads — Receita Federal</h1>
             <p className="text-sm text-gray-500 mt-0.5">
-              235.519 empresas ativas do setor alimentício • Filtradas por CNAE
+              Empresas ativas do CNPJ por segmento B2B • Base Receita Federal filtrada por CNAE
             </p>
           </div>
           <div className="flex items-center gap-2">

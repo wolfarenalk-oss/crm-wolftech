@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#0a0e1a;color:#e6e9f0}
+.pg{width:210mm;min-height:297mm;padding:16mm 14mm;page-break-after:always;position:relative}
+h1{font-size:26px;font-weight:900;color:#fff}
+h1 .gold{color:#d4af37}
+.sub{font-size:12px;color:#8892a8;margin-top:4px}
+.deadline{display:inline-block;margin-top:12px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.5);color:#d4af37;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:800}
+.fase{margin-top:18px}
+.fase-t{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fase-t .num{background:#d4af37;color:#0a0e1a;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.fase-t h2{font-size:16px;font-weight:800;color:#fff}
+.fase-t .prazo{margin-left:auto;font-size:11px;color:#8892a8;border:1px solid #2a3350;padding:3px 10px;border-radius:99px}
+.tarefa{display:flex;gap:10px;align-items:flex-start;background:#121828;border:1px solid #1f2740;border-radius:10px;padding:9px 12px;margin-bottom:7px}
+.tarefa .chk{width:16px;height:16px;border:2px solid #d4af37;border-radius:4px;flex-shrink:0;margin-top:2px}
+.tarefa .t{font-size:12.5px;font-weight:700;color:#fff}
+.tarefa .d{font-size:11px;color:#8892a8;margin-top:2px;line-height:1.4}
+.tarefa .tag{margin-left:auto;font-size:10px;font-weight:800;color:#d4af37;border:1px solid rgba(212,175,55,.4);padding:2px 8px;border-radius:99px;white-space:nowrap;flex-shrink:0}
+.rotina{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rotina .dia{background:#121828;border:1px solid #1f2740;border-radius:10px;padding:10px 12px}
+.rotina .dia b{font-size:12px;color:#d4af37;display:block;margin-bottom:4px}
+.rotina .dia span{font-size:11px;color:#8892a8;line-height:1.4}
+.assets{background:#121828;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:12px 14px;margin-top:14px}
+.assets b{color:#d4af37;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.assets ul{margin:8px 0 0 16px}
+.assets li{font-size:11.5px;color:#c8cede;margin-bottom:3px}
+.hdr{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:11px;letter-spacing:4px;color:#d4af37;font-weight:800}
+</style></head><body>
+
+<div class="pg">
+  <div class="hdr"><div class="brand">WOLF TECH</div><div class="brand" style="color:#8892a8">DIRETORIA DE MARKETING</div></div>
+  <h1>Tarefas — <span class="gold">Marco Túlio</span></h1>
+  <div class="sub">Plano de lançamento das redes sociais Wolf Tech · 100% foco CRM/IA</div>
+  <div class="deadline">⏰ PRAZO FINAL: 06/11/2026</div>
+
+  <div class="fase">
+    <div class="fase-t"><div class="num">1</div><h2>Fundação — criar as redes</h2><div class="prazo">até 03/11</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Criar Instagram @wolftech (conta Business)</div><div class="d">Reservar mesmo @ no TikTok, YouTube e LinkedIn. Foto de perfil: logo Wolf (public/images/logo-dark-bg.jpg).</div></div><div class="tag">DIA 1</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Configurar bio + link</div><div class="d">Bio: "O CRM que vende por você — IA, SDR por voz, funis e automação. Várias empresas já são clientes." · Link: wolfcrmt.netlify.app</div></div><div class="tag">DIA 1</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Templates de post no Canva</div><div class="d">Padrão do Manual da Marca: fundo escuro, dourado #d4af37, fonte Inter. Criar: carrossel, quote, feature, comparativo.</div></div><div class="tag">DIA 2</div></div>
+  </div>
+
+  <div class="fase">
+    <div class="fase-t"><div class="num">2</div><h2>Conteúdo base — 9 posts antes de divulgar</h2><div class="prazo">até 06/11</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 1 — "O que é a Wolf Tech" (manifesto do ecossistema de vendas)</div><div class="d">Carrossel 6 cards: dor → solução → IA → SDR voz → academia → CTA</div></div><div class="tag">CARROSSEL</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 2 — "Lead esquecido é venda perdida"</div><div class="d">A dor do empresário: vendedor sem registro, proposta nunca enviada, funil invisível.</div></div><div class="tag">REELS</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 3 — SDR por voz (o momento uau)</div><div class="d">A IA que LIGA pro lead, conversa, qualifica e agenda 24h. Roteiro pronto no pacote.</div></div><div class="tag">REELS</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 4 — Academia de vendas</div><div class="d">Roleplay com IA: vendedor treina o "cliente difícil" antes de ligar de verdade.</div></div><div class="tag">REELS</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 5 — Agentes de IA por setor</div><div class="d">Agentes ilimitados com treinamento personalizado pra cada setor de vendas.</div></div><div class="tag">CARROSSEL</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 6 — Comparativo de mercado</div><div class="d">Salesforce ~R$600k/3anos, HubSpot ~R$300k/3anos — e nenhum tem o ecossistema completo.</div></div><div class="tag">CARROSSEL</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 7 — Comercial oficial (vídeo pronto)</div><div class="d">WolfTech-Comercial.mp4 (43s, 16:9) + versão VERTICAL pra Reels. Fixar no perfil.</div></div><div class="tag">VÍDEO</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 8 — "Como funciona o funil de vendas"</div><div class="d">Educativo: as 7 etapas + disciplina diária. Posiciona a Wolf como autoridade.</div></div><div class="tag">CARROSSEL</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Post 9 — Bastidores/dev</div><div class="d">O software sendo construído — humaniza a marca, prova que é produto real.</div></div><div class="tag">REELS</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Fixar os 3 melhores posts + abrir divulgação</div><div class="d">Só divulgar o perfil depois dos 9 posts publicados.</div></div><div class="tag">06/11</div></div>
+  </div>
+</div>
+
+<div class="pg">
+  <div class="hdr"><div class="brand">WOLF TECH</div><div class="brand" style="color:#8892a8">TAREFAS · MARCO TÚLIO</div></div>
+
+  <div class="fase">
+    <div class="fase-t"><div class="num">3</div><h2>Rotina semanal (a partir da semana 2)</h2><div class="prazo">recorrente</div></div>
+    <div class="rotina">
+      <div class="dia"><b>SEGUNDA</b><span>Carrossel: dor do empresário ou erro comum de vendas</span></div>
+      <div class="dia"><b>QUARTA</b><span>Reels: feature em ação (SDR voz, academia, automação)</span></div>
+      <div class="dia"><b>SEXTA</b><span>Post educativo ou comparativo de mercado</span></div>
+    </div>
+    <div class="tarefa" style="margin-top:8px"><div class="chk"></div><div><div class="t">Engajamento diário</div><div class="d">Responder TODOS os comments e DMs. Stories com bastidores/polls. CTA sempre pro link da bio.</div></div><div class="tag">DIÁRIO</div></div>
+  </div>
+
+  <div class="fase">
+    <div class="fase-t"><div class="num">4</div><h2>Crescimento (semana 3+)</h2><div class="prazo">a partir de 09/11</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">LinkedIn — posts como autoridade B2B</div><div class="d">Conteúdo técnico/fundador: onde está o comprador de ticket alto.</div></div><div class="tag">SEMANAL</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Meta Ads teste — R$300/mês</div><div class="d">Empresários BH+região, interesse gestão/vendas/CRM.</div></div><div class="tag">ADS</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Tracking de leads do Instagram</div><div class="d">Todo lead que vem do perfil → marca "instagram" no card do CRM (dogfooding).</div></div><div class="tag">MÉTRICA</div></div>
+    <div class="tarefa"><div class="chk"></div><div><div class="t">Relatório quinzenal</div><div class="d">Seguidores, alcance, engajamento, leads gerados.</div></div><div class="tag">15 EM 15</div></div>
+  </div>
+
+  <div class="assets">
+    <b>📦 Material pronto (entregue pelo time de produto)</b>
+    <ul>
+      <li><b>WolfTech-Comercial.mp4</b> — comercial 43s 16:9 com narração + legenda (wolf-crm/video/)</li>
+      <li><b>WolfTech-Comercial-VERTICAL.mp4</b> — versão 9:16 pra Reels/TikTok</li>
+      <li><b>WolfTech-Manual-da-Marca.pdf</b> — identidade visual completa</li>
+      <li><b>WolfCRM-Material-de-Estudo.pdf</b> — dores, features e comparativos pra pauta</li>
+      <li><b>3 roteiros de Reels prontos</b> — SDR voz, academia, comparativo</li>
+      <li><b>Vozes ElevenLabs BR</b> — configuradas pra narração dos próximos vídeos</li>
+    </ul>
+  </div>
+
+  <div class="assets" style="margin-top:10px">
+    <b>🎯 Meta do lançamento</b>
+    <ul>
+      <li>Perfil no ar com 9 posts até <b>06/11/2026</b></li>
+      <li>Comercial fixado + divulgação aberta</li>
+      <li>Rotina 3 posts/semana a partir da semana 2</li>
+    </ul>
+  </div>
+</div>
+
+</body></html>

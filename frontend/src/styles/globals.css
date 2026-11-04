@@ -230,3 +230,6 @@ input[type="number"] {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
+
+/* Esconde o badge "Powered by Netlify" */
+[id^="nl-"] { display: none !important; }

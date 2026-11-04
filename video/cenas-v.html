@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+.cena{width:1080px;height:1920px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#1a2235 0%,#0a0e1a 70%)}
+.cena::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 80%,rgba(212,175,55,.08),transparent 50%)}
+.brandmark{position:absolute !important;top:36px;right:44px;height:64px;opacity:.9;z-index:5}
+.brandwatermark{position:absolute !important;top:50%;left:50%;transform:translate(-50%,-50%);width:1000px;opacity:.07;z-index:0;filter:grayscale(30%)}
+.cena>*{position:relative;z-index:2}
+.wolflogo{width:340px;margin-bottom:30px;filter:drop-shadow(0 0 60px rgba(212,175,55,.35))}
+.logo{font-size:28px;letter-spacing:12px;color:#d4af37;font-weight:800;text-transform:uppercase;margin-bottom:40px}
+.wolficon{font-size:120px;margin-bottom:30px;filter:drop-shadow(0 0 40px rgba(212,175,55,.4))}
+h1{font-size:80px;font-weight:900;color:#fff;line-height:1.1;max-width:960px}
+h1 .gold{color:#d4af37}
+h2{font-size:54px;font-weight:800;color:#fff;max-width:940px;line-height:1.25}
+.sub{font-size:34px;color:#8892a8;margin-top:32px;max-width:1300px;line-height:1.4}
+.badge{display:inline-block;border:1px solid rgba(212,175,55,.5);color:#d4af37;padding:10px 28px;border-radius:99px;font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:36px}
+.grid{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap;justify-content:center}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px 36px;width:440px}
+.card .ic{font-size:52px;margin-bottom:16px}
+.card h3{font-size:28px;color:#fff;font-weight:800;margin-bottom:8px}
+.card p{font-size:20px;color:#8892a8}
+.preco{font-size:150px;font-weight:900;color:#d4af37;line-height:1}
+.precosub{font-size:40px;color:#fff;font-weight:800;margin-top:10px}
+.cmp{flex-direction:column;gap:24px;display:flex;gap:60px;margin-top:44px;align-items:center}
+.cmp .x{color:#ff5566;font-size:72px;font-weight:900}
+.cmp .ok{color:#4ade80;font-size:72px;font-weight:900}
+.cmp div{text-align:center}
+.cmp .lbl{font-size:22px;color:#8892a8;margin-top:8px}
+.cta{margin-top:50px;font-size:32px;color:#d4af37;font-weight:800;letter-spacing:2px}
+.bar{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.bar i{width:40px;height:5px;background:#2a3350;border-radius:3px;display:block}
+.bar i.on{background:#d4af37}
+</style></head><body>
+
+<div class="cena" id="c1"><img class="brandwatermark" src="logo.jpg"><img class="brandmark" src="logo.jpg">
+    <h1>WOLF <span class="gold">TECH</span></h1>
+  <p class="sub">O ecossistema de vendas que vende por você</p>
+  <div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="cena" id="c2"><img class="brandwatermark" src="logo.jpg"><img class="brandmark" src="logo.jpg">
+  <div class="badge">A dor</div>
+  <h2>Lead esquecido é <span style="color:#ff5566">venda perdida</span>.<br>Vendedor sem registro é <span style="color:#ff5566">dinheiro na mesa</span>.</h2>
+  <div class="bar"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="cena" id="c3"><img class="brandwatermark" src="logo.jpg"><img class="brandmark" src="logo.jpg">
+  <div class="badge">A solução</div>
+  <h2>O Wolf CRM resolve</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">📊</div><h3>Funil de verdade</h3><p>7 etapas, disciplina diária</p></div>
+    <div class="card"><div class="ic">⚙️</div><h3>Automações infinitas</h3><p>configuradas por você</p></div>
+    <div class="card"><div class="ic">🤖</div><h3>Agentes de IA</h3><p>treinados pra cada setor de vendas</p></div>
+  </div>
+  <div class="bar"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="cena" id="c4"><img class="brandwatermark" src="logo.jpg"><img class="brandmark" src="logo.jpg">
+  <div class="badge">SDR por voz</div>
+  <h2>A IA <span class="gold">liga</span> pro seu lead,<br>conversa, qualifica e agenda</h2>
+  <p class="sub">24 horas por dia · sem contratar ninguém · script perfeito toda vez</p>
+  <div class="bar"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="cena" id="c5"><img class="brandwatermark" src="logo.jpg"><img class="brandmark" src="logo.jpg">
+  <div class="badge">Academia de vendas</div>
+  <h2>Seu time treina em <span class="gold">roleplay com IA</span><br>antes de falar com o cliente de verdade</h2>
+  <div class="bar"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="cena" id="c6"><img class="brandwatermark" src="logo.jpg"><img class="brandmark" src="logo.jpg">
+  <div class="badge">A prova</div>
+  <h2>Nenhum CRM do mundo entrega<br>esse ecossistema completo</h2>
+  <div class="cmp">
+    <div><div class="x">✗</div><div class="lbl">Salesforce<br>~R$600 mil / 3 anos</div></div>
+    <div><div class="x">✗</div><div class="lbl">HubSpot<br>~R$300 mil / 3 anos</div></div>
+    <div><div class="ok">✓</div><div class="lbl" style="color:#fff;font-weight:800">Wolf Tech<br>ecossistema completo</div></div>
+  </div>
+  <div class="bar"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+</div>
+
+<div class="cena" id="c7"><img class="brandwatermark" src="logo.jpg"><img class="brandmark" src="logo.jpg">
+  <div class="badge">O investimento</div>
+  <div class="preco">R$ 90 mil</div>
+  <div class="precosub">pago uma única vez</div>
+  <p class="sub">sem mensalidade · sem token · sem surpresa</p>
+  <div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+</div>
+
+<div class="cena" id="c8"><img class="brandwatermark" src="logo.jpg"><img class="brandmark" src="logo.jpg">
+    <h1>WOLF <span class="gold">TECH</span></h1>
+  <p class="sub">Várias empresas já são clientes</p>
+  <div class="cta">LINK NA BIO ↗</div>
+  <div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+</div>
+
+</body></html>

@@ -1,0 +1,15 @@
+[0:v]scale=1920:1080,zoompan=z='min(zoom+0.0009,1.15)':d=1:s=1920x1080:fps=30,trim=duration=3.9,setpts=PTS-STARTPTS[v0];
+[1:v]scale=1920:1080,zoompan=z='min(zoom+0.0009,1.15)':d=1:s=1920x1080:fps=30,trim=duration=6.6,setpts=PTS-STARTPTS[v1];
+[2:v]scale=1920:1080,zoompan=z='min(zoom+0.0009,1.15)':d=1:s=1920x1080:fps=30,trim=duration=10.799999999999999,setpts=PTS-STARTPTS[v2];
+[3:v]scale=1920:1080,zoompan=z='min(zoom+0.0009,1.15)':d=1:s=1920x1080:fps=30,trim=duration=9.0,setpts=PTS-STARTPTS[v3];
+[4:v]scale=1920:1080,zoompan=z='min(zoom+0.0009,1.15)':d=1:s=1920x1080:fps=30,trim=duration=6.8,setpts=PTS-STARTPTS[v4];
+[5:v]scale=1920:1080,zoompan=z='min(zoom+0.0009,1.15)':d=1:s=1920x1080:fps=30,trim=duration=5.8,setpts=PTS-STARTPTS[v5];
+[6:v]scale=1920:1080,zoompan=z='min(zoom+0.0009,1.15)':d=1:s=1920x1080:fps=30,trim=duration=4.3999999999999995,setpts=PTS-STARTPTS[v6];
+[v0][v1]xfade=transition=fade:duration=0.6:offset=2.7[x0];
+[x0][v2]xfade=transition=fade:duration=0.6:offset=8.1[x1];
+[x1][v3]xfade=transition=fade:duration=0.6:offset=17.7[x2];
+[x2][v4]xfade=transition=fade:duration=0.6:offset=25.5[x3];
+[x3][v5]xfade=transition=fade:duration=0.6:offset=31.1[x4];
+[x4][v6]xfade=transition=fade:duration=0.6:offset=35.7[vx];
+[vx]drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':textfile=cap01.txt:fontsize=46:fontcolor=white:borderw=4:bordercolor=black@0.85:x=(w-text_w)/2:y=h-300:text_align=C:enable='between(t,0,2.9)'[w0];[w0]drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':textfile=cap02.txt:fontsize=46:fontcolor=white:borderw=4:bordercolor=black@0.85:x=(w-text_w)/2:y=h-300:text_align=C:enable='between(t,2.7,8.3)'[w1];[w1]drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':textfile=cap03.txt:fontsize=46:fontcolor=white:borderw=4:bordercolor=black@0.85:x=(w-text_w)/2:y=h-300:text_align=C:enable='between(t,8.1,17.9)'[w2];[w2]drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':textfile=cap04.txt:fontsize=46:fontcolor=white:borderw=4:bordercolor=black@0.85:x=(w-text_w)/2:y=h-300:text_align=C:enable='between(t,17.7,25.7)'[w3];[w3]drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':textfile=cap05.txt:fontsize=46:fontcolor=white:borderw=4:bordercolor=black@0.85:x=(w-text_w)/2:y=h-300:text_align=C:enable='between(t,25.5,31.3)'[w4];[w4]drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':textfile=cap06.txt:fontsize=46:fontcolor=white:borderw=4:bordercolor=black@0.85:x=(w-text_w)/2:y=h-300:text_align=C:enable='between(t,31.1,35.9)'[w5];[w5]drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':textfile=cap08.txt:fontsize=46:fontcolor=white:borderw=4:bordercolor=black@0.85:x=(w-text_w)/2:y=h-300:text_align=C:enable='between(t,35.7,39.1)'[w6;
+[7:a][8:a][9:a][10:a][11:a][12:a][13:a]concat=n=7:v=0:a=1[a]

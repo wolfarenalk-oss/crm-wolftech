@@ -1,11 +1,20 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import type { Cliente, Vendedor } from '../../types'
 import * as db from '../../lib/database'
-import { authFetch } from '../../lib/botApi'
+import { supabase } from '../../lib/supabase'
+import { MUNICIPIOS_MG } from '../../lib/municipios-mg'
 import { placesSearch, placesDetails, placesPhotoUrl, type PlacesSearchResult, type PlacesDetails } from '../../lib/placesApi'
 import { PlacesEnrich } from '../PlacesEnrich'
 
-const BOT_URL = import.meta.env.VITE_BOT_URL || 'http://localhost:3001'
+async function marcarImportados(cnpjs: string[]) {
+  for (let i = 0; i < cnpjs.length; i += 200) {
+    const { error } = await supabase
+      .from('leads_rf')
+      .update({ importado: true })
+      .in('cnpj', cnpjs.slice(i, i + 200))
+    if (error) throw error
+  }
+}
 
 const SEGMENTOS = [
   // Prioridade comercial Wolf — empresas com força de vendas
@@ -71,14 +80,6 @@ interface Props {
   clientes: Cliente[]
   setClientes: React.Dispatch<React.SetStateAction<Cliente[]>>
   showToast: (tipo: 'success' | 'error', texto: string) => void
-}
-
-async function apiFetch(path: string, opts?: RequestInit) {
-  const res = await authFetch(`${BOT_URL}${path}`, {
-    ...opts,
-    headers: { 'Content-Type': 'application/json', ...(opts?.headers || {}) },
-  })
-  return res.json()
 }
 
 // ── Excel export ────────────────────────────────────────────────────────────
@@ -284,11 +285,7 @@ const LeadDetailModal: React.FC<{
         diasInativo: 0,
         vendedorId: loggedUser?.id,
       } as Omit<Cliente, 'id'>)
-      await authFetch(`${import.meta.env.VITE_BOT_URL || 'http://localhost:3001'}/api/leads-rf/importar`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cnpjs: [lead.cnpj] }),
-      })
+      await marcarImportados([lead.cnpj])
       const novos = await db.fetchClientes()
       setClientes(novos)
       onImported(lead.cnpj)
@@ -456,28 +453,34 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
     if (!segmento && !uf && !q) return
     setLoading(true)
     try {
-      const params = new URLSearchParams({ page: String(p), limit: '50' })
-      if (segmento) params.set('cnae', segmento)
-      if (uf) params.set('uf', uf)
-      if (municipio) params.set('municipio', municipio)
-      if (q) params.set('q', q)
-      const data = await apiFetch(`/api/leads-rf/buscar?${params}`)
-      if (data.success) {
-        setLeads(data.leads || [])
-        setTotal(data.total || 0)
-        setTotalPages(data.totalPages || 1)
-        setPage(p)
-        setSelecionados(new Set())
+      const limit = 50
+      const offset = (p - 1) * limit
+      let query = supabase
+        .from('leads_rf')
+        .select('cnpj,cnpj_basico,razao_social,nome_fantasia,cnae,segmento,municipio,estado_sigla,logradouro,bairro,cep,telefone,email,importado', { count: 'exact' })
+      if (uf) query = query.eq('estado_sigla', uf)
+      if (segmento) {
+        const cnaes = segmento.split(',').map(s => s.trim()).filter(Boolean)
+        query = query.in('cnae', cnaes)
       }
+      if (municipio) query = query.ilike('municipio', `%${municipio}%`)
+      if (q) query = query.or(`razao_social.ilike.%${q}%,nome_fantasia.ilike.%${q}%`)
+      const { data, error, count } = await query
+        .order('razao_social', { ascending: true })
+        .range(offset, offset + limit - 1)
+      if (error) throw error
+      setLeads((data || []).map((r: any) => ({ ...r, uf: r.estado_sigla } as LeadRf)))
+      setTotal(count || 0)
+      setTotalPages(Math.max(1, Math.ceil((count || 0) / limit)))
+      setPage(p)
+      setSelecionados(new Set())
     } catch { showToast('error', 'Erro ao buscar leads') }
     finally { setLoading(false) }
   }, [segmento, uf, municipio, q])
 
   useEffect(() => {
     if (!uf) { setMunicipios([]); setMunicipio(''); return }
-    apiFetch(`/api/leads-rf/municipios?uf=${uf}`)
-      .then(d => { if (d.success) setMunicipios(d.municipios || []) })
-      .catch(() => {})
+    setMunicipios(uf === 'MG' ? MUNICIPIOS_MG : [])
   }, [uf])
 
   useEffect(() => {
@@ -539,10 +542,7 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
       }
 
       // Marca como importado na tabela leads_rf
-      await apiFetch('/api/leads-rf/importar', {
-        method: 'POST',
-        body: JSON.stringify({ cnpjs: cnpjsList }),
-      })
+      await marcarImportados(cnpjsList)
 
       // Atualiza estado local
       setLeads(prev => prev.map(l => cnpjsList.includes(l.cnpj) ? { ...l, importado: true } : l))

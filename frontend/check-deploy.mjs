@@ -1,0 +1,10 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch()
+const ctx = await b.newContext({ bypassCSP: true })
+const p = await ctx.newPage()
+await ctx.clearCookies()
+const resp = await p.goto('https://wolfcrmt.netlify.app/?nocache=' + Date.now(), { waitUntil: 'domcontentloaded' })
+console.log('status:', resp.status())
+const js = await p.evaluate(() => performance.getEntriesByType('resource').filter(r => r.name.includes('index-')).map(r => r.name))
+console.log('bundles:', js)
+await b.close()

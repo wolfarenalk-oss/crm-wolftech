@@ -941,11 +941,12 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
 
 // ─── COMPONENTE LIGAR (usa useConversation do ElevenLabs) ───────────
 const ELEVENLABS_AGENT_ID = import.meta.env.VITE_ELEVENLABS_AGENT_ID || ''
-const VOZ_MASCULINA = 'JbtmZKGqWs5YPYHzxSDV' // Lug — brasileiro conversacional
+const VOZ_MASCULINA = 'tgdUjOYNdMYKFLKpkiG6' // Victor — brasileiro conversacional, calmo
 const VOZ_FEMININA = 'P5sGFFRJfG9S2mevGUay' // Jhenyfer — brasileira natural
 // Voz natural distinta por persona — cada cliente soa como uma pessoa diferente
+// ATENÇÃO: vozes com "live moderation" são bloqueadas para agentes (queda instantânea)
 const VOZ_POR_PERFIL: Record<number, string> = {
-  1: 'JbtmZKGqWs5YPYHzxSDV', // João (direto, impaciente) → Lug — carismático, energético
+  1: '6PhbMr9YjdeOaTNz9y24', // João (direto, impaciente) → Davi Leão — natural, energético
   2: 'cCd5pjwRv69hyjEKrf0o', // Carlos (técnico, detalhista) → Renan Matheus — natural, acessível
   3: '1DXriIY2zhyCt1cj8onn', // Márcio (corporativo, frio) → Cirilo — firme, tom médio-grave
   4: 'P5sGFFRJfG9S2mevGUay', // Ana (sofisticada) → Jhenyfer — feminina natural

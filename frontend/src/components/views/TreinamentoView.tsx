@@ -1033,11 +1033,18 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
     }
 
     const contextoPerfil = perfilAtual
-      ? `Você é ${perfilAtual.nome} da ${perfilAtual.negocio}. Dor: ${perfilAtual.dor}. Estilo: ${perfilAtual.estilo}.`
-      : 'Você é um cliente genérico de indústria alimentícia.'
-    const contextoModulo = moduloAtual
-      ? `Módulo: ${moduloAtual.titulo} — ${moduloAtual.objetivo}`
-      : ''
+      ? `Você é ${perfilAtual.nome}, dono(a) da ${perfilAtual.negocio}. Dor do cliente: ${perfilAtual.dor}. Estilo de conversa: ${perfilAtual.estilo}.`
+      : 'Você é um cliente genérico, dono de uma pequena empresa.'
+
+    const promptRoleplay = [
+      'PAPEL: Você é o CLIENTE que está RECEBENDO uma ligação de VENDAS. Quem ligou é um vendedor da Wolf Tech tentando vender o Wolf CRM (sistema de vendas com IA).',
+      'VOCÊ NÃO É VENDEDOR. Nunca ofereça, apresente ou venda nada. Nunca explique o produto — quem explica é o vendedor.',
+      contextoPerfil,
+      moduloAtual ? `CONTEXTO DO TREINO: ${moduloAtual.titulo} — ${moduloAtual.objetivo}` : '',
+      'COMPORTAMENTO: Reaja como um cliente real ocupado. Faça objeções naturais do seu perfil (preço, falta de tempo, "já uso outro sistema", "vou pensar", "me manda no WhatsApp"). Responda perguntas do vendedor conforme seu perfil — não facilite nem impossibilite demais.',
+      'Se o vendedor for bem, vá se abrindo aos poucos. Se for mal, encurte a conversa.',
+      'Fale em português brasileiro coloquial, frases curtas como numa ligação de verdade. Nunca narre ações, nunca saia do personagem.',
+    ].filter(Boolean).join('\n\n')
 
     try {
       await conversation.startSession({
@@ -1045,7 +1052,7 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
         overrides: {
           agent: {
             prompt: {
-              prompt: `SESSÃO ATUAL:\nPERFIL: ${contextoPerfil}\n${contextoModulo}\n\nCOMECE: Atenda o telefone de forma natural como ${perfilAtual?.nome || 'o cliente'} faria.`
+              prompt: promptRoleplay
             },
             firstMessage: perfilAtual?.nome?.includes('João') ? 'Alô? Quem fala?'
               : perfilAtual?.nome?.includes('Carlos') ? 'Alô, pois não?'

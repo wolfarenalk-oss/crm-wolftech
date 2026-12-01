@@ -44,8 +44,13 @@ function agenteBase(over: Partial<AgenteIA> = {}): AgenteIA {
     aquecimento_inicio_em: null, aquecimento_incremento: 5,
     horario_inicio: '00:00', horario_fim: '23:59', dias_semana: [0,1,2,3,4,5,6],
     auto_responder: false, ativo: true,
-  pausado: false, whatsapp_session_key: 'agente_1',
-    ultimo_envio_em: null, ...over,
+    pausado: false, whatsapp_session_key: 'agente_1',
+    ultimo_envio_em: null,
+    autonomia: {}, canais_ordem: ['whatsapp'], whatsapp_primeiro_toque: false,
+    teto_por_canal: {}, regras_escalonamento: [],
+    ab_alocacao: 'off', modo_teste: false, numeros_permitidos: [],
+    limiar_similaridade: 0.6,
+    ...over,
   }
 }
 
@@ -57,6 +62,7 @@ function leadBase(over: Partial<AgenteLead> = {}): AgenteLead {
     segmento: 'comercio', municipio: 'Pouso Alegre', uf: 'MG',
     whatsapp_valido: true, score_fit: null, status: 'validado',
     proximo_toque_em: null, tentativas: 0, claimed_em: null, ultimo_evento_em: null,
+    email: null, email_valido: null, passo_atual: 0,
     ...over,
   }
 }
@@ -66,7 +72,7 @@ describe('canSend — ordem inviolável das verificações', () => {
 
   it('bloqueia por blacklist ANTES de checar qualquer outra coisa', async () => {
     tabelas.set('optouts_globais', [{ id: 1 }])
-    const r = await canSend(agenteBase(), leadBase(), { sessaoConectada: true })
+    const r = await canSend(agenteBase(), leadBase(), 'whatsapp', { sessaoConectada: true })
     expect(r.permitido).toBe(false)
     expect(r.motivo).toBe('blacklist_global')
     // prova: blacklist foi a PRIMEIRA consulta e nunca checou teto/contagem
@@ -75,14 +81,14 @@ describe('canSend — ordem inviolável das verificações', () => {
   })
 
   it('bloqueia lead com status opt_out', async () => {
-    const r = await canSend(agenteBase(), leadBase({ status: 'opt_out' }), { sessaoConectada: true })
+    const r = await canSend(agenteBase(), leadBase({ status: 'opt_out' }), 'whatsapp', { sessaoConectada: true })
     expect(r.permitido).toBe(false)
     expect(r.motivo).toBe('lead_opt_out')
   })
 
   it('bloqueia fora da janela de horário', async () => {
     const a = agenteBase({ horario_inicio: '00:00', horario_fim: '00:00' })
-    const r = await canSend(a, leadBase(), { sessaoConectada: true })
+    const r = await canSend(a, leadBase(), 'whatsapp', { sessaoConectada: true })
     expect(r.permitido).toBe(false)
     expect(r.motivo).toBe('fora_da_janela')
   })
@@ -91,34 +97,34 @@ describe('canSend — ordem inviolável das verificações', () => {
     const hoje = new Date().getDay()
     const outros = [0,1,2,3,4,5,6].filter(d => d !== hoje)
     const a = agenteBase({ dias_semana: outros })
-    const r = await canSend(a, leadBase(), { sessaoConectada: true })
+    const r = await canSend(a, leadBase(), 'whatsapp', { sessaoConectada: true })
     expect(r.permitido).toBe(false)
     expect(r.motivo).toBe('fora_da_janela')
   })
 
   it('bloqueia quando teto diário atingido', async () => {
     tabelas.set('agente_rascunhos', Array(20).fill({ id: 1 }))
-    const r = await canSend(agenteBase({ limite_diario: 20 }), leadBase(), { sessaoConectada: true })
+    const r = await canSend(agenteBase({ limite_diario: 20 }), leadBase(), 'whatsapp', { sessaoConectada: true })
     expect(r.permitido).toBe(false)
     expect(r.motivo).toBe('teto_diario')
   })
 
   it('bloqueia por intervalo mínimo desde último envio', async () => {
     const a = agenteBase({ ultimo_envio_em: new Date(Date.now() - 5000).toISOString() })
-    const r = await canSend(a, leadBase(), { sessaoConectada: true })
+    const r = await canSend(a, leadBase(), 'whatsapp', { sessaoConectada: true })
     expect(r.permitido).toBe(false)
     expect(r.motivo).toBe('intervalo_minimo')
   })
 
   it('bloqueia sessão desconectada', async () => {
-    const r = await canSend(agenteBase(), leadBase(), { sessaoConectada: false })
+    const r = await canSend(agenteBase(), leadBase(), 'whatsapp', { sessaoConectada: false })
     expect(r.permitido).toBe(false)
     expect(r.motivo).toBe('sessao_desconectada')
   })
 
   it('permite quando tudo ok', async () => {
     const a = agenteBase({ ultimo_envio_em: new Date(Date.now() - INTERVALO_MIN_MS - 1000).toISOString() })
-    const r = await canSend(a, leadBase(), { sessaoConectada: true })
+    const r = await canSend(a, leadBase(), 'whatsapp', { sessaoConectada: true })
     expect(r.permitido).toBe(true)
   })
 })

@@ -10,6 +10,9 @@ import { connectAgenteSession, disconnectAgenteSession, getAgenteStatus, getAgen
 import { startWorker, stopWorker } from '../agente/worker.js'
 import { enviarRascunho } from '../agente/send.js'
 import { criarRascunho } from '../agente/pipeline/index.js'
+import { compilarRegra } from '../agente/autonomia.js'
+import { validarConfigAgente } from '../agente/config.js'
+import { channel, CANAIS_VALIDOS } from '../agente/canais/index.js'
 import { formatBrazilianPhone } from '../whatsapp-multi.js'
 import { getVendedorByAuthId } from '../database.js'
 
@@ -34,7 +37,8 @@ motorIaRouter.get('/agentes', async (_req, res) => {
 motorIaRouter.post('/agentes', async (req: any, res) => {
   const b = req.body || {}
   if (!b.nome) return res.status(400).json({ success: false, error: 'nome é obrigatório' })
-  const { data, error } = await supabase.from('agentes_ia').insert({
+  // Defaults seguros: modo_teste LIGADO, revisar_tudo em tudo
+  const novo: any = {
     nome: b.nome,
     persona: b.persona || '',
     objetivo: b.objetivo || 'agendar_reuniao',
@@ -47,22 +51,85 @@ motorIaRouter.post('/agentes', async (req: any, res) => {
     auto_responder: !!b.auto_responder,
     ativo: false,
     aquecimento_inicio_em: new Date().toISOString(),
-  }).select().single()
+    modo_teste: true,
+    numeros_permitidos: b.numeros_permitidos || [],
+    whatsapp_primeiro_toque: false,
+    autonomia: b.autonomia || undefined,
+    canais_ordem: b.canais_ordem || undefined,
+    teto_por_canal: b.teto_por_canal || undefined,
+    limiar_similaridade: b.limiar_similaridade || undefined,
+  }
+  for (const k of Object.keys(novo)) if (novo[k] === undefined) delete novo[k]
+  const problemas = validarConfigAgente(novo)
+  const fatais = problemas.filter(p => p.includes('exige modo_teste'))
+  if (fatais.length) return res.status(400).json({ success: false, error: fatais.join('; ') })
+  const { data, error } = await supabase.from('agentes_ia').insert(novo).select().single()
   if (error) return res.status(400).json({ success: false, error: error.message })
   await supabase.from('agentes_ia').update({ whatsapp_session_key: `agente_${data.id}` }).eq('id', data.id)
+  // Registra canais do agente (whatsapp real, email/voz stubs offline)
+  await supabase.from('agente_canais').upsert(
+    CANAIS_VALIDOS.map(canal => ({ agente_id: data.id, canal, status: 'offline' })),
+    { onConflict: 'agente_id,canal' },
+  )
   res.json({ success: true, data })
 })
 
 motorIaRouter.put('/agentes/:id', async (req: any, res) => {
   const id = Number(req.params.id)
   const b = req.body || {}
-  const permitidos = ['nome', 'persona', 'objetivo', 'prompt_personalidade', 'segmentos_alvo', 'limite_diario', 'horario_inicio', 'horario_fim', 'dias_semana', 'auto_responder', 'ativo', 'pausado']
+  const permitidos = [
+    'nome', 'persona', 'objetivo', 'prompt_personalidade', 'segmentos_alvo',
+    'limite_diario', 'horario_inicio', 'horario_fim', 'dias_semana',
+    'auto_responder', 'ativo', 'pausado',
+    // Fase 2
+    'autonomia', 'canais_ordem', 'whatsapp_primeiro_toque', 'teto_por_canal',
+    'regras_escalonamento', 'ab_alocacao', 'modo_teste', 'numeros_permitidos',
+    'limiar_similaridade',
+  ]
   const upd: any = { updated_at: new Date().toISOString() }
   for (const k of permitidos) if (k in b) upd[k] = b[k]
+
+  // Validação de invariantes: merge com config atual antes de validar
+  const { data: atual } = await supabase.from('agentes_ia').select('modo_teste, whatsapp_primeiro_toque, numeros_permitidos, limiar_similaridade').eq('id', id).single()
+  const merged = { ...(atual || {}), ...upd }
+  const problemas = validarConfigAgente(merged)
+  const fatais = problemas.filter(p => p.includes('exige modo_teste'))
+  if (fatais.length) return res.status(400).json({ success: false, error: fatais.join('; ') })
+
   const { data, error } = await supabase.from('agentes_ia').update(upd).eq('id', id).select().single()
   if (error) return res.status(400).json({ success: false, error: error.message })
   if ('ativo' in b) b.ativo ? startWorker(id) : stopWorker(id)
   res.json({ success: true, data })
+})
+
+// ── Estado dos canais do agente (barra de segurança) ─────────
+motorIaRouter.get('/agentes/:id/canais', async (req: any, res) => {
+  const id = Number(req.params.id)
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date())
+  const [{ data: canais }, { data: enviados }] = await Promise.all([
+    supabase.from('agente_canais').select('*').eq('agente_id', id),
+    supabase.from('agente_rascunhos').select('canal').eq('agente_id', id).eq('status', 'enviado').gte('enviado_em', `${hoje}T00:00:00`),
+  ])
+  const por_canal = CANAIS_VALIDOS.map(canal => {
+    const row = (canais || []).find((c: any) => c.canal === canal)
+    const ch = channel(canal)
+    return {
+      canal,
+      implementado: ch?.implementado === true,
+      status: canal === 'whatsapp' ? (getAgenteStatus(id).conectado ? 'online' : 'offline') : (row?.status || 'offline'),
+      saudavel: row?.saudavel ?? true,
+      enviados_hoje: (enviados || []).filter((e: any) => e.canal === canal).length,
+    }
+  })
+  res.json({ success: true, data: por_canal })
+})
+
+// ── Regras de escalonamento: compilar texto → condição ───────
+// A UI mostra "isto significa: ..." e o gerente confirma antes de ativar.
+motorIaRouter.post('/regras/compilar', async (req: any, res) => {
+  const texto = String(req.body?.texto || '')
+  const cond = compilarRegra(texto)
+  res.json({ success: true, compilou: cond !== null, condicao: cond })
 })
 
 // ── Sessão WhatsApp do agente ────────────────────────────────
@@ -142,12 +209,48 @@ motorIaRouter.get('/rascunhos', async (req: any, res) => {
 motorIaRouter.post('/rascunhos/:id/aprovar', async (req: any, res) => {
   const id = Number(req.params.id)
   const { mensagem_editada } = req.body || {}
+  const { data: rasc } = await supabase.from('agente_rascunhos').select('status, mensagem, canal').eq('id', id).single()
+  if (!rasc) return res.status(404).json({ success: false, error: 'Rascunho não encontrado' })
+  // AJUSTE 2: rascunho de canal stub NUNCA é aprovável
+  if (rasc.status === 'canal_indisponivel' || !channel(rasc.canal || 'whatsapp')?.implementado) {
+    return res.status(400).json({ success: false, error: `Canal ${rasc.canal} não implementado — rascunho não é aprovável` })
+  }
   const status = mensagem_editada ? 'editado' : 'aprovado'
   const upd: any = { status, aprovado_em: new Date().toISOString(), editado_por: await vendedorIdDoReq(req) }
-  if (mensagem_editada) upd.mensagem_editada = mensagem_editada
+  if (mensagem_editada) {
+    upd.mensagem_editada = mensagem_editada
+    // DIFF original vs editado — alimenta melhoria do agente (spec UX 4)
+    upd.diff_edicao = { original: rasc.mensagem, editado: mensagem_editada }
+  }
   await supabase.from('agente_rascunhos').update(upd).eq('id', id)
   const r = await enviarRascunho(id)
   res.json({ success: r.ok, erro: r.erro, canSend: r.canSend })
+})
+
+// Aprovação em lote: só rascunhos 'pendente' de canais implementados
+// que passaram no validador (criarRascunho só persiste aprovados).
+// Nunca escalonamentos (esses são leads, não rascunhos).
+motorIaRouter.post('/rascunhos/aprovar-lote', async (req: any, res) => {
+  const ids: number[] = (req.body?.ids || []).map(Number).filter(Number.isFinite).slice(0, 100)
+  if (!ids.length) return res.status(400).json({ success: false, error: 'ids vazio' })
+  const { data: rascunhos } = await supabase.from('agente_rascunhos')
+    .select('id, status, canal').in('id', ids)
+  const aprovaveis = (rascunhos || []).filter(r =>
+    r.status === 'pendente' && channel(r.canal || 'whatsapp')?.implementado)
+  const resultados: { id: number; ok: boolean; erro?: string }[] = []
+  for (const r of aprovaveis) {
+    await supabase.from('agente_rascunhos')
+      .update({ status: 'aprovado', aprovado_em: new Date().toISOString(), editado_por: await vendedorIdDoReq(req) })
+      .eq('id', r.id)
+    const env = await enviarRascunho(r.id)
+    resultados.push({ id: r.id, ok: env.ok, erro: env.erro })
+  }
+  res.json({
+    success: true,
+    aprovados: resultados.filter(r => r.ok).length,
+    pulados: ids.length - aprovaveis.length,
+    resultados,
+  })
 })
 
 motorIaRouter.post('/rascunhos/:id/rejeitar', async (req: any, res) => {
@@ -228,4 +331,62 @@ motorIaRouter.get('/leads/:leadId/decisao', async (req: any, res) => {
     success: true,
     data: { lead, eventos: eventos || [], rascunhoPendente: rascunho, tokens_total: tokens, ultima_intencao: ultimaClass?.payload || null },
   })
+})
+
+// ── Simulador (spec Fase 2): gera N aberturas SEM persistir
+//    nem enviar — mostra similaridade entre elas + custo ──────
+motorIaRouter.post('/simulador/aberturas', async (req: any, res) => {
+  const agenteId = Number(req.body?.agente_id)
+  const leadIds: number[] = (req.body?.lead_ids || []).map(Number).filter(Number.isFinite).slice(0, 10)
+  if (!agenteId || leadIds.length === 0) {
+    return res.status(400).json({ success: false, error: 'agente_id e lead_ids (máx 10) são obrigatórios' })
+  }
+  const [{ data: agente }, { data: leads }] = await Promise.all([
+    supabase.from('agentes_ia').select('*').eq('id', agenteId).single(),
+    supabase.from('agente_leads').select('*').in('id', leadIds),
+  ])
+  if (!agente) return res.status(404).json({ success: false, error: 'Agente não encontrado' })
+
+  const { jaccard } = await import('../agente/variacao.js')
+  const resultados: any[] = []
+  for (const lead of leads || []) {
+    const r = await criarRascunho({ agente, lead, tipo: 'abertura', simular: true })
+    resultados.push({
+      lead_id: lead.id,
+      lead_nome: lead.razao_social || lead.nome_fantasia || lead.telefone_normalizado,
+      ok: r.ok, erro: r.erro,
+      mensagem: r.mensagem || null,
+      variacao: r.variacao || null,
+      tokens: r.tokens || 0,
+    })
+  }
+  // Matriz de similaridade entre as aberturas geradas
+  const msgs = resultados.filter(r => r.mensagem).map(r => ({ lead_id: r.lead_id, mensagem: r.mensagem }))
+  const pares: any[] = []
+  for (let i = 0; i < msgs.length; i++) {
+    for (let j = i + 1; j < msgs.length; j++) {
+      pares.push({ a: msgs[i].lead_id, b: msgs[j].lead_id, similaridade: Number(jaccard(msgs[i].mensagem, msgs[j].mensagem).toFixed(3)) })
+    }
+  }
+  const simMax = pares.length ? Math.max(...pares.map(p => p.similaridade)) : 0
+  res.json({
+    success: true,
+    data: {
+      resultados, pares,
+      similaridade_max: simMax,
+      limiar: agente.limiar_similaridade ?? 0.6,
+      abaixo_do_limiar: simMax <= (agente.limiar_similaridade ?? 0.6),
+      tokens_total: resultados.reduce((a, r) => a + (r.tokens || 0), 0),
+    },
+  })
+})
+
+// ── Conformidade (mínima, somente leitura) — opt-outs com
+//    gatilho, data e canal de origem ─────────────────────────
+motorIaRouter.get('/conformidade/optouts', async (req: any, res) => {
+  const { data, error } = await supabase.from('optouts_globais')
+    .select('id, telefone_normalizado, cnpj_basico, email, canal, origem, mensagem_gatilho, agente_id, created_at')
+    .order('created_at', { ascending: false }).limit(500)
+  if (error) return res.status(400).json({ success: false, error: error.message })
+  res.json({ success: true, data })
 })

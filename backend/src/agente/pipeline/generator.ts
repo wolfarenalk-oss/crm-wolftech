@@ -7,7 +7,8 @@
 
 import { callGeminiJson } from '../../gemini.js'
 import { logEvento } from '../eventos.js'
-import type { AgenteIA, AgenteLead, Intencao } from '../types.js'
+import { instrucaoVariacao } from '../variacao.js'
+import type { AgenteIA, AgenteLead, Intencao, VariacaoEscolhida } from '../types.js'
 
 // Carrega base aprovada filtrada por segmento (regra 4)
 let ultimosItensBase: string[] = []
@@ -61,10 +62,16 @@ export async function gerarMensagem(opts: {
   tipo: 'abertura' | 'resposta' | 'followup'
   historico?: string
   intencao?: Intencao
+  variacao?: VariacaoEscolhida
+  naoRepita?: string[]          // últimas aberturas do agente (anti-repetição)
 }): Promise<{ mensagem: string | null; tokensIn: number; tokensOut: number }> {
   const base = await baseAprovada(opts.lead.segmento)
+  const varInstr = opts.variacao ? `\nINSTRUÇÃO DE VARIAÇÃO (obrigatória): ${instrucaoVariacao(opts.variacao)}` : ''
+  const naoRepita = opts.naoRepita?.length
+    ? `\nNÃO REPITA — aberturas já usadas recentemente (a sua precisa ser visivelmente diferente de todas):\n${opts.naoRepita.map(m => `- "${m}"`).join('\n')}`
+    : ''
   const contexto = opts.tipo === 'abertura'
-    ? `Escreva a mensagem de ABERTURA (primeiro contato). Identifique-se como assistente virtual da Wolf Tech.\nDados do lead:\n${dadosLeadPermitidos(opts.lead)}`
+    ? `Escreva a mensagem de ABERTURA (primeiro contato). Identifique-se como assistente virtual da Wolf Tech.${varInstr}${naoRepita}\nDados do lead:\n${dadosLeadPermitidos(opts.lead)}`
     : `O lead respondeu (intenção detectada: ${opts.intencao || 'neutro'}). Escreva a resposta.\nDados do lead:\n${dadosLeadPermitidos(opts.lead)}\n\nHistórico:\n${opts.historico || '(sem histórico)'}`
 
   const { json, raw, tokensIn, tokensOut } = await callGeminiJson({

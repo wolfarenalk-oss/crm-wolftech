@@ -3,6 +3,28 @@
 // ============================================================
 
 export type AgenteObjetivo = 'agendar_reuniao' | 'qualificar' | 'enriquecer_base'
+export type CanalNome = 'whatsapp' | 'email' | 'voz'
+export type AutonomiaNivel = 'revisar_tudo' | 'responder_sozinho' | 'autonomo_com_regras'
+export type AcaoTipo = 'abertura' | 'resposta' | 'followup'
+
+// Dial por canal × tipo de ação (AJUSTE 5)
+export type AutonomiaMap = Partial<Record<CanalNome, Partial<Record<AcaoTipo, AutonomiaNivel>>>>
+
+// Regra de escalonamento compilada (texto → condição testável)
+export interface RegraEscalonamento {
+  id: string
+  texto: string                     // linguagem natural, escrita pelo gerente
+  condicao: CondicaoCompilada | null // null = não compilou → falha fechada
+  confirmada: boolean               // gerente confirmou "isto significa..."
+  fixa?: boolean                    // regras fixas não removíveis
+}
+
+export interface CondicaoCompilada {
+  campo: 'intencao' | 'confianca' | 'canal' | 'tentativas' | 'interagiu'
+  op: 'eq' | 'neq' | 'in' | 'lt' | 'lte' | 'gte' | 'eq_bool'
+  valor: any
+  descricao: string                 // "isto significa: intenção = pediu_preco"
+}
 
 export interface AgenteIA {
   id: number
@@ -22,6 +44,16 @@ export interface AgenteIA {
   pausado: boolean
   whatsapp_session_key: string | null
   ultimo_envio_em: string | null
+  // ── Fase 2 ──
+  autonomia: AutonomiaMap
+  canais_ordem: CanalNome[]
+  whatsapp_primeiro_toque: boolean
+  teto_por_canal: Partial<Record<CanalNome, number>>
+  regras_escalonamento: RegraEscalonamento[]
+  ab_alocacao: 'off' | 'epsilon_greedy'
+  modo_teste: boolean
+  numeros_permitidos: string[]
+  limiar_similaridade: number
 }
 
 export type AgenteLeadStatus =
@@ -47,10 +79,23 @@ export interface AgenteLead {
   tentativas: number
   claimed_em: string | null
   ultimo_evento_em: string | null
+  // ── Fase 2 ──
+  email: string | null
+  email_valido: boolean | null
+  passo_atual: number
 }
 
 export type RascunhoTipo = 'abertura' | 'resposta' | 'followup'
-export type RascunhoStatus = 'pendente' | 'aprovado' | 'editado' | 'rejeitado' | 'enviado'
+export type RascunhoStatus =
+  | 'pendente' | 'aprovado' | 'editado' | 'rejeitado' | 'enviado'
+  | 'canal_indisponivel'          // stub de canal: nunca aprovável (AJUSTE 2)
+
+export interface VariacaoEscolhida {
+  angulo: string
+  estilo: string
+  tamanho: string
+  convite: string
+}
 
 export interface AgenteRascunho {
   id: number
@@ -67,6 +112,11 @@ export interface AgenteRascunho {
   created_at: string
   aprovado_em: string | null
   enviado_em: string | null
+  // ── Fase 2 ──
+  canal: CanalNome
+  angulo: string | null
+  variacao: VariacaoEscolhida | null
+  diff_edicao: { original: string; editado: string } | null
 }
 
 export type Intencao =

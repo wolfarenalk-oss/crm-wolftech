@@ -38,11 +38,29 @@ export function verificarFatos(mensagem: string, base: string): string[] {
   return [...new Set(problemas)]
 }
 
+// Transparência (REGRA 3 + AJUSTE 4): toda ABERTURA, em qualquer
+// canal, precisa identificar o remetente como assistente virtual —
+// verificado na SAÍDA gerada, não só no system prompt.
+const PADROES_TRANSPARENCIA: RegExp[] = [
+  /\bassistente\s+(virtual|de\s+ia|digital|automatizad[oa])\b/i,
+  /\b(ia|intelig[eê]ncia\s+artificial)\s+(da|do|de)\b/i,
+  /\bsou\s+(um[ao]?\s+)?(ia|rob[oô]|bot|assistente)\b/i,
+  /\brob[oô]\s+(da|do|de)\b/i,
+  /\bbot\s+(da|do|de)\b/i,
+  /\b(mensagem|contato|disparo)\s+automatizad[oa]\b/i,
+  /\bassistente\s+da\s+wolf\b/i,
+]
+
+export function verificarTransparencia(mensagem: string): boolean {
+  return PADROES_TRANSPARENCIA.some(re => re.test(mensagem))
+}
+
 export async function validarMensagem(opts: {
   agenteId: number
   leadId: number
   mensagem: string
   base: string
+  tipo?: string                       // 'abertura' exige transparência
 }): Promise<{ aprovado: boolean; problemas: string[]; avaliacao: any }> {
   const fatosRuins = verificarFatos(opts.mensagem, opts.base)
   if (fatosRuins.length > 0) {
@@ -51,6 +69,15 @@ export async function validarMensagem(opts: {
       tipo: 'validacao', payload: { aprovado: false, camada: 'deterministica', problemas: fatosRuins },
     })
     return { aprovado: false, problemas: fatosRuins, avaliacao: { camada: 'deterministica', problemas: fatosRuins } }
+  }
+  // Abertura SEM identificação de assistente virtual → barrada (determinístico)
+  if (opts.tipo === 'abertura' && !verificarTransparencia(opts.mensagem)) {
+    const problemas = ['sem_identificacao_assistente_virtual']
+    await logEvento({
+      agente_id: opts.agenteId, agente_lead_id: opts.leadId,
+      tipo: 'validacao', payload: { aprovado: false, camada: 'transparencia', problemas },
+    })
+    return { aprovado: false, problemas, avaliacao: { camada: 'transparencia', problemas } }
   }
   try {
     const { json, tokensIn, tokensOut } = await callGeminiJson({

@@ -60,7 +60,12 @@ function agenteBase(over: Partial<AgenteIA> = {}): AgenteIA {
     aquecimento_inicio_em: null, aquecimento_incremento: 5,
     horario_inicio: '00:00', horario_fim: '23:59', dias_semana: [0,1,2,3,4,5,6],
     auto_responder: false, ativo: true, pausado: false,
-    whatsapp_session_key: 'agente_1', ultimo_envio_em: null, ...over,
+    whatsapp_session_key: 'agente_1', ultimo_envio_em: null,
+    autonomia: {}, canais_ordem: ['whatsapp'], whatsapp_primeiro_toque: false,
+    teto_por_canal: { whatsapp: 20 }, regras_escalonamento: [],
+    ab_alocacao: 'off', modo_teste: false, numeros_permitidos: [],
+    limiar_similaridade: 0.6,
+    ...over,
   } as AgenteIA
 }
 
@@ -72,6 +77,7 @@ function leadBase(over: Partial<AgenteLead> = {}): AgenteLead {
     segmento: 'comercio', municipio: 'Pouso Alegre', uf: 'MG',
     whatsapp_valido: true, score_fit: null, status: 'validado',
     proximo_toque_em: null, tentativas: 0, claimed_em: null, ultimo_evento_em: null,
+    email: null, email_valido: null, passo_atual: 0,
     ...over,
   } as AgenteLead
 }
@@ -137,7 +143,7 @@ describe('idempotência — restart não duplica', () => {
     expect(r.ok).toBe(true)
     const u = upsertCalls.find(c => c.table === 'agente_rascunhos')
     expect(u).toBeTruthy()
-    expect(u.opts.onConflict).toBe('agente_id,agente_lead_id,tipo,passo')
+    expect(u.opts.onConflict).toBe('agente_id,agente_lead_id,tipo,passo,canal')
   })
 })
 

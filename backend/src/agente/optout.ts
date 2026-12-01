@@ -70,6 +70,8 @@ export function detectarOptOut(textoBruto: string): { optOut: boolean; gatilho: 
 export async function registrarOptOutGlobal(opts: {
   telefone: string
   cnpj_basico?: string | null
+  email?: string | null
+  canal?: string
   origem?: string
   mensagem_gatilho?: string | null
   agente_id?: number | null
@@ -78,21 +80,31 @@ export async function registrarOptOutGlobal(opts: {
   await supabase.from('optouts_globais').upsert({
     telefone_normalizado: opts.telefone,
     cnpj_basico: opts.cnpj_basico || null,
+    email: opts.email || null,
+    canal: opts.canal || 'whatsapp',
     origem: opts.origem || 'lead',
     mensagem_gatilho: opts.mensagem_gatilho || null,
     agente_id: opts.agente_id || null,
   }, { onConflict: 'telefone_normalizado' })
 }
 
-// ── Consulta blacklist global (por telefone OU cnpj_basico) ──
-export async function estaNaBlacklist(telefone: string, cnpj_basico?: string | null): Promise<boolean> {
+// ── Consulta blacklist global — CRUZA CANAIS: por telefone,
+//    cnpj_basico OU e-mail (REGRA 2). ─────────────────────────
+export async function estaNaBlacklist(
+  telefone: string,
+  cnpj_basico?: string | null,
+  email?: string | null,
+): Promise<boolean> {
   const { supabase } = await import('../supabase.js')
-  let q = supabase.from('optouts_globais').select('id').eq('telefone_normalizado', telefone).limit(1)
-  const r1 = await q
+  const r1 = await supabase.from('optouts_globais').select('id').eq('telefone_normalizado', telefone).limit(1)
   if (r1.data && r1.data.length > 0) return true
   if (cnpj_basico) {
     const r2 = await supabase.from('optouts_globais').select('id').eq('cnpj_basico', cnpj_basico).limit(1)
     if (r2.data && r2.data.length > 0) return true
+  }
+  if (email) {
+    const r3 = await supabase.from('optouts_globais').select('id').eq('email', email.toLowerCase().trim()).limit(1)
+    if (r3.data && r3.data.length > 0) return true
   }
   return false
 }

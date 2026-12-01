@@ -23,6 +23,7 @@ import {
   Cog6ToothIcon,
   CogIcon,
   ChatBubbleLeftIcon,
+  CpuChipIcon,
 } from '@heroicons/react/24/outline'
 import type { ViewType, Vendedor } from '../types'
 
@@ -38,7 +39,7 @@ interface SidebarProps {
 }
 
 const viewsPermitidas: Record<Vendedor['cargo'], ViewType[]> = {
-  gerente: ['dashboard', 'aprovacao', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'trafico', 'templates', 'treinamento', 'produtos', 'pedidos', 'assinaturas', 'implantacoes', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac'],
+  gerente: ['dashboard', 'aprovacao', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'trafico', 'templates', 'treinamento', 'produtos', 'pedidos', 'assinaturas', 'implantacoes', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac', 'motor-ia'],
   vendedor: ['dashboard', 'ia', 'funil', 'clientes', 'tarefas', 'missao', 'mapa', 'templates', 'treinamento', 'protocolos'],
   sdr: ['ia', 'funil', 'clientes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'templates', 'treinamento', 'pedidos', 'protocolos'],
 }
@@ -56,6 +57,7 @@ const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
   { id: 'implantacoes', icon: RocketLaunchIcon, label: 'Implantações' },
   { id: 'tarefas', icon: ChartBarIcon, label: 'Tarefas' },
   { id: 'missao', icon: FlagIcon, label: 'Missões' },
+  { id: 'motor-ia', icon: CpuChipIcon, label: 'Motor de IA' },
   { id: 'mapa', icon: MapIcon, label: 'Mapa' },
   { id: 'configuracao-tarefas', icon: Cog6ToothIcon, label: 'Automação Tarefas' },
   { id: 'configuracao-mensagens', icon: ChatBubbleLeftIcon, label: 'Mensagens Auto' },

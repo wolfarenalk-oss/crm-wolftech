@@ -10,7 +10,8 @@ import {
   IntegracoesView, VendedoresView, RelatoriosView, TemplatesView, ProtocolosView, SacView, TabelaPrecosView,
   ProdutosView, PedidosView, AssistenteIAView, IAContextoView, CriarAutomacaoView, OmieView, TrafegoPagoView, BaseLeadsView, LicitacoesView, TreinamentoView,
   ConfiguracaoTarefasView, ConfiguracaoMensagensView,
-  MissaoView
+  MissaoView,
+  MotorIAView
 } from './views'
 import * as db from '../lib/database'
 import { logger } from '../utils/logger'
@@ -767,6 +768,8 @@ export default function AppRouter({
       return <CriarAutomacaoView loggedUser={loggedUser} />
     case 'missao':
       return <MissaoView clientes={clientes} vendedores={vendedores} loggedUser={loggedUser} showToast={showToast} />
+    case 'motor-ia':
+      return <MotorIAView loggedUser={loggedUser} showToast={showToast} />
     default:
       return <DashboardView clientes={clientes} metrics={dashboardMetrics} vendedores={vendedores} atividades={atividades} interacoes={interacoes} produtos={produtos} tarefas={tarefas} pedidos={pedidos} loggedUser={loggedUser} />
   }

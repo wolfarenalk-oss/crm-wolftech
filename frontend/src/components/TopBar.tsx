@@ -13,6 +13,7 @@ const viewTitles: Record<ViewType, string> = {
   prospeccao: 'Prospecção',
   tarefas: 'Tarefas',
   missao: 'Missões',
+  'motor-ia': 'Motor de IA',
   social: 'Busca Social',
   integracoes: 'Integrações',
   equipe: 'Equipe',

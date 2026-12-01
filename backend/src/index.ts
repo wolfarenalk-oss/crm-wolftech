@@ -33,6 +33,7 @@ import twilioVoiceAiRouter from './routes/twilio-voice-ai.js'
 import ttsRouter from './routes/tts.js'
 import ttsOptimizedRouter from './routes/tts-optimized.js'
 import geminiStreamRouter from './routes/gemini-stream.js'
+import { motorIaRouter } from './routes/motor-ia.js'
 import ttsWebSocketRouter from './routes/tts-websocket.js'
 import { onPedidoAprovado, criarPedidoOmie, consultarPedidoOmie, cancelarPedidoOmie } from './omie/pedidos.js'
 import { generateBackupDump, runDailyBackup, backupFileName } from './backup.js'
@@ -1327,6 +1328,9 @@ app.use('/api/tts-optimized', requireAuth, ttsOptimizedRouter)
 // Streaming de respostas para reduzir delay ainda mais
 app.use('/api/gemini-stream', requireAuth, geminiStreamRouter)
 
+// Motor de IA (AI SDR) — todas as rotas gerente-only
+app.use('/api/motor-ia', motorIaRouter)
+
 // ─── TTS WebSocket (Fase 2) ───
 // Streaming de áudio via WebSocket para delay mínimo
 app.use('/api/tts-websocket', requireAuth, ttsWebSocketRouter)
@@ -1983,6 +1987,19 @@ async function start() {
       if (r.restored.length > 0) log.info({ restored: r.restored }, '✅ Sessões WhatsApp de vendedores restauradas no boot')
     })
     .catch(err => log.warn({ err }, 'Erro ao restaurar sessões de vendedor no boot'))
+
+  // Motor de IA: registrar callbacks do pipeline e restaurar sessões de agentes ativos
+  import('./agente/worker.js').then(async (w) => {
+    const { setDraftGenerator } = w
+    const { setReplyHandler } = await import('./agente/inbound.js')
+    const { draftGeneratorCallback, replyHandlerCallback } = await import('./agente/pipeline/index.js')
+    const { restoreAgenteSessions } = await import('./agente/sessions.js')
+    setDraftGenerator(draftGeneratorCallback)
+    setReplyHandler(replyHandlerCallback)
+    const ids = await restoreAgenteSessions()
+    for (const id of ids) w.startWorker(id)
+    if (ids.length > 0) log.info({ ids }, '✅ Sessões de agentes IA restauradas no boot')
+  }).catch(err => log.warn({ err }, 'Erro ao iniciar Motor de IA'))
 
   // Restaurar sessão WhatsApp SAC (número dedicado à pesquisa de satisfação)
   import('./whatsapp-sac.js').then(({ restoreSacSession }) => restoreSacSession())

@@ -1082,6 +1082,13 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
   const [novaRegra, setNovaRegra] = useState('')
   const [compilando, setCompilando] = useState(false)
   const [evidencia, setEvidencia] = useState<any>(null)
+  const [sugestaoPersona, setSugestaoPersona] = useState<any>(null)
+  const [sugerindo, setSugerindo] = useState(false)
+  const [segmentos, setSegmentos] = useState<{ segmento: string; n: number }[]>([])
+  const [numerosCrm, setNumerosCrm] = useState<any[]>([])
+  const [verSeletorNum, setVerSeletorNum] = useState(false)
+  const [validacaoNums, setValidacaoNums] = useState<any[]>([])
+  const [novoNumero, setNovoNumero] = useState('')
 
   useEffect(() => {
     // Evidência para o dial (spec UX 5): % aprovados sem edição em 7d
@@ -1090,7 +1097,38 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
       const aprovados = evs.filter((e: any) => e.tipo === 'envio_ok').length
       setEvidencia({ envios7d: aprovados })
     })
+    api('/segmentos').then(r => { if (r.success) setSegmentos(r.data || []) })
+    api('/numeros-crm').then(r => { if (r.success) setNumerosCrm(r.data || []) })
   }, [agente.id])
+
+  // Valida números permitidos sempre que mudam (formato + conflito com leads)
+  useEffect(() => {
+    const nums = draft.numeros_permitidos || []
+    if (!nums.length) { setValidacaoNums([]); return }
+    const t = setTimeout(async () => {
+      const r = await api('/validar-numeros', { method: 'POST', body: JSON.stringify({ numeros: nums }) })
+      if (r.success) setValidacaoNums(r.data || [])
+    }, 400)
+    return () => clearTimeout(t)
+  }, [JSON.stringify(draft.numeros_permitidos)])
+
+  const sugerirPersona = async () => {
+    setSugerindo(true)
+    const r = await api('/persona/sugerir', {
+      method: 'POST',
+      body: JSON.stringify({ prompt_atual: draft.prompt_personalidade, objetivo: draft.objetivo, nome: draft.nome }),
+    })
+    setSugerindo(false)
+    if (r.success && r.sugestao) setSugestaoPersona({ sugestao: r.sugestao, mudancas: r.mudancas })
+    else showToast?.('error', r.error || 'IA não retornou sugestão')
+  }
+
+  const addNumero = (num: string) => {
+    const nums = draft.numeros_permitidos || []
+    if (num && !nums.includes(num)) set('numeros_permitidos', [...nums, num])
+  }
+  const removeNumero = (num: string) =>
+    set('numeros_permitidos', (draft.numeros_permitidos || []).filter((n: string) => n !== num))
 
   const set = (k: string, v: any) => setDraft((d: any) => ({ ...d, [k]: v }))
   const setAut = (canal: string, acao: string, nivel: string) =>
@@ -1145,8 +1183,28 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
               <select className="mt-1 border rounded-lg p-2 text-sm w-full" value={draft.objetivo} onChange={e => set('objetivo', e.target.value)}>
                 {Object.entries(OBJETIVO_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
               </select></label>
-            <label className="block text-sm"><span className="text-gray-500 text-xs">Personalidade</span>
-              <textarea className="mt-1 border rounded-lg p-2 text-sm w-full" rows={3} value={draft.prompt_personalidade || ''} onChange={e => set('prompt_personalidade', e.target.value)} /></label>
+            <div className="block text-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-gray-500 text-xs">Personalidade</span>
+                <button onClick={sugerirPersona} disabled={sugerindo}
+                  className="text-xs flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg hover:bg-indigo-100 disabled:opacity-50">
+                  ✨ {sugerindo ? 'Gerando...' : draft.prompt_personalidade ? 'Melhorar com IA' : 'Sugerir com IA'}
+                </button>
+              </div>
+              <textarea className="mt-1 border rounded-lg p-2 text-sm w-full" rows={3} value={draft.prompt_personalidade || ''} onChange={e => set('prompt_personalidade', e.target.value)} />
+              {sugestaoPersona && (
+                <div className="mt-2 bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                  <p className="text-xs font-semibold text-indigo-700">✨ Sugestão da IA</p>
+                  <p className="text-sm text-gray-800 mt-1">{sugestaoPersona.sugestao}</p>
+                  {sugestaoPersona.mudancas && <p className="text-xs text-indigo-500 mt-1 italic">{sugestaoPersona.mudancas}</p>}
+                  <div className="mt-2 flex gap-2">
+                    <button onClick={() => { set('prompt_personalidade', sugestaoPersona.sugestao); setSugestaoPersona(null) }}
+                      className="text-xs bg-indigo-600 text-white px-3 py-1.5 rounded-lg">Usar esta</button>
+                    <button onClick={() => setSugestaoPersona(null)} className="text-xs px-3 py-1.5 rounded-lg border">Descartar</button>
+                  </div>
+                </div>
+              )}
+            </div>
             <p className="text-xs text-gray-400">Transparência é invariante: a 1ª mensagem sempre se identifica como assistente virtual, não importa o texto acima.</p>
             <SalvarBtn onClick={() => onSalvar(agente.id, { nome: draft.nome, objetivo: draft.objetivo, prompt_personalidade: draft.prompt_personalidade })} />
           </div>
@@ -1154,8 +1212,36 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
 
         {sub === 'alvo' && (
           <div className="space-y-3 max-w-2xl">
-            <label className="block text-sm"><span className="text-gray-500 text-xs">Segmentos alvo (vírgula)</span>
-              <input className="mt-1 border rounded-lg p-2 text-sm w-full" value={(draft.segmentos_alvo || []).join(', ')} onChange={e => set('segmentos_alvo', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} /></label>
+            <div>
+              <p className="text-gray-500 text-xs mb-1">Segmentos alvo — escolha da base ({(draft.segmentos_alvo || []).length} selecionados)</p>
+              {(draft.segmentos_alvo || []).length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mb-2">
+                  {draft.segmentos_alvo.map((s: string) => (
+                    <span key={s} className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full flex items-center gap-1">
+                      {s}
+                      <button onClick={() => set('segmentos_alvo', draft.segmentos_alvo.filter((x: string) => x !== s))} className="hover:text-red-600 font-bold">×</button>
+                    </span>
+                  ))}
+                </div>
+              )}
+              <div className="border rounded-lg max-h-52 overflow-y-auto divide-y">
+                {segmentos.length === 0 && <p className="text-xs text-gray-400 p-3">Carregando segmentos da base...</p>}
+                {segmentos.map(sg => {
+                  const ativo = (draft.segmentos_alvo || []).includes(sg.segmento)
+                  return (
+                    <label key={sg.segmento} className={`flex items-center gap-2 px-3 py-1.5 text-sm cursor-pointer hover:bg-gray-50 ${ativo ? 'bg-indigo-50' : ''}`}>
+                      <input type="checkbox" className="rounded" checked={ativo}
+                        onChange={e => set('segmentos_alvo', e.target.checked
+                          ? [...(draft.segmentos_alvo || []), sg.segmento]
+                          : (draft.segmentos_alvo || []).filter((x: string) => x !== sg.segmento))} />
+                      <span className="flex-1">{sg.segmento}</span>
+                      <span className="text-xs text-gray-400">{sg.n.toLocaleString('pt-BR')} leads</span>
+                    </label>
+                  )
+                })}
+              </div>
+              <SalvarBtn onClick={() => onSalvar(agente.id, { segmentos_alvo: draft.segmentos_alvo })} />
+            </div>
             <div className="border-t pt-3">
               <p className="text-sm font-semibold mb-2">Importar leads da base RF</p>
               <div className="flex items-end gap-2 flex-wrap">
@@ -1325,9 +1411,65 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
                 <span className="block text-xs text-gray-400">Ligado: só envia para números permitidos. Novo agente nasce ligado.</span>
               </span>
             </label>
-            <label className="block text-sm"><span className="text-gray-500 text-xs">Números permitidos (vírgula, formato 5535XXXXXXXXX)</span>
-              <input className="mt-1 border rounded-lg p-2 text-sm w-full" value={(draft.numeros_permitidos || []).join(', ')}
-                onChange={e => set('numeros_permitidos', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} /></label>
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-gray-500 text-xs">Números permitidos ({(draft.numeros_permitidos || []).length})</span>
+                <button onClick={() => setVerSeletorNum(v => !v)} className="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg hover:bg-indigo-100">
+                  + Escolher do CRM
+                </button>
+              </div>
+
+              {/* chips dos números com validação */}
+              <div className="flex flex-wrap gap-1.5 mb-2">
+                {(draft.numeros_permitidos || []).map((n: string) => {
+                  const v = validacaoNums.find(x => x.normalizado === n || x.original === n)
+                  const cor = v?.conflito_lead ? 'bg-red-100 text-red-700' : v?.conflito_base_rf ? 'bg-orange-100 text-orange-700' : v?.formato_valido === false ? 'bg-red-50 text-red-600 line-through' : 'bg-green-100 text-green-700'
+                  return (
+                    <span key={n} title={
+                      v?.conflito_lead ? `⚠️ Este número é do lead "${v.lead_nome}" na fila — teste vai para pessoa real!`
+                      : v?.conflito_base_rf ? '⚠️ Este número existe na base RF — cuidado, pode ser um desconhecido'
+                      : v?.formato_valido === false ? 'Formato inválido — use 5535XXXXXXXXX'
+                      : 'Número válido e seguro'
+                    } className={`text-xs px-2 py-1 rounded-full flex items-center gap-1 ${cor}`}>
+                      {v?.conflito_lead || v?.conflito_base_rf ? '⚠️' : v?.formato_valido === false ? '✗' : '✓'} {n}
+                      <button onClick={() => removeNumero(n)} className="hover:text-red-700 font-bold ml-0.5">×</button>
+                    </span>
+                  )
+                })}
+                {(draft.numeros_permitidos || []).length === 0 && (
+                  <p className="text-xs text-amber-600 bg-amber-50 rounded-lg px-2 py-1.5">Sem números — com modo teste ligado, NADA será enviado.</p>
+                )}
+              </div>
+
+              {/* adicionar manual */}
+              <div className="flex gap-2">
+                <input className="border rounded-lg p-2 text-sm flex-1" placeholder="5535XXXXXXXXX — cole ou digite e Enter"
+                  value={novoNumero}
+                  onChange={e => setNovoNumero(e.target.value)}
+                  onKeyDown={e => { if (e.key === 'Enter') { addNumero(novoNumero.replace(/\D/g, '')); setNovoNumero('') } }} />
+                <button onClick={() => { addNumero(novoNumero.replace(/\D/g, '')); setNovoNumero('') }}
+                  className="text-sm bg-gray-100 px-3 rounded-lg hover:bg-gray-200">Adicionar</button>
+              </div>
+
+              {/* seletor de números do CRM */}
+              {verSeletorNum && (
+                <div className="mt-2 border rounded-lg divide-y max-h-48 overflow-y-auto">
+                  {numerosCrm.length === 0 && <p className="text-xs text-gray-400 p-3">Nenhum vendedor com telefone cadastrado no CRM.</p>}
+                  {numerosCrm.map((v: any) => {
+                    const jaTem = (draft.numeros_permitidos || []).includes(v.telefone_normalizado)
+                    return (
+                      <label key={v.id} className={`flex items-center gap-2 px-3 py-2 text-sm cursor-pointer hover:bg-gray-50 ${jaTem ? 'bg-green-50' : ''}`}>
+                        <input type="checkbox" className="rounded" checked={jaTem}
+                          onChange={e => e.target.checked ? addNumero(v.telefone_normalizado) : removeNumero(v.telefone_normalizado)} />
+                        <span className="flex-1 font-medium">{v.nome} <span className="text-xs text-gray-400 font-normal">({v.cargo})</span></span>
+                        <span className="text-xs text-gray-500">{v.telefone_original}</span>
+                      </label>
+                    )
+                  })}
+                </div>
+              )}
+              <p className="text-xs text-gray-400 mt-1">⚠️ = número pertence a um lead real (teste iria para um desconhecido) · ✗ = formato inválido</p>
+            </div>
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={!!draft.auto_responder} onChange={e => set('auto_responder', e.target.checked)} />
               Auto-responder <span className="text-xs text-amber-600">(legado — prefira o dial de Autonomia)</span>

@@ -390,3 +390,92 @@ motorIaRouter.get('/conformidade/optouts', async (req: any, res) => {
   if (error) return res.status(400).json({ success: false, error: error.message })
   res.json({ success: true, data })
 })
+
+// ── Segmentos distintos da base RF (multi-select do agente) ──
+motorIaRouter.get('/segmentos', async (_req, res) => {
+  const { data, error } = await supabase.rpc('motor_segmentos_distintos')
+  if (!error && data) return res.json({ success: true, data })
+  // fallback sem RPC: distinct simples
+  const r = await supabase.from('leads_rf').select('segmento').not('segmento', 'is', null).limit(5000)
+  const counts = new Map<string, number>()
+  for (const row of r.data || []) counts.set(row.segmento, (counts.get(row.segmento) || 0) + 1)
+  res.json({ success: true, data: [...counts.entries()].map(([segmento, n]) => ({ segmento, n })).sort((a, b) => b.n - a.n) })
+})
+
+// ── Telefones dos vendedores do CRM (p/ numeros_permitidos) ──
+motorIaRouter.get('/numeros-crm', async (_req, res) => {
+  const { data, error } = await supabase.from('vendedores')
+    .select('id, nome, telefone, cargo').not('telefone', 'is', null)
+  if (error) return res.status(400).json({ success: false, error: error.message })
+  const lista = (data || []).map((v: any) => ({
+    id: v.id, nome: v.nome, cargo: v.cargo,
+    telefone_original: v.telefone,
+    telefone_normalizado: formatBrazilianPhone(v.telefone || ''),
+  })).filter((v: any) => v.telefone_normalizado && v.telefone_normalizado.length >= 12)
+  res.json({ success: true, data: lista })
+})
+
+// ── Validador de números: formato + se já existe em lead ─────
+motorIaRouter.post('/validar-numeros', async (req: any, res) => {
+  const numeros: string[] = (req.body?.numeros || []).slice(0, 50)
+  const out: {
+    original: string; normalizado: string; formato_valido: boolean
+    conflito_lead?: boolean; lead_nome?: string | null; conflito_base_rf?: boolean
+  }[] = numeros.map(raw => {
+    const digits = String(raw).replace(/\D/g, '')
+    const norm = formatBrazilianPhone(digits)
+    return {
+      original: raw,
+      normalizado: norm,
+      formato_valido: !!norm && norm.length >= 12 && norm.length <= 13,
+    }
+  })
+  // verifica se algum já existe como lead na fila ou na base RF
+  const candidatos = out.filter(o => o.formato_valido).map(o => o.normalizado)
+  if (candidatos.length) {
+    const { data: emLeads } = await supabase.from('agente_leads')
+      .select('telefone_normalizado, razao_social').in('telefone_normalizado', candidatos)
+    const achados = new Map((emLeads || []).map((l: any) => [l.telefone_normalizado, l.razao_social]))
+    for (const o of out) {
+      if (achados.has(o.normalizado)) {
+        o.conflito_lead = true
+        o.lead_nome = achados.get(o.normalizado)
+      }
+    }
+    // base RF: compara pelos últimos 11 dígitos (DDD+numero)
+    const { data: rf } = await supabase.from('leads_rf')
+      .select('telefone, razao_social')
+      .in('telefone', candidatos.map(c => c.slice(-11)))
+      .limit(20)
+    const rfAchados = new Set((rf || []).map((l: any) => String(l.telefone || '').replace(/\D/g, '')))
+    for (const o of out) {
+      if (!o.conflito_lead && rfAchados.has(o.normalizado.slice(-11))) {
+        o.conflito_base_rf = true
+      }
+    }
+  }
+  res.json({ success: true, data: out })
+})
+
+// ── Persona com IA: sugere/melhora o prompt de personalidade ─
+motorIaRouter.post('/persona/sugerir', async (req: any, res) => {
+  const { prompt_atual, objetivo, nome } = req.body || {}
+  try {
+    const { callGeminiJson } = await import('../gemini.js')
+    const { json } = await callGeminiJson({
+      system: `Você é um especialista em escrever a personalidade de agentes SDR virtuais de WhatsApp para vendas B2B de software (CRM para PMEs).
+Regras invioláveis que a personalidade NUNCA pode violar:
+- O agente se identifica como assistente virtual na primeira mensagem (nunca finge ser humano)
+- Tom de WhatsApp: curto, natural, brasileiro — nunca e-mail formal
+- Não promete preço/prazo/condição fora da base aprovada
+Escreva em pt-BR, máx 4 frases, em 2ª pessoa ("você é..."). JSON: {"sugestao": "texto", "mudancas": "o que mudou e por quê, 1 frase"}`,
+      prompt: prompt_atual
+        ? `Melhore esta personalidade mantendo a essência:\n"${prompt_atual}"\nObjetivo do agente: ${objetivo || 'agendar_reuniao'}`
+        : `Crie uma personalidade para um agente chamado ${nome || 'Luna'}, objetivo: ${objetivo || 'agendar_reuniao'}`,
+      temperature: 0.8,
+    })
+    res.json({ success: true, sugestao: json?.sugestao || null, mudancas: json?.mudancas || null })
+  } catch (e: any) {
+    res.status(500).json({ success: false, error: e.message })
+  }
+})

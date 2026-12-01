@@ -121,7 +121,7 @@ REGRAS IMPORTANTES:
     generationConfig: { temperature: 0.6, maxOutputTokens: 512 },
   }
 
-  const models = ['gemini-3.8-flash', 'gemini-3.8-flash']
+  const models = ['gemini-3.5-flash', 'gemini-3.5-flash-lite']
   let lastErr: Error | null = null
 
   for (const model of models) {

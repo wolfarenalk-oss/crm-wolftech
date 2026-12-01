@@ -13,7 +13,7 @@ functions = "C:\\Users\\Rogério\\Desktop\\arena wolf\\wolf-crm\\netlify\\functi
 
 [build.environment]
 NODE_VERSION = "18"
-VITE_BOT_URL = "https://grupomfparis-production.up.railway.app"
+VITE_BOT_URL = "https://crm-wolf-backend-production.up.railway.app"
 
 [build.processing]
 

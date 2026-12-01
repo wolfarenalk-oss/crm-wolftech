@@ -66,7 +66,7 @@ async function callGemini(
   tools?: any[],
   systemInstruction?: string,
 ): Promise<any> {
-  const models = ['gemini-3.8-flash', 'gemini-3.8-flash']
+  const models = ['gemini-3.5-flash', 'gemini-3.5-flash-lite']
 
   const body: any = {
     contents,

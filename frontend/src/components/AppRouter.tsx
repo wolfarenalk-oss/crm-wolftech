@@ -112,24 +112,15 @@ export default function AppRouter({
         onVerNoFunil={onVerNoFunil}
         onAprovar={async (pedido, tabela) => {
           try {
-            const result = await aprovarPedidoComOmie(pedido.id, tabela)
-            const omieUpdate: Partial<Pedido> = {
+            await db.aprovarPedido(pedido.id, loggedUser?.id || 0)
+            const aprovUpdate: Partial<Pedido> = {
               status: 'confirmado' as const,
               dataAprovacao: new Date().toISOString(),
               aprovadoPor: loggedUser?.id,
               tabelaPreco: tabela,
             }
-            if (result.omie?.pending) {
-              addNotificacao('success', 'Pedido aprovado ', `Pedido ${pedido.numero} aprovado! Enviando ao Omie em background...`, pedido.clienteId)
-            } else if (result.omie?.success) {
-              omieUpdate.omieCodigo = String(result.omie.omie_codigo || '')
-              omieUpdate.omieErro = undefined
-              addNotificacao('success', 'Pedido aprovado + Omie ', `Pedido ${pedido.numero} aprovado e enviado ao Omie com sucesso! (Cód: ${result.omie.omie_codigo})`, pedido.clienteId)
-            } else {
-              omieUpdate.omieErro = result.omie?.error || 'Erro desconhecido ao enviar para o Omie'
-              addNotificacao('warning', 'Pedido aprovado — Omie com erro', `Pedido ${pedido.numero} foi aprovado, mas o Omie rejeitou: ${result.omie?.error || 'erro desconhecido'}`, pedido.clienteId)
-            }
-            setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, ...omieUpdate } : p))
+            addNotificacao('success', 'Pedido aprovado', `Pedido ${pedido.numero} aprovado com sucesso!`, pedido.clienteId)
+            setPedidos(prev => prev.map(p => p.id === pedido.id ? { ...p, ...aprovUpdate } : p))
             // Auto-move client to follow_up only for clear sales orders
             const cliAprov = clientes.find(c => c.id === pedido.clienteId)
             const isAmostraFlow = pedido.tipo === 'bonificacao' || cliAprov?.etapa === 'amostra' || cliAprov?.etapa === 'amostra_perdida'
@@ -715,52 +706,22 @@ export default function AppRouter({
         onUpdatePedido={async (p) => {
           try {
             if (p.status === 'confirmado') {
-              // Aprovar via backend → Omie
-              try {
-                const result = await aprovarPedidoComOmie(p.id)
-                setPedidos(prev => prev.map(x => x.id === p.id ? { ...p, status: 'confirmado', dataAprovacao: new Date().toISOString(), aprovadoPor: loggedUser?.id } : x))
-                // Auto-move client to negociacao when sale is approved (or create new cycle if lost)
-                const cliApproved = clientes.find(c => c.id === p.clienteId)
-                if (cliApproved) {
-                  try {
-                    if (cliApproved.etapa === 'perdido') {
-                      const novoCard = buildNovoCicloCliente(cliApproved, 'proposta', loggedUser?.id)
-                      const cardCriado = await db.insertCliente(novoCard)
-                      setClientes(prev => [...prev, cardCriado])
-                    } else {
-                      const targetStage = p.tipo === 'bonificacao' ? 'amostra' : 'negociacao'
-                      if (cliApproved.etapa !== targetStage) {
-                        moverCliente(p.clienteId, targetStage)
-                      }
-                    }
-                  } catch { /* non-critical */ }
-                }
-                if (result.omie?.success) {
-                  showToast('success', `Pedido ${p.numero} aprovado e enviado ao Omie! `)
-                } else {
-                  showToast('success', `Pedido ${p.numero} aprovado! ${result.omie?.error ? 'Omie: ' + result.omie.error : ''}`)
-                }
-              } catch {
-                await db.aprovarPedido(p.id, loggedUser?.id || 0)
-                setPedidos(prev => prev.map(x => x.id === p.id ? { ...p, status: 'confirmado' } : x))
-                // Auto-move client to negociacao when sale is approved (or create new cycle if lost)
-                const cliApproved2 = clientes.find(c => c.id === p.clienteId)
-                if (cliApproved2) {
-                  try {
-                    if (cliApproved2.etapa === 'perdido') {
-                      const novoCard = buildNovoCicloCliente(cliApproved2, 'proposta', loggedUser?.id)
-                      const cardCriado = await db.insertCliente(novoCard)
-                      setClientes(prev => [...prev, cardCriado])
-                    } else {
-                      const targetStage = p.tipo === 'bonificacao' ? 'amostra' : 'negociacao'
-                      if (cliApproved2.etapa !== targetStage) {
-                        moverCliente(p.clienteId, targetStage)
-                      }
-                    }
-                  } catch { /* non-critical */ }
-                }
-                showToast('success', `Pedido ${p.numero} aprovado! (Omie offline)`)
+              await db.aprovarPedido(p.id, loggedUser?.id || 0)
+              setPedidos(prev => prev.map(x => x.id === p.id ? { ...p, status: 'confirmado', dataAprovacao: new Date().toISOString(), aprovadoPor: loggedUser?.id } : x))
+              // Auto-move client to negociacao when sale is approved (or create new cycle if lost)
+              const cliApproved = clientes.find(c => c.id === p.clienteId)
+              if (cliApproved) {
+                try {
+                  if (cliApproved.etapa === 'perdido') {
+                    const novoCard = buildNovoCicloCliente(cliApproved, 'proposta', loggedUser?.id)
+                    const cardCriado = await db.insertCliente(novoCard)
+                    setClientes(prev => [...prev, cardCriado])
+                  } else if (cliApproved.etapa !== 'negociacao') {
+                    moverCliente(p.clienteId, 'negociacao')
+                  }
+                } catch { /* non-critical */ }
               }
+              showToast('success', `Pedido ${p.numero} aprovado!`)
             } else {
               await db.updatePedidoStatus(p.id, p.status)
               setPedidos(prev => prev.map(x => x.id === p.id ? p : x))

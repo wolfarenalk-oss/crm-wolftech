@@ -4,7 +4,6 @@ import { diasDesde, getCardUrgencia, getNextAction, mapEtapaAgendor, mapCategori
 import { stageLabels, subStatusAmostraLabels, subStatusFollowUpLabels } from '../../utils/constants'
 import { getAmostraLocked, getFollowUpLocked } from '../../utils/business-rules'
 import { fetchPropostasByCliente } from '../../lib/database'
-import { omieSyncLogistics } from '../../lib/omieApi'
 import { ArrowPathIcon, ArrowUpTrayIcon, ExclamationTriangleIcon, EyeSlashIcon, LockClosedIcon, MagnifyingGlassIcon, NoSymbolIcon, PauseCircleIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import CallRecorder from '../CallRecorder'
 
@@ -88,7 +87,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
   const [callRecordingCliente, setCallRecordingCliente] = useState<Cliente | null>(null)
   const [lockProcessing, setLockProcessing] = useState(false)
   const [propostasLoaded, setPropostasLoaded] = useState<PropostaHistorico[]>([])
-  const [syncing, setSyncing] = useState(false)
   const [showNovosCiclos, setShowNovosCiclos] = useState(false)
   const [novoCicloEscondidos, setNovoCicloEscondidos] = useState<Set<number>>(new Set())
   // Lock detection: clients in amostra 45+ days or follow_up entregue 45+ days
@@ -744,31 +742,6 @@ function FunilView({ clientes, vendedores, interacoes, pedidos = [], propostas =
           <EyeSlashIcon className="h-3.5 w-3.5" />
           <span className="hidden lg:inline">Perdidos</span>
         </button>
-
-        {isGerente && (
-          <button
-            onClick={async () => {
-              if (syncing) return
-              setSyncing(true)
-              try {
-                const res = await omieSyncLogistics()
-                if (res.success && res.data) {
-                  alert(`Sync Omie concluído!\n${res.data.atualizados} atualizados, ${res.data.erros?.length || 0} erros`)
-                  window.location.reload()
-                } else {
-                  alert(`Sync Omie: ${res.error || 'Sem alterações'}`)
-                }
-              } catch { alert('Erro ao sincronizar com Omie') }
-              finally { setSyncing(false) }
-            }}
-            disabled={syncing}
-            className="h-7 px-2.5 flex items-center gap-1.5 rounded-lg text-xs font-medium border border-black/[0.09] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] text-gray-700 dark:text-gray-200 hover:bg-gray-50 transition-colors disabled:opacity-50"
-            title="Sincronizar status dos pedidos com o Omie"
-          >
-            <ArrowPathIcon className={`h-3.5 w-3.5 ${syncing ? 'animate-spin' : ''}`} />
-            <span>Sync Omie</span>
-          </button>
-        )}
 
         {isGerente && onImportNegocios && (
           <label className="bg-primary-700 hover:bg-primary-800 text-white font-medium h-7 px-2.5 rounded-lg transition-colors shadow-apple-sm flex items-center gap-1.5 cursor-pointer text-xs ml-auto">

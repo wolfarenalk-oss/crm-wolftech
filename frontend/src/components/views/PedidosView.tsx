@@ -38,7 +38,6 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
   const [isSaving, setIsSaving] = React.useState(false)
   const [searchCliente, setSearchCliente] = React.useState('')
   const [showClienteDropdown, setShowClienteDropdown] = React.useState(false)
-  const [enviandoOmie, setEnviandoOmie] = React.useState<number | null>(null)
   const [tipoPedido, setTipoPedido] = React.useState<'venda' | 'bonificacao'>('venda')
   const [tipoFrete, setTipoFrete] = React.useState<'CIF' | 'FOB' | ''>('')
   const [enderecoDiferente, setEnderecoDiferente] = React.useState(false)
@@ -50,17 +49,6 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
   const [endEntregaCep, setEndEntregaCep] = React.useState('')
   const [formaPagamento, setFormaPagamento] = React.useState(DEFAULT_PAYMENT_TERM)
 
-  const handleEnviarOmieManual = async (pedido: Pedido) => {
-    setEnviandoOmie(pedido.id)
-    try {
-      const result = await enviarPedidoOmie(pedido.id)
-      if (result.success) showToast?.('success', `Pedido ${pedido.numero} enviado ao Omie!`)
-      else showToast?.('error', `Falha ao enviar ao Omie: ${result.error}`)
-    } catch {
-      showToast?.('error', 'Erro ao conectar com Omie.')
-    }
-    setEnviandoOmie(null)
-  }
 
   const produtosFiltrados = produtosAtivos.filter(p => {
     const matchSearch = p.nome.toLowerCase().includes(searchProduto.toLowerCase()) || (p.sku || '').toLowerCase().includes(searchProduto.toLowerCase())
@@ -567,7 +555,6 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                         <span className="text-sm font-bold text-gray-900">{pedido.numero}</span>
                         <span className={`px-2 py-0.5 text-[10px] font-semibold rounded-full ${statusBadge(pedido.status)}`}>{statusLabel(pedido.status)}</span>
                         <span className={`px-2 py-0.5 text-[10px] font-semibold rounded-full ${tipoBadge(pedido.tipo)}`}>{tipoLabel(pedido.tipo)}</span>
-                        {pedido.omieCodigo && <span className="px-2 py-0.5 bg-blue-50 text-blue-700 text-[10px] font-bold rounded-full border border-blue-200">Omie: {pedido.omieStatus || 'enviado'}</span>}
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
                         <span className="font-medium text-gray-700">{cliente?.razaoSocial || '-'}</span>
@@ -591,26 +578,13 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                   {/* Action buttons */}
                   {(
                     (isGerente && pedido.status === 'enviado') ||
-                    (isGerente && pedido.status === 'confirmado' && !pedido.omieCodigo) ||
-                    (pedido.status === 'rascunho' && pedido.vendedorId === loggedUser.id)
+                                        (pedido.status === 'rascunho' && pedido.vendedorId === loggedUser.id)
                   ) && (
                     <div className="flex gap-2 mt-2 pt-2 border-t border-gray-50 flex-wrap items-center">
                       {isGerente && pedido.status === 'enviado' && (
                         <>
                           <button onClick={() => onUpdatePedido({ ...pedido, status: 'confirmado' })} className="px-2.5 py-1 bg-green-600 text-white text-[10px] font-bold rounded-lg hover:bg-green-700">Aprovar</button>
                           <button onClick={() => onUpdatePedido({ ...pedido, status: 'cancelado' })} className="px-2.5 py-1 bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold rounded-lg hover:bg-red-100">Recusar</button>
-                        </>
-                      )}
-                      {isGerente && pedido.status === 'confirmado' && !pedido.omieCodigo && (
-                        <>
-                          {pedido.omieErro && <span className="text-[10px] text-amber-600 max-w-[200px] truncate">Omie: {pedido.omieErro}</span>}
-                          <button onClick={() => handleEnviarOmieManual(pedido)} disabled={enviandoOmie === pedido.id}
-                            className="px-2.5 py-1 bg-blue-600 text-white text-[10px] font-bold rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-center gap-1">
-                            {enviandoOmie === pedido.id
-                              ? <><svg className="animate-spin h-3 w-3" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg> Enviando</>
-                              : <><CloudArrowUpIcon className="h-3 w-3" /> {pedido.omieErro ? 'Reenviar Omie' : 'Enviar Omie'}</>
-                            }
-                          </button>
                         </>
                       )}
                       {pedido.status === 'rascunho' && pedido.vendedorId === loggedUser.id && (

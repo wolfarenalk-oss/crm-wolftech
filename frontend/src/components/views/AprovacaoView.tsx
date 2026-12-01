@@ -178,16 +178,7 @@ export default function AprovacaoView({
       await onAprovar(pedido, tabelaPorPedido[pedido.id] ?? pedido.tabelaPreco ?? 'A')
       // Após aprovação, o pedido terá omieCodigo ou omieErro atualizado no state
       // Vamos marcar localmente para feedback imediato
-      const updated = pedidos.find(p => p.id === pedido.id)
-      if (updated?.omieCodigo) {
-        setOmieResultMap(prev => ({ ...prev, [pedido.id]: { success: true, codigo: updated.omieCodigo } }))
-        showToast('success', `Pedido ${pedido.numero} aprovado e enviado ao Omie! `)
-      } else if (updated?.omieErro) {
-        setOmieResultMap(prev => ({ ...prev, [pedido.id]: { success: false, erro: updated.omieErro } }))
-        showToast('error', `Pedido aprovado, mas Omie rejeitou: ${updated.omieErro}`)
-      } else {
-        showToast('success', `Pedido ${pedido.numero} aprovado com sucesso!`)
-      }
+      showToast('success', `Pedido ${pedido.numero} aprovado com sucesso!`)
     } catch {
       showToast('error', 'Erro ao aprovar pedido. Tente novamente.')
     } finally {

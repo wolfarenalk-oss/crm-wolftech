@@ -32,15 +32,15 @@ interface MensagemAutomacao {
 const MENSAGENS_INICIAIS: MensagemAutomacao[] = [
   {
     id: 1,
-    nome: 'Pesquisa de satisfação pós-entrega',
+    nome: 'Pesquisa de satisfação pós-go-live',
     ativa: true,
     gatilho: 'substatus',
     condicoes: { subStatus: 'entregue' },
     config: {
       canal: 'whatsapp',
       usarIA: true,
-      promptIA: 'Crie uma mensagem amigável perguntando como foi a experiência com a entrega do produto e solicitando feedback. Seja cordial e profissional.',
-      instrucoes: 'Enviada automaticamente após confirmação de entrega'
+      promptIA: 'Crie uma mensagem amigável perguntando como está sendo a experiência com o sistema após o go-live, se a equipe está usando e se precisa de ajuda. Seja cordial e profissional.',
+      instrucoes: 'Enviada automaticamente após o go-live da implantação'
     }
   },
   {
@@ -65,7 +65,7 @@ const MENSAGENS_INICIAIS: MensagemAutomacao[] = [
     config: {
       canal: 'email',
       usarIA: true,
-      promptIA: 'Crie um email de reativação para um cliente que não compra há 30 dias. Ofereça ajuda, novidades e incentive uma nova conversa.',
+      promptIA: 'Crie um email de reativação para um lead que não interage há 30 dias. Mencione que empresas do segmento dele estão organizando o comercial com CRM e ofereça uma demonstração rápida de 20 minutos.',
       instrucoes: 'Tentativa de reativar cliente após 30 dias sem interação'
     }
   }
@@ -75,8 +75,8 @@ const MENSAGENS_INICIAIS: MensagemAutomacao[] = [
 const ETAPAS = [
   { key: 'lead', label: 'Lead' },
   { key: 'prospecção', label: 'Prospecção' },
-  { key: 'amostra', label: 'Amostra' },
-  { key: 'amostra_perdida', label: 'Amostra Perdida' },
+  { key: 'amostra', label: 'Demo / Piloto' },
+  { key: 'amostra_perdida', label: 'Demo Encerrada' },
   { key: 'proposta', label: 'Proposta' },
   { key: 'negociacao', label: 'Negociação' },
   { key: 'follow_up', label: 'Follow-up' },

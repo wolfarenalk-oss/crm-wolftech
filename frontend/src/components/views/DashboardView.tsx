@@ -790,6 +790,55 @@ const DashboardView: React.FC<DashboardViewFullProps> = ({ clientes, vendedores,
           </div>
         </div>
 
+        {/* ── Liga Wolf — gamificação da equipe ── */}
+        <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
+          <div className="flex items-center gap-2 mb-1">
+            <svg className="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" /></svg>
+            <h3 className="text-lg font-semibold text-gray-900">Liga Wolf — Temporada do Mês</h3>
+          </div>
+          <p className="text-xs text-gray-400 mb-4">Demo/reunião: 10 pts · Proposta: 15 pts · Ligação: 2 pts · WhatsApp: 1 pt · R$ 100 faturados: 1 pt</p>
+          {(() => {
+            const NIVEIS: [number, string][] = [[1000, 'Lobo Lendário'], [600, 'Lobo Alfa'], [300, 'Lobo Caçador'], [100, 'Lobo Jovem'], [0, 'Filhote']]
+            const nivelDe = (pts: number) => NIVEIS.find(([min]) => pts >= min)?.[1] || 'Filhote'
+            const proxNivel = (pts: number): [number, string] | null => {
+              const ordenados = [...NIVEIS].sort((a, b) => a[0] - b[0])
+              for (const [min, nome] of ordenados) if (pts < min) return [min, nome]
+              return null
+            }
+            const liga = statsEquipe.map(v => ({
+              ...v,
+              pts: v.reunioes * 10 + v.propostas * 15 + v.ligacoes * 2 + v.whats * 1 + Math.round(v.faturamento / 100),
+            })).sort((a, b) => b.pts - a.pts)
+            if (liga.length === 0) return <p className="text-sm text-gray-400 py-8 text-center">Sem dados no período</p>
+            const medalha = ['bg-amber-400 text-white', 'bg-gray-300 text-gray-700', 'bg-amber-700 text-white']
+            return (
+              <div className="space-y-2">
+                {liga.map((v, i) => {
+                  const prox = proxNivel(v.pts)
+                  const nivelAtualMin = [...NIVEIS].sort((a, b) => b[0] - a[0]).find(([min]) => v.pts >= min)?.[0] ?? 0
+                  const progresso = prox ? Math.min(100, ((v.pts - nivelAtualMin) / (prox[0] - nivelAtualMin)) * 100) : 100
+                  return (
+                    <div key={v.id} className={`flex items-center gap-3 p-3 rounded-xl ${i === 0 ? 'bg-amber-50 border border-amber-200' : 'bg-gray-50'}`}>
+                      <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${medalha[i] || 'bg-gray-200 text-gray-500'}`}>{i + 1}º</span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-baseline gap-2 flex-wrap">
+                          <span className="text-sm font-semibold text-gray-900">{v.nome}</span>
+                          <span className="text-[10px] font-bold uppercase tracking-wide text-indigo-600">{nivelDe(v.pts)}</span>
+                        </div>
+                        <div className="mt-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-indigo-500 rounded-full transition-all" style={{ width: `${progresso}%` }} />
+                        </div>
+                        {prox && <p className="text-[10px] text-gray-400 mt-0.5">faltam {prox[0] - v.pts} pts para {prox[1]}</p>}
+                      </div>
+                      <span className="text-lg font-bold text-gray-900 tabular-nums flex-shrink-0">{v.pts}<span className="text-[10px] font-normal text-gray-400 ml-0.5">pts</span></span>
+                    </div>
+                  )
+                })}
+              </div>
+            )
+          })()}
+        </div>
+
         <div>
           <h2 className="text-xl font-bold text-gray-900 mb-4">8. Inteligência Competitiva</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">

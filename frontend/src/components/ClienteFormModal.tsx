@@ -433,6 +433,41 @@ export default function ClienteFormModal({
                 </div>
               </div>
 
+              {/* ── Piloto Pago (processo Wolf) ── */}
+              <div>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Piloto pago</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Início do piloto</label>
+                    <input type="date" name="pilotoInicio" value={formData.pilotoInicio || ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Fim do piloto</label>
+                    <input type="date" name="pilotoFim" value={formData.pilotoFim || ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Valor do piloto (R$)</label>
+                    <input type="number" name="pilotoValor" value={formData.pilotoValor ?? ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
+                      placeholder="Ex: 5000" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Meta combinada (por escrito)</label>
+                    <input type="text" name="pilotoMeta" value={formData.pilotoMeta || ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
+                      placeholder="Ex: 30 leads importados, 10 demos agendadas" />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Resultado do piloto</label>
+                    <input type="text" name="pilotoResultado" value={formData.pilotoResultado || ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
+                      placeholder="Preencher ao encerrar: o que foi atingido" />
+                  </div>
+                </div>
+              </div>
+
               {/* ── Contatos adicionais (Financeiro / Compras) ── */}
               <div>
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Contatos adicionais</p>

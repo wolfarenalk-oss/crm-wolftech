@@ -19,7 +19,7 @@ const emptyForm: FormData = {
   contatoFinanceiroNome: '', contatoFinanceiroTelefone: '',
   contatoComprasNome: '', contatoComprasTelefone: '',
   valorEstimado: '',
-  numVendedores: '', erpUsado: '', usaCrm: '', canalOrigem: '',
+  numVendedores: '', erpUsado: '', usaCrm: '', canalOrigem: '', pilotoInicio: '', pilotoFim: '', pilotoValor: '', pilotoMeta: '', pilotoResultado: '',
   produtosInteresse: '', produtosQuantidades: {}, produtosQuantidadesMensais: {},
   vendedorId: '',
   statusCliente: '', grupoEconomicoId: '', descricao: ''
@@ -190,7 +190,7 @@ export function useClienteForm({ loggedUser, setClientes, setInteracoes, showToa
 
     const enderecoCompleto = buildEnderecoCompleto(formData)
 
-    const { vendedorId: vIdStr, produtosInteresse: _pi, produtosQuantidades: _pq, produtosQuantidadesMensais: _pqm, valorEstimado: _ve, statusCliente: _sc, grupoEconomicoId: _gei, classeCliente: _cc, descricao, numVendedores: _nv, ...restForm } = formData
+    const { vendedorId: vIdStr, produtosInteresse: _pi, produtosQuantidades: _pq, produtosQuantidadesMensais: _pqm, valorEstimado: _ve, statusCliente: _sc, grupoEconomicoId: _gei, classeCliente: _cc, descricao, numVendedores: _nv, pilotoValor: _pv, ...restForm } = formData
 
     const vendedorResponsavelId = loggedUser?.cargo === 'gerente'
       ? (vIdStr ? Number(vIdStr) : undefined)
@@ -205,6 +205,7 @@ export function useClienteForm({ loggedUser, setClientes, setInteracoes, showToa
       statusCliente: (_sc || undefined) as Cliente['statusCliente'],
       grupoEconomicoId: _gei ? Number(_gei) : undefined,
       numVendedores: _nv ? Number(_nv) : undefined,
+      pilotoValor: _pv ? Number(_pv) : undefined,
     }
 
     setIsSaving(true)
@@ -330,7 +331,7 @@ export function useClienteForm({ loggedUser, setClientes, setInteracoes, showToa
       produtosQuantidades: {},
       produtosQuantidadesMensais: cliente.produtosQuantidadesMensais || {},
       valorEstimado: cliente.valorEstimado?.toString() || '',
-      numVendedores: cliente.numVendedores?.toString() || '', erpUsado: cliente.erpUsado || '', usaCrm: cliente.usaCrm || '', canalOrigem: cliente.canalOrigem || '',
+      numVendedores: cliente.numVendedores?.toString() || '', erpUsado: cliente.erpUsado || '', usaCrm: cliente.usaCrm || '', canalOrigem: cliente.canalOrigem || '', pilotoInicio: cliente.pilotoInicio || '', pilotoFim: cliente.pilotoFim || '', pilotoValor: cliente.pilotoValor?.toString() || '', pilotoMeta: cliente.pilotoMeta || '', pilotoResultado: cliente.pilotoResultado || '',
       vendedorId: cliente.vendedorId?.toString() || '',
       statusCliente: cliente.statusCliente || '',
       grupoEconomicoId: cliente.grupoEconomicoId?.toString() || '',

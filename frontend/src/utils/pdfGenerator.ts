@@ -218,46 +218,57 @@ export async function gerarPropostaPDF(
   doc.text('Total', colTotal, y + 5, { align: 'right' })
 
   y += 12
-  let subtotal = 0
   const desconto = 0
+  const isRecorrentePdf = (u?: string) => !!u && u.toLowerCase().includes('mês')
+  const itensUnicos = itens.filter(i => !isRecorrentePdf(i.unidade))
+  const itensMensais = itens.filter(i => isRecorrentePdf(i.unidade))
 
-  for (const item of itens) {
+  const renderItem = (item: typeof itens[number]) => {
     const itemTotal = Number(item.preco || 0) * Number(item.quantidade || 0)
-    subtotal += itemTotal
-    const itemLines = doc.splitTextToSize(safePdfText(`${item.sku || item.produtoId}\n${item.nomeProduto}`), itemWidth)
+    const itemLines = doc.splitTextToSize(safePdfText(item.nomeProduto), itemWidth)
     const rowHeight = Math.max(7, itemLines.length * 4.2 + 2)
-
-    if (y + rowHeight > 255) {
-      doc.addPage()
-      y = 20
-    }
-
+    if (y + rowHeight > 255) { doc.addPage(); y = 20 }
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(8)
     doc.setTextColor(31, 41, 55)
     doc.text(itemLines, colItem, y)
-
     doc.setFont('helvetica', 'normal')
     doc.setTextColor(75, 85, 99)
     doc.text(formatCurrency(Number(item.preco || 0)), colUnit, y)
     doc.text(String(item.quantidade), colQtd, y)
     doc.text('R$ 0,00', colDesc, y)
     doc.text(formatCurrency(itemTotal), colTotal, y, { align: 'right' })
-
     y += rowHeight
+    return itemTotal
   }
+
+  const renderSecao = (titulo: string, lista: typeof itens) => {
+    if (lista.length === 0) return 0
+    if (y + 10 > 255) { doc.addPage(); y = 20 }
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(8.5)
+    doc.setTextColor(79, 84, 106)
+    doc.text(titulo, colItem, y)
+    y += 5
+    return lista.reduce((sum, item) => sum + renderItem(item), 0)
+  }
+
+  const totalUnico = renderSecao('Investimento único (setup e implantação)', itensUnicos)
+  y += 2
+  const totalMensal = renderSecao('Investimento mensal (recorrência)', itensMensais)
 
   y += 5
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(8)
   doc.setTextColor(79, 84, 106)
-  doc.text(`Valor ${formatCurrency(subtotal)}`, colDesc, y)
+  doc.text(`Investimento único ${formatCurrency(totalUnico)}`, colDesc, y)
   y += 4.5
-  doc.text(`Valor do desconto - ${formatCurrency(desconto)}`, colDesc, y)
-  y += 4.5
-  doc.setFont('helvetica', 'bold')
-  doc.setTextColor(31, 41, 55)
-  doc.text(`Valor total ${formatCurrency(subtotal - desconto)}`, colDesc, y)
+  if (totalMensal > 0) {
+    doc.setFont('helvetica', 'bold')
+    doc.setTextColor(5, 122, 85)
+    doc.text(`Investimento mensal ${formatCurrency(totalMensal)}/mês`, colDesc, y)
+    y += 4.5
+  }
 
   y += 7
   doc.setDrawColor(217, 220, 232)

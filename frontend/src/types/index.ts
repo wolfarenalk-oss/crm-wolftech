@@ -183,6 +183,11 @@ export interface FormData {
   erpUsado?: string
   usaCrm?: string
   canalOrigem?: string
+  pilotoInicio?: string
+  pilotoFim?: string
+  pilotoValor?: string
+  pilotoMeta?: string
+  pilotoResultado?: string
   // Quantidade mensal estimada por produto
   produtosQuantidadesMensais?: Record<string, number>
   descricao?: string

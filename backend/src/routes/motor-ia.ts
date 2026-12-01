@@ -391,6 +391,36 @@ motorIaRouter.get('/conformidade/optouts', async (req: any, res) => {
   res.json({ success: true, data })
 })
 
+// ── Verificação de WhatsApp: progresso da fila + cobertura da base ──
+motorIaRouter.get('/agentes/:id/verificacao', async (req: any, res) => {
+  const agenteId = Number(req.params.id)
+  const { data: fila } = await supabase.from('agente_leads')
+    .select('status, whatsapp_valido').eq('agente_id', agenteId)
+  const itens = fila || []
+  const por = (s: string) => itens.filter((l: any) => l.status === s).length
+  const stats = {
+    fila_total: itens.length,
+    novo: por('novo'),
+    validado: por('validado'),
+    sem_whatsapp: por('sem_whatsapp'),
+    com_whatsapp: itens.filter((l: any) => l.whatsapp_valido === true).length,
+    sem_resposta: itens.filter((l: any) => l.whatsapp_valido === false).length,
+  }
+  // cobertura da base RF inteira
+  const { count: baseVerificada } = await supabase.from('leads_rf')
+    .select('*', { count: 'exact', head: true }).not('ultima_validacao_em', 'is', null)
+  const { count: baseComWa } = await supabase.from('leads_rf')
+    .select('*', { count: 'exact', head: true }).eq('whatsapp_valido', true)
+  res.json({
+    success: true,
+    data: {
+      ...stats,
+      base_verificada: baseVerificada || 0,
+      base_com_whatsapp: baseComWa || 0,
+    },
+  })
+})
+
 // ── Segmentos distintos da base RF (multi-select do agente) ──
 motorIaRouter.get('/segmentos', async (_req, res) => {
   const { data, error } = await supabase.rpc('motor_segmentos_distintos')

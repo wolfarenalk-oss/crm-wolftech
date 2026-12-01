@@ -1090,6 +1090,8 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
   const [validacaoNums, setValidacaoNums] = useState<any[]>([])
   const [novoNumero, setNovoNumero] = useState('')
 
+  const [verificacao, setVerificacao] = useState<any>(null)
+
   useEffect(() => {
     // Evidência para o dial (spec UX 5): % aprovados sem edição em 7d
     api(`/agentes/${agente.id}/eventos?limit=200`).then(r => {
@@ -1099,6 +1101,10 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
     })
     api('/segmentos').then(r => { if (r.success) setSegmentos(r.data || []) })
     api('/numeros-crm').then(r => { if (r.success) setNumerosCrm(r.data || []) })
+    const loadVerif = () => api(`/agentes/${agente.id}/verificacao`).then(r => { if (r.success) setVerificacao(r.data) })
+    loadVerif()
+    const t = setInterval(loadVerif, 20000)  // progresso quase em tempo real
+    return () => clearInterval(t)
   }, [agente.id])
 
   // Valida números permitidos sempre que mudam (formato + conflito com leads)
@@ -1242,6 +1248,46 @@ function AgenteDetalhe({ agente, leads, onFechar, onSalvar, onImportar, filtroIm
               </div>
               <SalvarBtn onClick={() => onSalvar(agente.id, { segmentos_alvo: draft.segmentos_alvo })} />
             </div>
+            {/* ── Verificador de WhatsApp ── */}
+            {verificacao && (
+              <div className="border-t pt-3">
+                <p className="text-sm font-semibold mb-1 flex items-center gap-2">
+                  📱 Verificação de WhatsApp
+                  <span className="text-[10px] font-normal text-gray-400">atualiza sozinha a cada 20s</span>
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="border rounded-lg p-3">
+                    <p className="text-xs text-gray-500 mb-1.5">Fila deste agente ({verificacao.fila_total})</p>
+                    <div className="flex h-3 rounded-full overflow-hidden bg-gray-100 mb-2">
+                      {verificacao.fila_total > 0 && (
+                        <>
+                          <div className="bg-green-500" style={{ width: `${(verificacao.validado / verificacao.fila_total) * 100}%` }} title={`${verificacao.validado} com WhatsApp`} />
+                          <div className="bg-gray-400" style={{ width: `${(verificacao.sem_whatsapp / verificacao.fila_total) * 100}%` }} title={`${verificacao.sem_whatsapp} sem WhatsApp`} />
+                          <div className="bg-indigo-300 animate-pulse" style={{ width: `${((verificacao.fila_total - verificacao.validado - verificacao.sem_whatsapp) / verificacao.fila_total) * 100}%` }} title="aguardando/em outras etapas" />
+                        </>
+                      )}
+                    </div>
+                    <div className="space-y-0.5 text-xs">
+                      <p><span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-1.5" />{verificacao.validado} com WhatsApp</p>
+                      <p><span className="inline-block w-2 h-2 rounded-full bg-gray-400 mr-1.5" />{verificacao.sem_whatsapp} sem WhatsApp (descartados)</p>
+                      <p><span className="inline-block w-2 h-2 rounded-full bg-indigo-300 mr-1.5" />{verificacao.novo} aguardando verificação</p>
+                    </div>
+                  </div>
+                  <div className="border rounded-lg p-3">
+                    <p className="text-xs text-gray-500 mb-1.5">Base RF inteira (339k)</p>
+                    <p className="text-2xl font-bold text-gray-800">{verificacao.base_verificada.toLocaleString('pt-BR')}</p>
+                    <p className="text-xs text-gray-400">números já verificados</p>
+                    <p className="text-lg font-semibold text-green-700 mt-1">{verificacao.base_com_whatsapp.toLocaleString('pt-BR')}</p>
+                    <p className="text-xs text-gray-400">confirmados com WhatsApp</p>
+                  </div>
+                </div>
+                <p className="text-[11px] text-gray-400 mt-2">
+                  A verificação roda sozinha quando o agente está <b>ativo e conectado</b> — ~1 consulta a cada 2-4 segundos com variação aleatória.
+                  Ritmo propositalmente lento: consulta em massa é gatilho de ban. O resultado fica gravado na base com data, e números sem WhatsApp saem da fila automaticamente.
+                </p>
+              </div>
+            )}
+
             <div className="border-t pt-3">
               <p className="text-sm font-semibold mb-2">Importar leads da base RF</p>
               <div className="flex items-end gap-2 flex-wrap">

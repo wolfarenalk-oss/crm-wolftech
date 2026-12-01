@@ -978,8 +978,8 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
 
 // ─── COMPONENTE LIGAR (usa useConversation do ElevenLabs) ───────────
 const ELEVENLABS_AGENT_ID = import.meta.env.VITE_ELEVENLABS_AGENT_ID || ''
-const VOZ_MASCULINA = 'aU2vcrnwi348Gnc2Y1si'
-const VOZ_FEMININA = 'RGymW84CSmfVugnA5tvA'
+const VOZ_MASCULINA = 'cCd5pjwRv69hyjEKrf0o'
+const VOZ_FEMININA = 'gMupnH2kaan7D6ONg13S'
 
 export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, setPerfilId, vendedor, historico, setHistorico, produtos, bibliotecaIA = '', onSaveSessao }: {
   modulos: ModuloTreinamento[]

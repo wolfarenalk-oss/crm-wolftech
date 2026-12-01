@@ -16,12 +16,42 @@ Analise a mensagem proposta contra a BASE APROVADA e reprove se ela:
 
 JSON: {"aprovado": true/false, "problemas": ["lista curta de problemas"], "afirmacoes_novas": ["fatos afirmados que não estão na base"]}`
 
+// Camada DETERMINÍSTICA (antes do LLM): extrai afirmações numéricas
+// (preço, %, prazo) da mensagem e barra o que não consta na base
+// aprovada. Conservador por design: reprovar → fila humana.
+export function verificarFatos(mensagem: string, base: string): string[] {
+  const problemas: string[] = []
+  const padroes = [
+    /R\$\s?[\d.,]+/gi,
+    /\b\d+(?:[.,]\d+)?\s?%/g,
+    /\b\d+\s?(dias|meses|anos|semanas)\b/gi,
+  ]
+  const baseNorm = base.toLowerCase().replace(/\s+/g, '')
+  for (const p of padroes) {
+    for (const m of mensagem.matchAll(p)) {
+      const claim = m[0].toLowerCase().replace(/\s+/g, '')
+      if (!baseNorm.includes(claim)) {
+        problemas.push(`afirmacao_fora_da_base: "${m[0]}"`)
+      }
+    }
+  }
+  return [...new Set(problemas)]
+}
+
 export async function validarMensagem(opts: {
   agenteId: number
   leadId: number
   mensagem: string
   base: string
 }): Promise<{ aprovado: boolean; problemas: string[]; avaliacao: any }> {
+  const fatosRuins = verificarFatos(opts.mensagem, opts.base)
+  if (fatosRuins.length > 0) {
+    await logEvento({
+      agente_id: opts.agenteId, agente_lead_id: opts.leadId,
+      tipo: 'validacao', payload: { aprovado: false, camada: 'deterministica', problemas: fatosRuins },
+    })
+    return { aprovado: false, problemas: fatosRuins, avaliacao: { camada: 'deterministica', problemas: fatosRuins } }
+  }
   try {
     const { json, tokensIn, tokensOut } = await callGeminiJson({
       system: SYSTEM,

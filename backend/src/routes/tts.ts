@@ -26,6 +26,11 @@ const router = Router()
 const ELEVENLABS_VOICE_ID =
   process.env.ELEVENLABS_VOICE_ID || 'mPDAoQyGzxBSkE0OAOKw' // voz customizada pt-BR
 
+// Eleven v4: máxima qualidade/expressividade. v4 Turbo: ~100ms latência — ideal para
+// roleplay da Academia e IA por ligação (conversação em tempo real).
+// No v4 os únicos voice settings são Stability e Similarity (style/speaker_boost não se aplicam).
+const ELEVENLABS_MODEL_ID = process.env.ELEVENLABS_MODEL_ID || 'eleven_v4_turbo'
+
 // Google TTS: pt-BR Neural2-A (female) or Neural2-B (male)
 const GOOGLE_VOICE_NAME = process.env.GOOGLE_TTS_VOICE || 'pt-BR-Neural2-C' // warm female voice
 
@@ -42,13 +47,11 @@ async function elevenlabsTTS(text: string, apiKey: string): Promise<Buffer> {
       'Accept': 'audio/mpeg',
     },
     body: JSON.stringify({
-      text: text.slice(0, 800),
-      model_id: 'eleven_multilingual_v2', // supports pt-BR natively
+      text: text.slice(0, 2000),
+      model_id: ELEVENLABS_MODEL_ID, // eleven_v4_turbo (pt-BR natural, baixa latência)
       voice_settings: {
         stability: 0.45,           // slight variation = more natural
         similarity_boost: 0.80,
-        style: 0.30,               // expressiveness
-        use_speaker_boost: true,
       },
     }),
   })
@@ -119,10 +122,9 @@ router.post('/', async (req: Request, res: Response) => {
   const elevenKey = process.env.ELEVENLABS_API_KEY
   const googleKey = process.env.GOOGLE_TTS_API_KEY
 
-  // Auto-select provider: prefer Google (no datacenter restrictions on free tier),
-  // fallback to ElevenLabs (requires paid plan when called from server IP)
+  // Auto-select provider: prefer ElevenLabs v4 (voz natural pt-BR), fallback Google
   const selectedProvider = provider ||
-    (googleKey ? 'google' : elevenKey ? 'elevenlabs' : 'none')
+    (elevenKey ? 'elevenlabs' : googleKey ? 'google' : 'none')
 
   log.info({ provider: selectedProvider, chars: clean.length }, '🔊 TTS request')
 

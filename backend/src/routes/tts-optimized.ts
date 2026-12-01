@@ -55,7 +55,7 @@ async function initializeCommonAudios(): Promise<void> {
         },
         body: JSON.stringify({
           text,
-          model_id: 'eleven_multilingual_v2',
+          model_id: (process.env.ELEVENLABS_MODEL_ID || 'eleven_v4_turbo'),
           voice_settings: { stability: 0.5, similarity_boost: 0.75 },
         }),
       })
@@ -176,7 +176,7 @@ router.post('/', async (req: Request, res: Response) => {
       },
       body: JSON.stringify({
         text: cleanText,
-        model_id: 'eleven_multilingual_v2',
+        model_id: (process.env.ELEVENLABS_MODEL_ID || 'eleven_v4_turbo'),
         voice_settings: { stability: 0.5, similarity_boost: 0.75 },
       }),
     })
@@ -295,7 +295,7 @@ router.post('/optimized', async (req: Request, res: Response) => {
       },
       body: JSON.stringify({
         text: cleanText,
-        model_id: 'eleven_multilingual_v2',
+        model_id: (process.env.ELEVENLABS_MODEL_ID || 'eleven_v4_turbo'),
         voice_settings: { stability: 0.5, similarity_boost: 0.75 },
       }),
     })

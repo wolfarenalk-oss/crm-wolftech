@@ -98,7 +98,7 @@ async function handleTTSRequest(ws: WebSocket, message: any): Promise<void> {
       elevenWs.send(JSON.stringify({
         text: text,
         voice_id: voiceIdToUse,
-        model_id: 'eleven_multilingual_v2',
+        model_id: (process.env.ELEVENLABS_MODEL_ID || 'eleven_v4_turbo'),
         voice_settings: {
           stability: 0.5,
           similarity_boost: 0.75

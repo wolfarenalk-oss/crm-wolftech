@@ -101,6 +101,7 @@ vi.mock('../components/views', () => ({
   DashboardVendedorView: () => <div data-testid="view-dashboard-vendedor">Dashboard Vendedor</div>,
   IAContextoView: () => <div data-testid="view-ia-contexto">IA Contexto</div>,
   CriarAutomacaoView: () => <div data-testid="view-criar-automacao">Criar Automação</div>,
+  AutomacoesUnificadoView: () => <div data-testid="view-automacoes">Automações</div>,
   OmieView: () => <div data-testid="view-omie">Omie</div>,
   TrafegoPagoView: () => <div data-testid="view-trafego">Tráfego</div>,
   BaseLeadsView: () => <div data-testid="view-base-leads">Base Leads</div>,

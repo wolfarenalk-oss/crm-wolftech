@@ -39,16 +39,15 @@ interface SidebarProps {
 }
 
 const viewsPermitidas: Record<Vendedor['cargo'], ViewType[]> = {
-  gerente: ['dashboard', 'aprovacao', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'social', 'integracoes', 'equipe', 'relatorios', 'trafico', 'templates', 'treinamento', 'produtos', 'pedidos', 'assinaturas', 'implantacoes', 'ia', 'ia-contexto', 'criar-automacao', 'configuracao-tarefas', 'configuracao-mensagens', 'protocolos', 'sac', 'motor-ia'],
-  vendedor: ['dashboard', 'ia', 'funil', 'clientes', 'tarefas', 'missao', 'mapa', 'templates', 'treinamento', 'protocolos'],
-  sdr: ['ia', 'funil', 'clientes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'templates', 'treinamento', 'pedidos', 'protocolos'],
+  gerente: ['dashboard', 'aprovacao', 'funil', 'clientes', 'automacoes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'missao', 'integracoes', 'equipe', 'relatorios', 'trafico', 'treinamento', 'produtos', 'pedidos', 'assinaturas', 'implantacoes', 'ia', 'ia-contexto', 'protocolos', 'sac', 'motor-ia'],
+  vendedor: ['dashboard', 'ia', 'funil', 'clientes', 'tarefas', 'missao', 'mapa', 'treinamento', 'protocolos'],
+  sdr: ['ia', 'funil', 'clientes', 'mapa', 'prospeccao', 'baseleads', 'tarefas', 'treinamento', 'pedidos', 'protocolos'],
 }
 
 const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
   { id: 'dashboard', icon: HomeIcon, label: 'Dashboard' },
   { id: 'ia', icon: SparklesIcon, label: 'Assistente IA' },
   { id: 'ia-contexto', icon: DocumentTextIcon, label: 'Contexto IA' },
-  { id: 'criar-automacao', icon: CogIcon, label: 'Criar Automação' },
   { id: 'aprovacao', icon: ClipboardDocumentCheckIcon, label: 'Aprovação de Pedidos' },
   { id: 'funil', icon: FunnelIcon, label: 'Funil Comercial' },
   { id: 'clientes', icon: UserGroupIcon, label: 'Clientes' },
@@ -59,15 +58,11 @@ const navItems: { id: ViewType; icon: React.ElementType; label: string }[] = [
   { id: 'missao', icon: FlagIcon, label: 'Missões' },
   { id: 'motor-ia', icon: CpuChipIcon, label: 'Motor de IA' },
   { id: 'mapa', icon: MapIcon, label: 'Mapa' },
-  { id: 'configuracao-tarefas', icon: Cog6ToothIcon, label: 'Automação Tarefas' },
-  { id: 'configuracao-mensagens', icon: ChatBubbleLeftIcon, label: 'Mensagens Auto' },
   { id: 'produtos', icon: CubeIcon, label: 'Produtos' },
-  { id: 'templates', icon: DocumentTextIcon, label: 'Templates' },
   { id: 'treinamento', icon: AcademicCapIcon, label: 'Academia de Vendas' },
   { id: 'automacoes', icon: PaperAirplaneIcon, label: 'Automações' },
   { id: 'prospeccao', icon: MagnifyingGlassIcon, label: 'Prospecção' },
   { id: 'baseleads', icon: BeakerIcon, label: 'Base de Leads RF' },
-  { id: 'social', icon: MagnifyingGlassIcon, label: 'Busca Social' },
   { id: 'integracoes', icon: SparklesIcon, label: 'Integrações' },
   { id: 'equipe', icon: UserGroupIcon, label: 'Equipe' },
   { id: 'relatorios', icon: ChartBarIcon, label: 'Relatórios' },

@@ -53,6 +53,20 @@ export interface SessaoTreinamento {
 
 type Aba = 'inicio' | 'home' | 'roleplay' | 'produtos' | 'quiz' | 'historico' | 'gerente' | 'config' | 'ligar' | 'candidatos'
 
+// Avatar do cliente no roleplay: círculo colorido com iniciais —
+// não depende de fonte de emoji do sistema (caixas quebradas no Windows)
+function PersonaAvatar({ nome, size = 'md' }: { nome?: string; size?: 'sm' | 'md' | 'lg' }) {
+  const cores = ['bg-indigo-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500', 'bg-sky-500', 'bg-violet-500']
+  const cor = cores[(nome || '?').charCodeAt(0) % cores.length]
+  const inicial = (nome || '?').trim().charAt(0).toUpperCase()
+  const sz = size === 'sm' ? 'w-6 h-6 text-[11px]' : size === 'lg' ? 'w-10 h-10 text-lg' : 'w-8 h-8 text-sm'
+  return (
+    <span className={`${sz} ${cor} rounded-full inline-flex items-center justify-center text-white font-bold flex-shrink-0 select-none`}>
+      {inicial}
+    </span>
+  )
+}
+
 const DEFAULT_MODULES: ModuloTreinamento[] = [
   { id: 1, ordem: 0, ativo: true, titulo: 'Abertura & Conexão', descricao: 'Captar atenção nos primeiros 30s e criar rapport', objetivo: 'Objetivo: o cliente concorda em ouvir a proposta.', emoji: '', dificuldade: 'Iniciante', promptInstrucoes: '', createdAt: '', updatedAt: '' },
   { id: 2, ordem: 1, ativo: true, titulo: 'Qualificação BANT', descricao: 'Descobrir orçamento, autoridade, necessidade e timing', objetivo: 'Objetivo: entender o perfil completo antes de propor.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
@@ -537,7 +551,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
           {/* Info bar */}
           <div className="flex items-center justify-between bg-white dark:bg-gray-800 rounded-xl px-4 py-2.5 border border-gray-200 dark:border-gray-700 shadow-sm flex-shrink-0">
             <div className="flex items-center gap-3">
-              <span className="text-2xl">{perfis.find(p => p.id === perfilId)?.emoji}</span>
+              <PersonaAvatar nome={perfis.find(p => p.id === perfilId)?.nome} size="lg" />
               <div>
                 <p className="text-sm font-bold text-gray-900 dark:text-gray-100">{perfis.find(p => p.id === perfilId)?.nome}</p>
                 <p className="text-xs text-gray-400">{modulos.find(m => m.id === moduloId)?.titulo}</p>
@@ -559,7 +573,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
             {msgs.map((m, i) => (
               <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 {m.role === 'assistant' && (
-                  <span className="text-xl mr-2 flex-shrink-0 mt-1">{perfis.find(p => p.id === perfilId)?.emoji}</span>
+                  <span className="mr-2 mt-1 flex-shrink-0"><PersonaAvatar nome={perfis.find(p => p.id === perfilId)?.nome} /></span>
                 )}
                 <div className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${m.role === 'user' ? 'bg-primary-600 text-white rounded-br-sm' : 'bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-200 dark:border-gray-700 shadow-sm rounded-bl-sm'}`}>
                   {m.content}
@@ -568,7 +582,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
             ))}
             {loading && (
               <div className="flex justify-start">
-                <span className="text-xl mr-2 flex-shrink-0">{perfis.find(p => p.id === perfilId)?.emoji}</span>
+                <span className="mr-2 flex-shrink-0"><PersonaAvatar nome={perfis.find(p => p.id === perfilId)?.nome} /></span>
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl px-4 py-3 flex items-center gap-1.5">
                   {[0,1,2].map(i => <span key={i} className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />)}
                 </div>

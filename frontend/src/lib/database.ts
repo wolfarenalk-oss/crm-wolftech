@@ -286,6 +286,12 @@ function vendedorFromDb(row: any): Vendedor {
     metaConversao: Number(row.meta_conversao) || 0,
     ativo: row.ativo,
     usuario: row.email, // usuario = email no Supabase Auth
+    auth_id: row.auth_id || null,
+    funcao: row.funcao || 'nao_definida',
+    vinculo: row.vinculo || null,
+    academiaFase: row.academia_fase || 'reciclagem',
+    academiaTermoVersao: row.academia_termo_versao || null,
+    academiaTermoAceitoEm: row.academia_termo_aceito_em || null,
   }
 }
 

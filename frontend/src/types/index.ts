@@ -406,6 +406,12 @@ export interface Vendedor {
   metaLeads: number
   metaConversao: number
   ativo: boolean
+  auth_id?: string | null
+  funcao?: 'nao_definida' | 'vendedor_industria' | 'executiva_contas' | 'interno' | 'rca' | null
+  vinculo?: string | null
+  academiaFase?: 'reciclagem' | 'formacao' | 'diagnostico' | 'adaptavel' | null
+  academiaTermoVersao?: string | null
+  academiaTermoAceitoEm?: string | null
 }
 
 export interface ItemPedido {

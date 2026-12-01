@@ -26,10 +26,13 @@ import { callAI } from '../../lib/gemini'
 import type { AIMessage } from '../../lib/gemini'
 import { saveRoleplaySession, fetchRoleplayHistory, fetchRoleplayHistoryGerente } from '../../lib/botApi'
 import { fetchModulosTreinamento, fetchPerfisTreinamento, fetchVendedores } from '../../lib/database'
+import { supabase } from '../../lib/supabase'
 import { CATALOGO_PRODUTOS, MANIFESTO_COMERCIAL_WOLF, REGRAS_ARENA_WOLF, TEXTO_CATALOGO } from '../../data/aiContext'
 import type { Vendedor, Produto, ModuloTreinamento, PerfilTreinamento } from '../../types'
 import ConfiguracaoAcademiaView from './ConfiguracaoAcademiaView'
 import AcademiaCandidatosPanel from './AcademiaCandidatosPanel'
+import { AcademiaInicio, AcademiaBiblioteca, AcademiaGerenteTrilha, AcademiaConfigRodada1 } from './AcademiaRodada1'
+import { verificarAcessoAcademia } from '../../lib/academia'
 
 interface MsgChat {
   role: 'user' | 'assistant'
@@ -48,36 +51,34 @@ export interface SessaoTreinamento {
   createdAt: string
 }
 
-type Aba = 'home' | 'roleplay' | 'produtos' | 'quiz' | 'historico' | 'gerente' | 'config' | 'ligar' | 'candidatos'
+type Aba = 'inicio' | 'home' | 'roleplay' | 'produtos' | 'quiz' | 'historico' | 'gerente' | 'config' | 'ligar' | 'candidatos'
 
 const DEFAULT_MODULES: ModuloTreinamento[] = [
-  { id: 1, ordem: 0, ativo: true, titulo: 'Abertura & Conexão', descricao: 'Captar atenção nos primeiros 30s e criar rapport', objetivo: 'Objetivo: o cliente concorda em ouvir a proposta.', emoji: '📞', dificuldade: 'Iniciante', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 2, ordem: 1, ativo: true, titulo: 'Qualificação BANT', descricao: 'Descobrir orçamento, autoridade, necessidade e timing', objetivo: 'Objetivo: entender o perfil completo antes de propor.', emoji: '🔍', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 3, ordem: 2, ativo: true, titulo: 'Objeção: Preço', descricao: 'Lidar com "está caro" e "o concorrente é mais barato"', objetivo: 'Objetivo: reverter objeção de preço e avançar.', emoji: '💸', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 4, ordem: 3, ativo: true, titulo: 'Objeção: Prazo & Implantação', descricao: 'Negociar prazos de pagamento e modalidade de entrega', objetivo: 'Objetivo: fechar condições comerciais favoráveis.', emoji: '📅', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 5, ordem: 4, ativo: true, titulo: 'Agendamento de Demo', descricao: 'Converter interesse em demonstração agendada com follow-up', objetivo: 'Objetivo: cliente aceita agendar uma demo com data definida.', emoji: '💻', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 6, ordem: 5, ativo: true, titulo: 'Fechamento & Próximo Passo', descricao: 'Propor ação concreta sem ser agressivo', objetivo: 'Objetivo: cliente confirma pedido ou agenda próxima etapa.', emoji: '🤝', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 7, ordem: 6, ativo: true, titulo: 'Pós-Venda & Fidelização', descricao: 'Garantir satisfação e abrir oportunidade de recompra', objetivo: 'Objetivo: cliente satisfeito e nova compra agendada.', emoji: '🌟', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 8, ordem: 7, ativo: true, titulo: 'Roleplay Livre', descricao: 'Simule uma call completa do zero ao fechamento', objetivo: 'Objetivo: conduzir toda a jornada comercial.', emoji: '🎯', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 1, ordem: 0, ativo: true, titulo: 'Abertura & Conexão', descricao: 'Captar atenção nos primeiros 30s e criar rapport', objetivo: 'Objetivo: o cliente concorda em ouvir a proposta.', emoji: '', dificuldade: 'Iniciante', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 2, ordem: 1, ativo: true, titulo: 'Qualificação BANT', descricao: 'Descobrir orçamento, autoridade, necessidade e timing', objetivo: 'Objetivo: entender o perfil completo antes de propor.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 3, ordem: 2, ativo: true, titulo: 'Objeção: Preço', descricao: 'Lidar com "está caro" e "o concorrente é mais barato"', objetivo: 'Objetivo: reverter objeção de preço e avançar.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 4, ordem: 3, ativo: true, titulo: 'Objeção: Prazo & Implantação', descricao: 'Negociar prazos de implantação e condições de go-live', objetivo: 'Objetivo: fechar condições favoráveis de implantação.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 5, ordem: 4, ativo: true, titulo: 'Agendamento de Demo', descricao: 'Converter interesse em demonstração agendada com data confirmada', objetivo: 'Objetivo: cliente aceita agendar demo com data e hora definidas.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 6, ordem: 5, ativo: true, titulo: 'Fechamento & Próximo Passo', descricao: 'Propor ação concreta sem ser agressivo', objetivo: 'Objetivo: cliente confirma pedido ou agenda próxima etapa.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 7, ordem: 6, ativo: true, titulo: 'Pós-Venda & Fidelização', descricao: 'Garantir satisfação e abrir oportunidade de recompra', objetivo: 'Objetivo: cliente satisfeito e nova compra agendada.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 8, ordem: 7, ativo: true, titulo: 'Roleplay Livre', descricao: 'Simule uma call completa do zero ao fechamento', objetivo: 'Objetivo: conduzir toda a jornada comercial.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
 ]
 
 const DEFAULT_PROFILES: PerfilTreinamento[] = [
-  { id: 1, ordem: 0, ativo: true, nome: 'João da Silva', negocio: 'Clínica Vida Plena', emoji: '🏥', dor: 'agenda desorganizada e equipe sem CRM', estilo: 'direto, impaciente, foco total em resultado e prazo', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 2, ordem: 1, ativo: true, nome: 'Carlos Mendes', negocio: 'Agência Nexus Digital', emoji: '📱', dor: 'leads entram e esfriam sem follow-up', estilo: 'técnico, detalhista, compara ferramentas e integrações', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 3, ordem: 2, ativo: true, nome: 'Márcio Ferreira', negocio: 'Rede FrioPar Facilities', emoji: '🏢', dor: 'processo de compra burocrático e múltiplos aprovadores', estilo: 'corporativo, frio, pede proposta formal e SLA garantido', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 4, ordem: 3, ativo: true, nome: 'Ana Lima', negocio: 'Clínica Estética Belle', emoji: '💆', dor: 'clientes exigentes que pedem pacotes personalizados', estilo: 'sofisticada, exige excelência, pergunta sobre cases e diferenciais', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 5, ordem: 4, ativo: true, nome: 'Roberto Costa', negocio: 'Loja de Materiais Costa', emoji: '🛠️', dor: 'equipe de vendas sem processo nem funil', estilo: 'negociador nato, sempre pede desconto e prazo maior', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 1, ordem: 0, ativo: true, nome: 'João da Silva', negocio: 'Distribuidora Estrela', emoji: '📦', dor: 'equipe comercial desorganizada, perde follow-ups e não sabe o que cada vendedor faz', estilo: 'direto, impaciente, foco total em preço e resultado rápido', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 2, ordem: 1, ativo: true, nome: 'Carlos Mendes', negocio: 'Imobiliária Nexus', emoji: '🏠', dor: 'leads dos portais somem sem atendimento e corretores não registram nada', estilo: 'técnico, detalhista, compara com outras ferramentas que já testou', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 3, ordem: 2, ativo: true, nome: 'Márcio Ferreira', negocio: 'Indústria MetalPar', emoji: '🏭', dor: 'processo comercial depende inteiramente dele e não escala', estilo: 'corporativo, frio, pede proposta formal e garantias de retorno', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 4, ordem: 3, ativo: true, nome: 'Ana Lima', negocio: 'Clínica Estética Belle', emoji: '💇', dor: 'agenda com horários vagos e clientes que nunca mais voltam', estilo: 'sofisticada, exige excelência, pergunta sobre resultados concretos e cases', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 5, ordem: 4, ativo: true, nome: 'Roberto Costa', negocio: 'Restaurante Sabor Mineiro', emoji: '🍝', dor: 'volume alto de pedidos mas zero controle de clientes e recorrência', estilo: 'negociador nato, sempre pede desconto e condições melhores', promptInstrucoes: '', createdAt: '', updatedAt: '' },
 ]
 
 const PRODUTOS_WOLF = CATALOGO_PRODUTOS.map(p => ({
   nome: p.nome,
   categoria: `${p.linha} — ${p.categoria}`,
-  destaque: `Desempenho superior em ${p.aplicacoes.toLowerCase()}`,
+  destaque: `Indicado para ${p.aplicacoes.toLowerCase()}`,
   preco: 'Sob consulta',
   aplicacao: p.aplicacoes,
-  dif: p.formato && p.ticket
-    ? `${p.formato} — investimento ${p.ticket}`
-    : `solução de ${p.categoria.toLowerCase()} para ${p.aplicacoes.toLowerCase()}`,
+  dif: `solução ${p.categoria.toLowerCase()} indicada para ${p.aplicacoes.toLowerCase()}`,
 }))
 
 export default function TreinamentoView({
@@ -89,7 +90,8 @@ export default function TreinamentoView({
   isGerente: boolean
   produtos?: Produto[]
 }) {
-  const [aba, setAba] = useState<Aba>('home')
+  const [aba, setAba] = useState<Aba>('inicio')
+  const [acessoAcademia, setAcessoAcademia] = useState(true)
   const [modulos, setModulos] = useState<ModuloTreinamento[]>(DEFAULT_MODULES)
   const [perfis, setPerfis] = useState<PerfilTreinamento[]>(DEFAULT_PROFILES)
   const [moduloId, setModuloId] = useState<number | null>(DEFAULT_MODULES[0]?.id ?? null)
@@ -118,9 +120,30 @@ export default function TreinamentoView({
   const [filtroNotaMin, setFiltroNotaMin] = useState('')
   const [filtroNotaMax, setFiltroNotaMax] = useState('')
   const [filtroModuloId, setFiltroModuloId] = useState('')
+  const [bibliotecaIA, setBibliotecaIA] = useState('')
   const chatRef = useRef<HTMLDivElement>(null)
   const timerRef = useRef<NodeJS.Timeout | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    let ativo = true
+    if (vendedor?.id) verificarAcessoAcademia(vendedor).then(x => { if (ativo) setAcessoAcademia(x) }).catch(() => {})
+    return () => { ativo = false }
+  }, [vendedor?.id, vendedor?.funcao])
+
+  useEffect(() => {
+    if (!acessoAcademia && aba !== 'inicio') setAba('inicio')
+  }, [acessoAcademia, aba])
+
+  useEffect(() => {
+    const carregarBibliotecaIA = async () => {
+      try {
+        const { data } = await supabase.from('academia_biblioteca').select('titulo,secao,conteudo,url').eq('status','aprovado')
+        setBibliotecaIA((data||[]).map((x:any)=>`- [${x.secao}] ${x.titulo}: ${x.conteudo||x.url||''}`).join(String.fromCharCode(10)))
+      } catch { setBibliotecaIA('') }
+    }
+    void carregarBibliotecaIA()
+  }, [])
 
   useEffect(() => {
     const mapSessao = (s: any): SessaoTreinamento & { vendedorNome?: string } => ({
@@ -187,13 +210,9 @@ export default function TreinamentoView({
   const sistemaTreinamento = useCallback(() => {
     const modulo = modulos.find(m => m.id === moduloId)
     const perfil = perfis.find(p => p.id === perfilId)
-    const contextoComercial = `${MANIFESTO_COMERCIAL_WOLF}\n\n${REGRAS_ARENA_WOLF}`
-    const produtosCrmTexto = produtos
-      .map(p => `- ${p.nome} (${p.categoria}) | ${p.descricao || ''} | ${p.preco > 0 ? `R$ ${p.preco.toFixed(2)}/${p.unidade}` : 'preço sob consulta'} | SKU: ${p.sku || '-'} | peso: ${p.pesoKg ?? '-'}kg | ${p.ativo ? 'ativo' : 'inativo'}`)
-      .join('\n')
     const instrucoesModulo = modulo?.promptInstrucoes ? `INSTRUÇÕES ESPECÍFICAS DESTE MÓDULO:\n${modulo.promptInstrucoes}\n` : ''
     const instrucoesPerfil = perfil?.promptInstrucoes ? `INSTRUÇÕES ESPECÍFICAS DESTE PERFIL:\n${perfil.promptInstrucoes}\n` : ''
-    return `Você é um CLIENTE em um roleplay de treinamento de vendas para vendedores da Wolf Tech, grupo de tecnologia e serviços digitais.
+    return `Você é um CLIENTE em um roleplay de treinamento de vendas para vendedores da Wolf Tech, empresa que vende CRM e automação com inteligência artificial para PMEs.
 
 PERSONAGEM: ${perfil?.nome} (${perfil?.negocio})
 PERFIL: ${perfil?.estilo}
@@ -202,11 +221,10 @@ DOR PRINCIPAL: ${perfil?.dor}
 MÓDULO DO TREINO: "${modulo?.titulo}"
 ${modulo?.objetivo}
 
-CATÁLOGO DE SERVIÇOS ARENA WOLF (você pode mencionar interesse em alguns):
-${TEXTO_CATALOGO}
+CONTEÚDO APROVADO DA BIBLIOTECA DA ACADEMIA (única fonte permitida de fatos):
+${bibliotecaIA || 'Nenhum conteúdo aprovado cadastrado ainda.'}
 
-PRODUTOS CADASTRADOS NO CRM (referência real de todos os produtos):
-${produtosCrmTexto}
+REGRA OBRIGATÓRIA DA ACADEMIA: se uma informação comercial/produto/preço/prazo/composição não estiver no conteúdo aprovado acima, ela é não confirmada. Nunca invente composição, rendimento, preço, prazo ou condição.
 
 REGRAS DO ROLEPLAY:
 1. Fique SEMPRE no personagem. Não quebre o personagem.
@@ -232,12 +250,10 @@ REGRAS PARA A NOTA FINAL:
 - A nota final é uma média PONDERADA dos critérios, com ênfase no que o módulo exige.
 - Você DEVE justificar a nota no "feedback_geral", citando exemplos reais do transcript.
 
-CONTEXTO COMERCIAL E REGRAS QUE OS VENDEDORES SEGUEM (você reage a eles):
-${contextoComercial}
 
 ${instrucoesModulo}${instrucoesPerfil}
 Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor da Wolf Tech. Responda como se estivesse digitando no celular, de forma natural, objetiva e no ritmo de uma conversa por mensagem.`
-  }, [moduloId, perfilId, modulos, perfis, produtos])
+  }, [moduloId, perfilId, modulos, perfis, bibliotecaIA])
 
   const iniciarSessao = async () => {
     if (!moduloId) return
@@ -257,7 +273,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
       )
       setMsgs([{ role: 'assistant', content: resp, ts: Date.now() }])
     } catch {
-      setMsgs([{ role: 'assistant', content: 'ð© *nova mensagem* Olá, quem é?', ts: Date.now() }])
+      setMsgs([{ role: 'assistant', content: '� *nova mensagem* Olá, quem é?', ts: Date.now() }])
     }
     setLoading(false)
     setTimeout(() => inputRef.current?.focus(), 100)
@@ -324,27 +340,35 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
     setQuizLoading(true)
     setQuizFeedback(null)
     setQuizResp('')
-    const produtosTexto = PRODUTOS_WOLF.map(p =>
-      `${p.nome}: ${p.dif}. Aplicação: ${p.aplicacao}.`
-    ).join('\n')
+    const fonteAprovada = bibliotecaIA
+    if (!fonteAprovada.trim()) {
+      setQuizPergunta('Não posso confirmar: ainda não há conteúdo aprovado na Biblioteca para gerar o quiz.')
+      setQuizLoading(false)
+      return
+    }
     try {
       const resp = await callAI(
-        [{ role: 'user', content: 'Gere UMA pergunta de quiz sobre os produtos Wolf Tech. Apenas a pergunta, sem resposta.' }],
-        `Você é um treinador de vendas da Wolf Tech. Catálogo:\n${produtosTexto}\nCrie perguntas práticas sobre aplicações, diferenciais e argumentos de venda.`
+        [{ role: 'user', content: 'Gere UMA pergunta de quiz prática usando somente o conteúdo aprovado enviado. Apenas a pergunta, sem resposta.' }],
+        `Você é um treinador de vendas da Wolf Tech. Use exclusivamente este conteúdo aprovado da Biblioteca:\n${fonteAprovada}\nCrie perguntas práticas sobre aplicações, diferenciais e argumentos de venda. Se a informação não estiver no conteúdo, diga que não pode confirmar. Nunca invente composição, rendimento, preço, prazo ou condição.`
       )
       setQuizPergunta(resp)
-    } catch { setQuizPergunta('Qual é o principal benefício do Wolf CRM para o time comercial?') }
+    } catch { setQuizPergunta('Não posso confirmar: não foi possível consultar o conteúdo aprovado da Biblioteca agora.') }
     setQuizLoading(false)
   }
 
   const responderQuiz = async () => {
     if (!quizResp.trim() || quizLoading) return
     setQuizLoading(true)
-    const produtosTexto = PRODUTOS_WOLF.map(p => `${p.nome}: ${p.dif}. Aplicação: ${p.aplicacao}.`).join('\n')
+    const fonteAprovada = bibliotecaIA
+    if (!fonteAprovada.trim()) {
+      setQuizFeedback('Não posso confirmar: ainda não há conteúdo aprovado na Biblioteca para avaliar a resposta.')
+      setQuizLoading(false)
+      return
+    }
     try {
       const resp = await callAI(
         [{ role: 'user', content: `Pergunta: ${quizPergunta}\nResposta do vendedor: ${quizResp}\n\nAvalie a resposta e dê feedback construtivo em 2-3 linhas.` }],
-        `Você é um treinador de vendas da Wolf Tech. Catálogo:\n${produtosTexto}`
+        `Você é um treinador de vendas da Wolf Tech. Avalie usando exclusivamente este conteúdo aprovado da Biblioteca:\n${fonteAprovada}\nSe a informação não estiver no conteúdo, diga que não pode confirmar. Nunca invente composição, rendimento, preço, prazo ou condição.`
       )
       setQuizFeedback(resp)
     } catch { setQuizFeedback('Não foi possível avaliar agora.') }
@@ -390,7 +414,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                 <ArrowLeftIcon className="h-5 w-5" />
               </button>
             )}
-            <div className="p-1.5 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg">
+            <div className="p-1.5 bg-primary-700 rounded-lg">
               <AcademicCapIcon className="h-5 w-5 text-white" />
             </div>
             <div>
@@ -399,11 +423,12 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
             </div>
           </div>
           <div className="flex items-center gap-1">
-            {(['home', 'ligar', 'produtos', 'quiz', 'historico', ...(isGerente ? ['gerente', 'candidatos', 'config'] : [])] as Aba[]).map(a => {
+            {((!acessoAcademia ? ['inicio'] : ['inicio', 'home', 'ligar', 'produtos', 'quiz', 'historico', ...(isGerente ? ['gerente', 'candidatos', 'config'] : [])]) as Aba[]).map(a => {
               const labels: Record<string, { icon: React.ReactNode; label: string }> = {
+                inicio: { icon: <AcademicCapIcon className="h-4 w-4" />, label: 'Início' },
                 home: { icon: <PlayIcon className="h-4 w-4" />, label: 'Treinar' },
                 ligar: { icon: <PhoneIcon className="h-4 w-4" />, label: 'Ligar' },
-                produtos: { icon: <BookOpenIcon className="h-4 w-4" />, label: 'Produtos' },
+                produtos: { icon: <BookOpenIcon className="h-4 w-4" />, label: 'Biblioteca' },
                 quiz: { icon: <SparklesIcon className="h-4 w-4" />, label: 'Quiz IA' },
                 historico: { icon: <ClockIcon className="h-4 w-4" />, label: 'Histórico' },
                 gerente: { icon: <ChartBarIcon className="h-4 w-4" />, label: 'Gerente' },
@@ -421,6 +446,9 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
           </div>
         </div>
       </div>
+
+      {aba === 'inicio' && <AcademiaInicio vendedor={vendedor} irTreinar={() => setAba('home')} totalTreinos={totalTreinos} minutosTotais={minutosTotais} />}
+      {aba === 'produtos' && <AcademiaBiblioteca canEdit={isGerente} />}
 
       {/* ─── HOME ────────────────────────────────────────────── */}
       {aba === 'home' && (
@@ -487,7 +515,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
               </div>
 
               <button onClick={iniciarSessao} disabled={!moduloId}
-                className="w-full py-3.5 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white rounded-xl font-bold shadow-lg hover:shadow-xl disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
+                className="w-full py-3.5 bg-primary-700 hover:bg-primary-800 text-white rounded-xl font-bold shadow-lg hover:shadow-xl disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2">
                 <ChatBubbleLeftRightIcon className="h-5 w-5" />
                 {moduloId ? 'Iniciar Roleplay' : 'Selecione um módulo'}
               </button>
@@ -536,9 +564,6 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                 <div className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${m.role === 'user' ? 'bg-primary-600 text-white rounded-br-sm' : 'bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-200 dark:border-gray-700 shadow-sm rounded-bl-sm'}`}>
                   {m.content}
                 </div>
-                {m.role === 'user' && (
-                  <span className="text-xl ml-2 flex-shrink-0 mt-1">🧑‍💼</span>
-                )}
               </div>
             ))}
             {loading && (
@@ -570,7 +595,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
       {aba === 'roleplay' && feedbackObj && (
         <div className="flex-1 max-w-2xl mx-auto w-full px-4 py-6">
           <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg overflow-hidden">
-            <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 text-center">
+            <div className="bg-emerald-600 text-white p-6 text-center">
               <TrophyIcon className="h-12 w-12 mx-auto mb-2" />
               <h2 className="text-2xl font-bold">Roleplay Concluído!</h2>
               <p className="text-green-100 text-sm">Análise de Performance</p>
@@ -630,9 +655,9 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
       )}
 
       {/* ─── CATÁLOGO DE PRODUTOS ─────────────────────────────── */}
-      {aba === 'produtos' && !produtoVer && (
+      {false && aba === 'produtos' && !produtoVer && (
         <div className="flex-1 max-w-5xl mx-auto w-full px-4 py-6">
-          <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-1">Catálogo de Produtos Wolf Tech</h2>
+          <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-1">Catálogo de Serviços Wolf Tech</h2>
           <p className="text-sm text-gray-500 mb-5">Conheça cada produto e seus argumentos de venda antes de entrar numa ligação.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {PRODUTOS_WOLF.map((p, i) => (
@@ -652,13 +677,13 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
       )}
 
       {/* PRODUTO DETALHE */}
-      {aba === 'produtos' && produtoVer && (
+      {false && aba === 'produtos' && produtoVer && (
         <div className="flex-1 max-w-2xl mx-auto w-full px-4 py-6">
           <button onClick={() => setProdutoVer(null)} className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 mb-4">
             <ArrowLeftIcon className="h-4 w-4" /> Voltar ao catálogo
           </button>
           <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg overflow-hidden">
-            <div className="bg-gradient-to-br from-primary-500 to-primary-700 p-6 text-white">
+            <div className="bg-primary-700 p-6 text-white">
               <span className="text-xs bg-white/20 px-2 py-0.5 rounded-full">{produtoVer.categoria}</span>
               <h2 className="text-xl font-bold mt-2">{produtoVer.nome}</h2>
               <p className="text-primary-200 text-sm mt-1">{produtoVer.destaque}</p>
@@ -667,7 +692,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
               {[
                 { label: 'Preço Referência', value: produtoVer.preco },
                 { label: 'Aplicações', value: produtoVer.aplicacao },
-                { label: '⭐ Diferencial de Venda', value: produtoVer.dif },
+                { label: 'Diferencial de Venda', value: produtoVer.dif },
               ].map(row => (
                 <div key={row.label} className="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
                   <p className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1">{row.label}</p>
@@ -697,7 +722,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
           </div>
           {!quizAtivo && !quizPergunta && (
             <button onClick={() => { setQuizAtivo(true); gerarQuiz() }}
-              className="w-full py-4 bg-gradient-to-r from-purple-600 to-primary-600 text-white rounded-xl font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+              className="w-full py-4 bg-primary-700 text-white rounded-xl font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
               <SparklesIcon className="h-5 w-5" />Gerar Pergunta com IA
             </button>
           )}
@@ -818,7 +843,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                     <div className="max-h-64 overflow-y-auto space-y-2 border border-gray-200 dark:border-gray-700 rounded-xl p-3 bg-gray-50 dark:bg-gray-900">
                       {sessaoHistoricoVer.msgs.map((msg, i) => (
                         <p key={i} className={`text-xs ${msg.role === 'user' ? 'text-primary-700 dark:text-primary-300' : 'text-gray-600 dark:text-gray-400'}`}>
-                          <span className="font-bold">{msg.role === 'user' ? 'ð§âð¼ Você' : `${p?.emoji} ${p?.nome?.split(' ')[0]}`}:</span> {msg.content}
+                          <span className="font-bold">{msg.role === 'user' ? 'Você' : `${p?.emoji} ${p?.nome?.split(' ')[0]}`}:</span> {msg.content}
                         </p>
                       ))}
                     </div>
@@ -829,7 +854,8 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
           </div>
         </div>
       )}
-      {aba === 'gerente' && (
+      {aba === 'gerente' && <AcademiaGerenteTrilha />}
+      {false && aba === 'gerente' && (
         <div className="flex-1 max-w-6xl mx-auto w-full px-4 py-6 space-y-4">
           <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">Histórico de Treinamentos — Visão Gerente</h2>
           <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-200 dark:border-gray-700 shadow-sm">
@@ -909,13 +935,23 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
       )}
 
       {aba === 'config' && (
-        <ConfiguracaoAcademiaView
-          isGerente={isGerente}
-          modulos={modulos}
-          perfis={perfis}
-          setModulos={setModulos}
-          setPerfis={setPerfis}
-        />
+        <>
+          <AcademiaConfigRodada1 vendedores={gerenteVendedores.length?gerenteVendedores:[vendedor]} />
+          <div className="max-w-7xl mx-auto w-full px-4 pb-6">
+            <details className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+              <summary className="cursor-pointer font-semibold text-sm text-gray-700 dark:text-gray-200">Configuração legada de roleplay — módulos e perfis usados em Treinar/Ligar</summary>
+              <div className="mt-4">
+                <ConfiguracaoAcademiaView
+                  isGerente={isGerente}
+                  modulos={modulos}
+                  perfis={perfis}
+                  setModulos={setModulos}
+                  setPerfis={setPerfis}
+                />
+              </div>
+            </details>
+          </div>
+        </>
       )}
 
       {/* ─── ABA LIGAR — SIMULAÇÃO DE LIGAÇÃO POR VOZ ──────── */}
@@ -932,6 +968,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
             historico={historico}
             setHistorico={setHistorico}
             produtos={produtos}
+            bibliotecaIA={bibliotecaIA}
           />
         </ConversationProvider>
       )}
@@ -941,19 +978,10 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
 
 // ─── COMPONENTE LIGAR (usa useConversation do ElevenLabs) ───────────
 const ELEVENLABS_AGENT_ID = import.meta.env.VITE_ELEVENLABS_AGENT_ID || ''
-const VOZ_MASCULINA = 'tgdUjOYNdMYKFLKpkiG6' // Victor — brasileiro conversacional, calmo
-const VOZ_FEMININA = 'P5sGFFRJfG9S2mevGUay' // Jhenyfer — brasileira natural
-// Voz natural distinta por persona — cada cliente soa como uma pessoa diferente
-// ATENÇÃO: vozes com "live moderation" são bloqueadas para agentes (queda instantânea)
-const VOZ_POR_PERFIL: Record<number, string> = {
-  1: '6PhbMr9YjdeOaTNz9y24', // João (direto, impaciente) → Davi Leão — natural, energético
-  2: 'cCd5pjwRv69hyjEKrf0o', // Carlos (técnico, detalhista) → Renan Matheus — natural, acessível
-  3: '1DXriIY2zhyCt1cj8onn', // Márcio (corporativo, frio) → Cirilo — firme, tom médio-grave
-  4: 'P5sGFFRJfG9S2mevGUay', // Ana (sofisticada) → Jhenyfer — feminina natural
-  5: 'KbMqd9nQU3VmbdKwrzfS', // Roberto (negociador) → Augusto Norte — grave, experiente
-}
+const VOZ_MASCULINA = 'aU2vcrnwi348Gnc2Y1si'
+const VOZ_FEMININA = 'RGymW84CSmfVugnA5tvA'
 
-export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, setPerfilId, vendedor, historico, setHistorico, produtos, onSaveSessao }: {
+export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, setPerfilId, vendedor, historico, setHistorico, produtos, bibliotecaIA = '', onSaveSessao }: {
   modulos: ModuloTreinamento[]
   perfis: PerfilTreinamento[]
   moduloId: number | null
@@ -964,6 +992,7 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
   historico: SessaoTreinamento[]
   setHistorico: (h: SessaoTreinamento[]) => void
   produtos: Produto[]
+  bibliotecaIA?: string
   onSaveSessao?: (sessao: SessaoTreinamento, perfilNome?: string) => Promise<void>
 }) {
   const [callStatus, setCallStatus] = useState<'idle' | 'connecting' | 'connected' | 'ended' | 'evaluating'>('idle')
@@ -1033,18 +1062,11 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
     }
 
     const contextoPerfil = perfilAtual
-      ? `Você é ${perfilAtual.nome}, dono(a) da ${perfilAtual.negocio}. Dor do cliente: ${perfilAtual.dor}. Estilo de conversa: ${perfilAtual.estilo}.`
-      : 'Você é um cliente genérico, dono de uma pequena empresa.'
-
-    const promptRoleplay = [
-      'PAPEL: Você é o CLIENTE que está RECEBENDO uma ligação de VENDAS. Quem ligou é um vendedor da Wolf Tech tentando vender o Wolf CRM (sistema de vendas com IA).',
-      'VOCÊ NÃO É VENDEDOR. Nunca ofereça, apresente ou venda nada. Nunca explique o produto — quem explica é o vendedor.',
-      contextoPerfil,
-      moduloAtual ? `CONTEXTO DO TREINO: ${moduloAtual.titulo} — ${moduloAtual.objetivo}` : '',
-      'COMPORTAMENTO: Reaja como um cliente real ocupado. Faça objeções naturais do seu perfil (preço, falta de tempo, "já uso outro sistema", "vou pensar", "me manda no WhatsApp"). Responda perguntas do vendedor conforme seu perfil — não facilite nem impossibilite demais.',
-      'Se o vendedor for bem, vá se abrindo aos poucos. Se for mal, encurte a conversa.',
-      'Fale em português brasileiro coloquial, frases curtas como numa ligação de verdade. Nunca narre ações, nunca saia do personagem.',
-    ].filter(Boolean).join('\n\n')
+      ? `Você é ${perfilAtual.nome} da ${perfilAtual.negocio}. Dor: ${perfilAtual.dor}. Estilo: ${perfilAtual.estilo}.`
+      : 'Você é um cliente genérico de indústria alimentícia.'
+    const contextoModulo = moduloAtual
+      ? `Módulo: ${moduloAtual.titulo} — ${moduloAtual.objetivo}`
+      : ''
 
     try {
       await conversation.startSession({
@@ -1052,7 +1074,11 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
         overrides: {
           agent: {
             prompt: {
-              prompt: promptRoleplay
+              prompt: `SESSÃO ATUAL:\nPERFIL: ${contextoPerfil}\n${contextoModulo}\n\nCOMECE: Atenda o telefone de forma natural como ${perfilAtual?.nome || 'o cliente'} faria.
+
+CONTEÚDO APROVADO DA BIBLIOTECA (única fonte de fatos):
+${bibliotecaIA.slice(0,6000) || 'Nenhum conteúdo aprovado cadastrado ainda.'}
+Se algo não estiver no conteúdo, trate como não confirmado.`
             },
             firstMessage: perfilAtual?.nome?.includes('João') ? 'Alô? Quem fala?'
               : perfilAtual?.nome?.includes('Carlos') ? 'Alô, pois não?'
@@ -1062,7 +1088,7 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
               : 'Alô?',
           },
           tts: {
-            voiceId: VOZ_POR_PERFIL[perfilAtual?.id ?? 0] || (isFeminino ? VOZ_FEMININA : VOZ_MASCULINA),
+            voiceId: isFeminino ? VOZ_FEMININA : VOZ_MASCULINA,
           },
         },
       })
@@ -1083,24 +1109,16 @@ export function LigarView({ modulos, perfis, moduloId, perfilId, setModuloId, se
     const transcriptTexto = transcriptFinal.map(m => `${m.role === 'user' ? 'VENDEDOR' : 'CLIENTE'}: ${m.text}`).join('\n')
     const duracaoFinal = Math.max(0, Math.floor((Date.now() - tempoInicio) / 1000))
 
-    const contextoComercial = `${MANIFESTO_COMERCIAL_WOLF}\n\n${REGRAS_ARENA_WOLF}`
-    const produtosCrmTexto = produtos
-      .map(p => `- ${p.nome} (${p.categoria}) | ${p.descricao || ''} | ${p.preco > 0 ? `R$ ${p.preco.toFixed(2)}/${p.unidade}` : 'preço sob consulta'}`)
-      .join('\n')
 
     const sistemaAvaliacao = `Você é um coach de vendas RIGOROSO da Wolf Tech. Você vai avaliar a performance de um vendedor em uma LIGAÇÃO TELEFÔNICA simulada.
 
 PERFIL DO CLIENTE: ${perfilAtual?.nome} (${perfilAtual?.negocio}) — Dor: ${perfilAtual?.dor}. Estilo: ${perfilAtual?.estilo}.
 MÓDULO: ${moduloAtual?.titulo} — ${moduloAtual?.objetivo}
 
-CATÁLOGO DE PRODUTOS:
-${TEXTO_CATALOGO}
+CONTEÚDO APROVADO DA BIBLIOTECA DA ACADEMIA (única fonte permitida de fatos):
+${bibliotecaIA || 'Nenhum conteúdo aprovado cadastrado ainda.'}
 
-PRODUTOS CRM:
-${produtosCrmTexto}
-
-CONTEXTO COMERCIAL:
-${contextoComercial}
+REGRA OBRIGATÓRIA: se uma informação comercial/produto/preço/prazo/composição não estiver no conteúdo aprovado acima, considere-a não confirmada e penalize invenção de composição, rendimento, preço, prazo ou condição.
 
 AVALIE e dê um FEEDBACK DETALHADO em JSON com este formato EXATO:
 {"nota": 6, "abertura": 5, "qualificacao": 6, "apresentacao": 7, "objecoes": 5, "fechamento": 6, "pontos_fortes": ["..."], "pontos_melhora": ["..."], "feedback_geral": "..."}
@@ -1166,7 +1184,7 @@ REGRAS PARA A NOTA FINAL:
       {callStatus === 'idle' && (
         <>
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mb-3">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-green-500 rounded-full mb-3">
               <PhoneIcon className="h-8 w-8 text-white" />
             </div>
             <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">Simulação de Ligação</h2>
@@ -1219,7 +1237,7 @@ REGRAS PARA A NOTA FINAL:
           )}
 
           <button onClick={iniciarLigacao} disabled={!moduloId || !perfilId}
-            className="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-xl font-bold text-base transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-lg shadow-green-500/20">
+            className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-base transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-3">
             <PhoneIcon className="h-6 w-6" />
             Iniciar Ligação
           </button>
@@ -1244,7 +1262,7 @@ REGRAS PARA A NOTA FINAL:
       {callStatus === 'connected' && (
         <div className="flex flex-col h-[calc(100vh-200px)] gap-4">
           {/* Header da ligação */}
-          <div className="bg-gradient-to-r from-green-600 to-emerald-700 rounded-2xl p-6 text-white text-center shadow-lg relative overflow-hidden">
+          <div className="bg-emerald-700 rounded-2xl p-6 text-white text-center shadow-lg relative overflow-hidden">
             <div className="absolute inset-0 opacity-10">
               {[...Array(3)].map((_, i) => (
                 <div key={i} className="absolute inset-0 rounded-full border border-white animate-ping" style={{ animationDelay: `${i * 0.5}s`, animationDuration: '2s' }} />
@@ -1297,7 +1315,7 @@ REGRAS PARA A NOTA FINAL:
 
           {/* Botão desligar */}
           <button onClick={encerrarLigacao}
-            className="w-full py-4 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl font-bold text-base transition-all flex items-center justify-center gap-3 shadow-lg shadow-red-500/20">
+            className="w-full py-4 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-base transition-all flex items-center justify-center gap-3">
             <PhoneIcon className="h-6 w-6 rotate-[135deg]" />
             Desligar
           </button>
@@ -1322,7 +1340,7 @@ REGRAS PARA A NOTA FINAL:
       {callStatus === 'ended' && (
         <div className="space-y-6">
           <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg overflow-hidden">
-            <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 text-center">
+            <div className="bg-emerald-600 text-white p-6 text-center">
               <TrophyIcon className="h-12 w-12 mx-auto mb-2" />
               <h2 className="text-2xl font-bold">Ligação Concluída!</h2>
               <p className="text-green-100 text-sm">Análise de Performance · {fmt(duracao)} com {perfilAtual?.nome}</p>

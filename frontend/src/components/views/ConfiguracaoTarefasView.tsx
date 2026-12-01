@@ -304,12 +304,12 @@ const GATILHOS = [
 
 // Tipos de tarefas
 const TIPOS_TAREFA = [
-  { key: 'ligacao', label: 'Ligação', icon: '📞' },
-  { key: 'email', label: 'E-mail', icon: '📧' },
-  { key: 'whatsapp', label: 'WhatsApp', icon: '💬' },
-  { key: 'reuniao', label: 'Reunião', icon: '🤝' },
-  { key: 'follow-up', label: 'Follow-up', icon: '🔄' },
-  { key: 'outro', label: 'Outro', icon: '📌' }
+  { key: 'ligacao', label: 'Ligação', icon: '' },
+  { key: 'email', label: 'E-mail', icon: '' },
+  { key: 'whatsapp', label: 'WhatsApp', icon: '' },
+  { key: 'reuniao', label: 'Reunião', icon: '' },
+  { key: 'follow-up', label: 'Follow-up', icon: '' },
+  { key: 'outro', label: 'Outro', icon: '' }
 ]
 
 interface ConfiguracaoTarefasViewProps {

@@ -38,7 +38,7 @@ function formatTime(dateStr: string): string {
   return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 }
 
-export default function ChatInterno({ loggedUser, vendedores, onClose, onUnreadChange }: ChatInternoProps) {  // eslint-disable-line
+export default function ChatInterno({ loggedUser, vendedores, onClose, onUnreadChange }: ChatInternoProps) { // eslint-disable-line
   const [selectedUser, setSelectedUser] = useState<Vendedor | null>(null)
   const [mensagens, setMensagens] = useState<ChatMensagem[]>([])
   const [inputText, setInputText] = useState('')
@@ -250,7 +250,7 @@ export default function ChatInterno({ loggedUser, vendedores, onClose, onUnreadC
               <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-gray-50">
                 {mensagens.length === 0 && (
                   <div className="flex items-center justify-center h-full">
-                    <p className="text-xs text-gray-400 text-center">Nenhuma mensagem ainda.<br />Diga olá! 👋</p>
+                    <p className="text-xs text-gray-400 text-center">Nenhuma mensagem ainda.<br />Diga olá! </p>
                   </div>
                 )}
                 {mensagens.map(msg => {

@@ -22,16 +22,16 @@ export default {
           900: '#111827',
         },
         primary: {
-          50: '#eef5ff',
-          100: '#d9e8ff',
-          200: '#b3d1ff',
-          300: '#85b4ff',
-          400: '#4DA6FF',
-          500: '#1A6FE8',
-          600: '#1457bd',
-          700: '#0A3A8A',
-          800: '#0a2d69',
-          900: '#0a1f47',
+          50: '#f0f2f8',
+          100: '#d9dff0',
+          200: '#b3bfe1',
+          300: '#8d9fd2',
+          400: '#6780c3',
+          500: '#3a5499',
+          600: '#2a3f7a',
+          700: '#1B2A5C',
+          800: '#152247',
+          900: '#0f1832',
         },
         success: {
           50: '#f0fdf4',
@@ -71,15 +71,15 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', '"Inter"', '"Segoe UI"', 'sans-serif'],
       },
       boxShadow: {
-        'apple': '0 4px 16px 0 rgba(0, 0, 0, 0.08)',
-        'apple-sm': '0 2px 8px 0 rgba(0, 0, 0, 0.04)',
+        'apple': '0 4px 20px -2px rgba(0, 0, 0, 0.06), 0 1px 3px 0 rgba(0, 0, 0, 0.04)',
+        'apple-sm': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03)',
       },
       borderRadius: {
-        'apple': '12px',
-        'apple-sm': '8px',
+        'apple': '14px',
+        'apple-sm': '10px',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

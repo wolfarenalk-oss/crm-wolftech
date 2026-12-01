@@ -200,7 +200,7 @@ export default function GrupoParisShell() {
         {crmMontado && <App preloadedUser={vendedorCompleto} />}
         <button
           onClick={() => setSistemaAtivo('portal')}
-          className="fixed bottom-4 right-4 z-40 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm rounded-lg shadow-2xl flex items-center gap-2 font-medium"
+          className="hidden md:flex fixed bottom-3.5 left-3.5 z-30 px-3 py-1.5 bg-white/90 dark:bg-[#242428]/90 backdrop-blur-xl border border-black/[0.10] dark:border-white/[0.14] text-gray-700 dark:text-gray-200 hover:text-gray-900 text-xs rounded-full shadow-apple items-center gap-1.5 font-medium transition-colors"
           title="Voltar ao Portal Grupo Wolf"
         >
           ← Portal Grupo Wolf
@@ -229,16 +229,16 @@ export default function GrupoParisShell() {
 // Componente de placeholder para sistemas em desenvolvimento
 function SistemaPlaceholder({ sistema, onVoltar }: { sistema: string; onVoltar: () => void }) {
   const titulos: Record<string, { titulo: string; descricao: string; icone: string; cor: string }> = {
-    logistica: { titulo: 'Logística & Frete', descricao: 'Gestão de transportadoras, rotas, fretes e rastreamento', icone: '🚚', cor: 'from-orange-500 to-red-600' },
-    financeiro: { titulo: 'Financeiro', descricao: 'Contas a pagar, receber, fluxo de caixa e DRE', icone: '💰', cor: 'from-green-500 to-emerald-600' },
-    producao: { titulo: 'Produção', descricao: 'Ordens de produção, controle de qualidade e estoque', icone: '🏭', cor: 'from-gray-600 to-gray-800' },
-    rh: { titulo: 'Recursos Humanos', descricao: 'Folha de pagamento, ponto, benefícios e equipe', icone: '👥', cor: 'from-indigo-500 to-blue-600' },
-    bi: { titulo: 'Business Intelligence', descricao: 'Dashboards executivos, análises e relatórios gerenciais', icone: '📊', cor: 'from-pink-500 to-purple-600' },
-    documentos: { titulo: 'Gestão Documental', descricao: 'Arquivamento, contratos e documentos digitais', icone: '📁', cor: 'from-red-500 to-rose-600' },
-    cerebro: { titulo: 'Cérebro Wolf (IA)', descricao: 'IA com contexto total da empresa para análises e decisões', icone: '🧠', cor: 'from-purple-500 to-indigo-700' },
+    logistica: { titulo: 'Logística & Frete', descricao: 'Gestão de transportadoras, rotas, fretes e rastreamento', icone: '', cor: 'from-orange-500 to-red-600' },
+    financeiro: { titulo: 'Financeiro', descricao: 'Contas a pagar, receber, fluxo de caixa e DRE', icone: '', cor: 'from-green-500 to-emerald-600' },
+    producao: { titulo: 'Produção', descricao: 'Ordens de produção, controle de qualidade e estoque', icone: '', cor: 'from-gray-600 to-gray-800' },
+    rh: { titulo: 'Recursos Humanos', descricao: 'Folha de pagamento, ponto, benefícios e equipe', icone: '', cor: 'from-indigo-500 to-blue-600' },
+    bi: { titulo: 'Business Intelligence', descricao: 'Dashboards executivos, análises e relatórios gerenciais', icone: '', cor: 'from-pink-500 to-purple-600' },
+    documentos: { titulo: 'Gestão Documental', descricao: 'Arquivamento, contratos e documentos digitais', icone: '', cor: 'from-red-500 to-rose-600' },
+    cerebro: { titulo: 'Cérebro Wolf (IA)', descricao: 'IA com contexto total da empresa para análises e decisões', icone: '', cor: 'from-purple-500 to-indigo-700' },
   }
 
-  const info = titulos[sistema] || { titulo: sistema, descricao: 'Em breve', icone: '⚙️', cor: 'from-gray-500 to-gray-700' }
+  const info = titulos[sistema] || { titulo: sistema, descricao: 'Em breve', icone: '', cor: 'from-gray-500 to-gray-700' }
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
@@ -248,7 +248,7 @@ function SistemaPlaceholder({ sistema, onVoltar }: { sistema: string; onVoltar: 
           <h1 className="text-4xl font-bold mb-3">{info.titulo}</h1>
           <p className="text-lg opacity-90 mb-8">{info.descricao}</p>
           <div className="bg-white/20 backdrop-blur rounded-xl p-6 mb-8">
-            <p className="text-sm font-medium mb-2">🚧 Em Desenvolvimento</p>
+            <p className="text-sm font-medium mb-2">Em Desenvolvimento</p>
             <p className="text-sm opacity-90">
               Este módulo faz parte da estratégia do Cérebro Wolf para integrar
               todas as operações do Wolf Tech em um único ecossistema empresarial inteligente.

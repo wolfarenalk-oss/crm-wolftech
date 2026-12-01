@@ -121,7 +121,7 @@ describe('Workspace Component', () => {
   it('mostra estatísticas do CRM na barra lateral direita', () => {
     render(<Workspace {...mockProps} />)
     // Stats section shows counts
-    expect(screen.getByText('👥 Clientes')).toBeTruthy()
+    expect(screen.getAllByText('Clientes').length).toBeGreaterThan(0)
   })
 
   // ── Close ──

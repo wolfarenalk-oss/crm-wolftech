@@ -1,11 +1,11 @@
 export const stageLabels: Record<string, string> = {
   'lead': 'Leads',
   'prospecção': 'Prospecção',
-  'amostra': 'Amostra',
-  'amostra_perdida': 'Amostra Finalizada',
+  'amostra': 'Demo / Piloto',
+  'amostra_perdida': 'Demo Encerrada',
   'proposta': 'Proposta',
   'negociacao': 'Negociação',
-  'follow_up': 'Follow-up',
+  'follow_up': 'Implantação / Ativos',
   'inativo': 'Clientes Inativos',
   'perdido': 'Perdido'
 }
@@ -31,26 +31,26 @@ export const subStatusFollowUp = [
 ] as const
 
 export const subStatusAmostraLabels: Record<string, string> = {
-  'solicitada': 'Solicitada',
-  'aguardando_gerente': 'Aguardando Gerente',
-  'liberada': 'Liberada',
-  'coletada': 'Coletada',
-  'entregue': 'Entregue',
-  'em_teste': 'Em Teste',
-  'aprovada': 'Aprovada',
-  'reprovada': 'Reprovada',
+  'solicitada': 'Demo Solicitada',
+  'aguardando_gerente': 'Piloto Aguard. Gerente',
+  'liberada': 'Demo Agendada',
+  'coletada': 'Demo Realizada',
+  'entregue': 'Piloto Proposto',
+  'em_teste': 'Piloto em Andamento',
+  'aprovada': 'Piloto Convertido',
+  'reprovada': 'Sem Fit',
   'cancelamento_pendente': 'Cancelamento Pendente',
 }
 
 export const subStatusFollowUpLabels: Record<string, string> = {
-  'aguardando_aprovacao_gerente': 'Aguardando Aprov. Gerência',
-  'pedido_aprovado': 'Aguardando Faturamento',
-  'em_producao': 'Em Produção',
-  'faturado': 'Faturado',
-  'expedido': 'Expedido',
-  'entregue': 'Entregue',
-  'satisfacao_pendente': 'Satisfação Pendente',
-  'concluido': 'Concluído',
-  'novo_ciclo_iniciado': 'Novo Ciclo Iniciado',
-  'cancelado': 'Cancelado (Omie)',
+  'aguardando_aprovacao_gerente': 'Contrato em Aprovação',
+  'pedido_aprovado': 'Contrato Aprovado — Aguard. Kickoff',
+  'em_producao': 'Implantação em Andamento',
+  'faturado': 'Configuração Concluída',
+  'expedido': 'Treinamento Agendado',
+  'entregue': 'Go-live Realizado',
+  'satisfacao_pendente': 'Acompanhamento Pós Go-live',
+  'concluido': 'Cliente Ativo (Recorrência)',
+  'novo_ciclo_iniciado': 'Renovação / Upsell Iniciado',
+  'cancelado': 'Contrato Cancelado',
 }

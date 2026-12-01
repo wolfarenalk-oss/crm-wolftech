@@ -132,7 +132,7 @@ export default function EmailCenterPanel({ cliente, vendedorNome, showToast }: E
     <div className="space-y-4">
       {!cliente.contatoEmail ? (
         <div className="text-center py-6">
-          <p className="text-4xl mb-2">📭</p>
+          <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#F5F5F7] dark:bg-[#262629] flex items-center justify-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-6 w-6 text-gray-400"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5h3.9c.52 0 .98.32 1.17.8l.42 1.07c.19.48.65.8 1.17.8h3.18c.52 0 .98-.32 1.17-.8l.42-1.07c.19-.48.65-.8 1.17-.8h3.9M4.5 4.5h15A1.5 1.5 0 0121 6v12a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V6a1.5 1.5 0 011.5-1.5z" /></svg></div>
           <p className="text-sm text-gray-600">Sem email cadastrado para este cliente.</p>
         </div>
       ) : (
@@ -224,7 +224,7 @@ export default function EmailCenterPanel({ cliente, vendedorNome, showToast }: E
                   disabled={aiSubjectLoading}
                   className="text-[11px] px-2 py-1 rounded-apple border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 disabled:opacity-50"
                 >
-                  {aiSubjectLoading ? '✨ IA...' : '✨ Sugerir assunto'}
+                  {aiSubjectLoading ? 'IA...' : 'Sugerir assunto'}
                 </button>
               </div>
               <input
@@ -242,7 +242,7 @@ export default function EmailCenterPanel({ cliente, vendedorNome, showToast }: E
                   disabled={aiBodyLoading}
                   className="text-[11px] px-2 py-1 rounded-apple border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 disabled:opacity-50"
                 >
-                  {aiBodyLoading ? '✨ IA...' : '✨ Sugerir mensagem'}
+                  {aiBodyLoading ? 'IA...' : 'Sugerir mensagem'}
                 </button>
               </div>
               <textarea

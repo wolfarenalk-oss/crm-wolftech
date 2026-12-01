@@ -51,22 +51,22 @@ export interface SessaoTreinamento {
 type Aba = 'home' | 'roleplay' | 'produtos' | 'quiz' | 'historico' | 'gerente' | 'config' | 'ligar' | 'candidatos'
 
 const DEFAULT_MODULES: ModuloTreinamento[] = [
-  { id: 1, ordem: 0, ativo: true, titulo: 'Abertura & Conexão', descricao: 'Captar atenção nos primeiros 30s e criar rapport', objetivo: 'Objetivo: o cliente concorda em ouvir a proposta.', emoji: '📞', dificuldade: 'Iniciante', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 2, ordem: 1, ativo: true, titulo: 'Qualificação BANT', descricao: 'Descobrir orçamento, autoridade, necessidade e timing', objetivo: 'Objetivo: entender o perfil completo antes de propor.', emoji: '🔍', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 3, ordem: 2, ativo: true, titulo: 'Objeção: Preço', descricao: 'Lidar com "está caro" e "o concorrente é mais barato"', objetivo: 'Objetivo: reverter objeção de preço e avançar.', emoji: '💸', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 4, ordem: 3, ativo: true, titulo: 'Objeção: Prazo & Implantação', descricao: 'Negociar prazos de pagamento e modalidade de entrega', objetivo: 'Objetivo: fechar condições comerciais favoráveis.', emoji: '📅', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 5, ordem: 4, ativo: true, titulo: 'Agendamento de Demo', descricao: 'Converter interesse em demonstração agendada com follow-up', objetivo: 'Objetivo: cliente aceita agendar uma demo com data definida.', emoji: '💻', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 6, ordem: 5, ativo: true, titulo: 'Fechamento & Próximo Passo', descricao: 'Propor ação concreta sem ser agressivo', objetivo: 'Objetivo: cliente confirma pedido ou agenda próxima etapa.', emoji: '🤝', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 7, ordem: 6, ativo: true, titulo: 'Pós-Venda & Fidelização', descricao: 'Garantir satisfação e abrir oportunidade de recompra', objetivo: 'Objetivo: cliente satisfeito e nova compra agendada.', emoji: '🌟', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 8, ordem: 7, ativo: true, titulo: 'Roleplay Livre', descricao: 'Simule uma call completa do zero ao fechamento', objetivo: 'Objetivo: conduzir toda a jornada comercial.', emoji: '🎯', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 1, ordem: 0, ativo: true, titulo: 'Abertura & Conexão', descricao: 'Captar atenção nos primeiros 30s e criar rapport', objetivo: 'Objetivo: o cliente concorda em ouvir a proposta.', emoji: '', dificuldade: 'Iniciante', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 2, ordem: 1, ativo: true, titulo: 'Qualificação BANT', descricao: 'Descobrir orçamento, autoridade, necessidade e timing', objetivo: 'Objetivo: entender o perfil completo antes de propor.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 3, ordem: 2, ativo: true, titulo: 'Objeção: Preço', descricao: 'Lidar com "está caro" e "o concorrente é mais barato"', objetivo: 'Objetivo: reverter objeção de preço e avançar.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 4, ordem: 3, ativo: true, titulo: 'Objeção: Prazo & Implantação', descricao: 'Negociar prazos de pagamento e modalidade de entrega', objetivo: 'Objetivo: fechar condições comerciais favoráveis.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 5, ordem: 4, ativo: true, titulo: 'Agendamento de Demo', descricao: 'Converter interesse em demonstração agendada com follow-up', objetivo: 'Objetivo: cliente aceita agendar uma demo com data definida.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 6, ordem: 5, ativo: true, titulo: 'Fechamento & Próximo Passo', descricao: 'Propor ação concreta sem ser agressivo', objetivo: 'Objetivo: cliente confirma pedido ou agenda próxima etapa.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 7, ordem: 6, ativo: true, titulo: 'Pós-Venda & Fidelização', descricao: 'Garantir satisfação e abrir oportunidade de recompra', objetivo: 'Objetivo: cliente satisfeito e nova compra agendada.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 8, ordem: 7, ativo: true, titulo: 'Roleplay Livre', descricao: 'Simule uma call completa do zero ao fechamento', objetivo: 'Objetivo: conduzir toda a jornada comercial.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
 ]
 
 const DEFAULT_PROFILES: PerfilTreinamento[] = [
-  { id: 1, ordem: 0, ativo: true, nome: 'João da Silva', negocio: 'Clínica Vida Plena', emoji: '🏥', dor: 'agenda desorganizada e equipe sem CRM', estilo: 'direto, impaciente, foco total em resultado e prazo', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 2, ordem: 1, ativo: true, nome: 'Carlos Mendes', negocio: 'Agência Nexus Digital', emoji: '📱', dor: 'leads entram e esfriam sem follow-up', estilo: 'técnico, detalhista, compara ferramentas e integrações', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 3, ordem: 2, ativo: true, nome: 'Márcio Ferreira', negocio: 'Rede FrioPar Facilities', emoji: '🏢', dor: 'processo de compra burocrático e múltiplos aprovadores', estilo: 'corporativo, frio, pede proposta formal e SLA garantido', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 4, ordem: 3, ativo: true, nome: 'Ana Lima', negocio: 'Clínica Estética Belle', emoji: '💆', dor: 'clientes exigentes que pedem pacotes personalizados', estilo: 'sofisticada, exige excelência, pergunta sobre cases e diferenciais', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 5, ordem: 4, ativo: true, nome: 'Roberto Costa', negocio: 'Loja de Materiais Costa', emoji: '🛠️', dor: 'equipe de vendas sem processo nem funil', estilo: 'negociador nato, sempre pede desconto e prazo maior', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 1, ordem: 0, ativo: true, nome: 'João da Silva', negocio: 'Clínica Vida Plena', emoji: '', dor: 'agenda desorganizada e equipe sem CRM', estilo: 'direto, impaciente, foco total em resultado e prazo', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 2, ordem: 1, ativo: true, nome: 'Carlos Mendes', negocio: 'Agência Nexus Digital', emoji: '', dor: 'leads entram e esfriam sem follow-up', estilo: 'técnico, detalhista, compara ferramentas e integrações', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 3, ordem: 2, ativo: true, nome: 'Márcio Ferreira', negocio: 'Rede FrioPar Facilities', emoji: '', dor: 'processo de compra burocrático e múltiplos aprovadores', estilo: 'corporativo, frio, pede proposta formal e SLA garantido', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 4, ordem: 3, ativo: true, nome: 'Ana Lima', negocio: 'Clínica Estética Belle', emoji: '', dor: 'clientes exigentes que pedem pacotes personalizados', estilo: 'sofisticada, exige excelência, pergunta sobre cases e diferenciais', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 5, ordem: 4, ativo: true, nome: 'Roberto Costa', negocio: 'Loja de Materiais Costa', emoji: '', dor: 'equipe de vendas sem processo nem funil', estilo: 'negociador nato, sempre pede desconto e prazo maior', promptInstrucoes: '', createdAt: '', updatedAt: '' },
 ]
 
 const PRODUTOS_WOLF = CATALOGO_PRODUTOS.map(p => ({
@@ -537,7 +537,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                   {m.content}
                 </div>
                 {m.role === 'user' && (
-                  <span className="text-xl ml-2 flex-shrink-0 mt-1">🧑‍💼</span>
+                  <span className="text-xl ml-2 flex-shrink-0 mt-1">‍</span>
                 )}
               </div>
             ))}
@@ -665,8 +665,8 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
             </div>
             <div className="p-6 space-y-4">
               {[
-                { label: '💰 Preço Referência', value: produtoVer.preco },
-                { label: '🍳 Aplicações', value: produtoVer.aplicacao },
+                { label: 'Preço Referência', value: produtoVer.preco },
+                { label: 'Aplicações', value: produtoVer.aplicacao },
                 { label: '⭐ Diferencial de Venda', value: produtoVer.dif },
               ].map(row => (
                 <div key={row.label} className="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
@@ -675,7 +675,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                 </div>
               ))}
               <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
-                <p className="text-xs font-bold text-blue-700 dark:text-blue-300 mb-1">💡 Argumento de Venda Sugerido</p>
+                <p className="text-xs font-bold text-blue-700 dark:text-blue-300 mb-1">Argumento de Venda Sugerido</p>
                 <p className="text-sm text-blue-800 dark:text-blue-200">"Nosso {produtoVer.nome.split(' ').slice(0,3).join(' ')} tem {produtoVer.dif.toLowerCase()}, o que garante {produtoVer.destaque.toLowerCase()} para o seu negócio."</p>
               </div>
               <button
@@ -772,7 +772,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                         <div className={`w-10 h-10 rounded-full flex items-center justify-center text-base font-bold flex-shrink-0 ${notaColor(s.nota)}`}>{s.nota ?? '?'}</div>
                         <div>
                           <p className="font-semibold text-gray-900 dark:text-gray-100 text-sm">{m?.emoji} {m?.titulo}</p>
-                          <p className="text-xs text-gray-400">{isGerente && (s as any).vendedorNome ? `👤 ${(s as any).vendedorNome} · ` : ''}{p?.emoji} {p?.nome} · {Math.floor(s.duracao / 60)}min · Início {new Date(new Date(s.createdAt).getTime() - s.duracao * 1000).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                          <p className="text-xs text-gray-400">{isGerente && (s as any).vendedorNome ? `${(s as any).vendedorNome} · ` : ''}{p?.emoji} {p?.nome} · {Math.floor(s.duracao / 60)}min · Início {new Date(new Date(s.createdAt).getTime() - s.duracao * 1000).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
                         </div>
                       </div>
                       <ChevronRightIcon className="h-4 w-4 text-gray-300 group-hover:text-primary-500 transition-colors" />
@@ -818,7 +818,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                     <div className="max-h-64 overflow-y-auto space-y-2 border border-gray-200 dark:border-gray-700 rounded-xl p-3 bg-gray-50 dark:bg-gray-900">
                       {sessaoHistoricoVer.msgs.map((msg, i) => (
                         <p key={i} className={`text-xs ${msg.role === 'user' ? 'text-primary-700 dark:text-primary-300' : 'text-gray-600 dark:text-gray-400'}`}>
-                          <span className="font-bold">{msg.role === 'user' ? '🧑‍💼 Você' : `${p?.emoji} ${p?.nome?.split(' ')[0]}`}:</span> {msg.content}
+                          <span className="font-bold">{msg.role === 'user' ? '‍Você' : `${p?.emoji} ${p?.nome?.split(' ')[0]}`}:</span> {msg.content}
                         </p>
                       ))}
                     </div>
@@ -1199,9 +1199,9 @@ REGRAS PARA A NOTA FINAL:
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-medium text-gray-800 dark:text-gray-200">{p.nome}</p>
                         {p.nome?.toLowerCase().includes('ana') ? (
-                          <span className="text-[10px] px-1.5 py-0.5 bg-pink-100 text-pink-700 rounded-full">♀ voz feminina</span>
+                          <span className="text-[10px] px-1.5 py-0.5 bg-pink-100 text-pink-700 rounded-full">voz feminina</span>
                         ) : (
-                          <span className="text-[10px] px-1.5 py-0.5 bg-blue-100 text-blue-700 rounded-full">♂ voz masculina</span>
+                          <span className="text-[10px] px-1.5 py-0.5 bg-blue-100 text-blue-700 rounded-full">voz masculina</span>
                         )}
                       </div>
                       <p className="text-xs text-gray-500 truncate">{p.negocio} · {p.dor}</p>
@@ -1259,7 +1259,7 @@ REGRAS PARA A NOTA FINAL:
                 <span className="text-xl font-mono font-bold">{fmt(duracao)}</span>
               </div>
               <p className="text-green-200 text-xs mt-1">
-                {conversation.isSpeaking ? '🗣️ Cliente falando...' : '🎙️ Ouvindo você...'}
+                {conversation.isSpeaking ? 'Cliente falando...' : 'Ouvindo você...'}
               </p>
             </div>
           </div>
@@ -1288,7 +1288,7 @@ REGRAS PARA A NOTA FINAL:
                 <div className={`max-w-[80%] px-3 py-2 rounded-xl text-sm ${msg.role === 'user'
                   ? 'bg-primary-600 text-white'
                   : 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200'}`}>
-                  <p className="text-[10px] font-medium opacity-70 mb-0.5">{msg.role === 'user' ? '🎙️ Você' : `${perfilAtual?.emoji} ${perfilAtual?.nome}`}</p>
+                  <p className="text-[10px] font-medium opacity-70 mb-0.5">{msg.role === 'user' ? 'Você' : `${perfilAtual?.emoji} ${perfilAtual?.nome}`}</p>
                   {msg.text}
                 </div>
               </div>
@@ -1401,7 +1401,7 @@ REGRAS PARA A NOTA FINAL:
                     {transcript.map((msg, i) => (
                       <div key={i} className="text-sm">
                         <span className={`font-medium ${msg.role === 'user' ? 'text-primary-600' : 'text-gray-600 dark:text-gray-400'}`}>
-                          {msg.role === 'user' ? '🎙️ Você: ' : `${perfilAtual?.emoji} ${perfilAtual?.nome}: `}
+                          {msg.role === 'user' ? 'Você: ' : `${perfilAtual?.emoji} ${perfilAtual?.nome}: `}
                         </span>
                         <span className="text-gray-700 dark:text-gray-300">{msg.text}</span>
                       </div>

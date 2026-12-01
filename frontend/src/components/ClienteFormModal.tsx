@@ -215,7 +215,7 @@ export default function ClienteFormModal({
                         <button type="button" onClick={() => buscarCnpj(formData.cnpj)}
                           disabled={isLoadingCnpj || !formData.cnpj}
                           className="px-3 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-apple text-xs font-medium disabled:opacity-50 whitespace-nowrap">
-                          {isLoadingCnpj ? '⏳' : '🔍 Buscar'}
+                          {isLoadingCnpj ? '⏳' : 'Buscar'}
                         </button>
                       </div>
                     </div>
@@ -248,7 +248,7 @@ export default function ClienteFormModal({
                         </div>
                         {grupoSearchResult ? (
                           <div className="flex items-center gap-2 px-3 py-2 border border-green-300 bg-green-50 rounded-apple">
-                            <span className="text-xs font-medium text-green-800 flex-1 truncate">🔗 {grupoSearchResult.razaoSocial}</span>
+                            <span className="text-xs font-medium text-green-800 flex-1 truncate">{grupoSearchResult.razaoSocial}</span>
                             <button type="button" onClick={removerGrupo} className="text-gray-400 hover:text-red-500 text-xs font-bold">✕</button>
                           </div>
                         ) : (
@@ -262,7 +262,7 @@ export default function ClienteFormModal({
                               placeholder="CNPJ do cliente matriz/filial" />
                             <button type="button" onClick={buscarClientePorCnpj} disabled={isSearchingGrupo}
                               className="px-3 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-apple text-xs font-medium disabled:opacity-50 whitespace-nowrap">
-                              {isSearchingGrupo ? '⏳' : '🔗 Linkar'}
+                              {isSearchingGrupo ? '⏳' : 'Linkar'}
                             </button>
                           </div>
                         )}
@@ -323,9 +323,9 @@ export default function ClienteFormModal({
                     <select name="segmento" value={formData.segmento} onChange={handleInputChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm bg-white">
                       <option value="">— Selecionar —</option>
-                      <option value="Indústria">🏭 Indústria</option>
-                      <option value="Distribuição">🚚 Distribuição</option>
-                      <option value="Consumo">🛒 Consumo</option>
+                      <option value="Indústria">Indústria</option>
+                      <option value="Distribuição">Distribuição</option>
+                      <option value="Consumo">Consumo</option>
                     </select>
                   </div>
                   <div className="col-span-2">
@@ -383,12 +383,62 @@ export default function ClienteFormModal({
                 </div>
               </div>
 
+              {/* ── Qualificação Comercial (ICP Wolf Tech) ── */}
+              <div>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Qualificação comercial (ICP)</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Nº de vendedores na equipe</label>
+                    <input type="number" name="numVendedores" value={formData.numVendedores ?? ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
+                      placeholder="Ex: 5 (ICP ouro: 3 a 15)" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">ERP / sistema que usa hoje</label>
+                    <select name="erpUsado" value={formData.erpUsado || ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                      <option value="">Selecione...</option>
+                      <option value="nenhum">Nenhum / caderno</option>
+                      <option value="planilha">Planilha Excel/Google</option>
+                      <option value="omie">Omie</option>
+                      <option value="bling">Bling</option>
+                      <option value="outro_erp">Outro ERP</option>
+                      <option value="outro_crm">Outro CRM</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Já usou CRM?</label>
+                    <select name="usaCrm" value={formData.usaCrm || ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                      <option value="">Não sei</option>
+                      <option value="nunca">Nunca usou</option>
+                      <option value="usa_ativamente">Usa ativamente</option>
+                      <option value="abandonou">Já usou e abandonou</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">Canal de origem</label>
+                    <select name="canalOrigem" value={formData.canalOrigem || ''} onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
+                      <option value="">Selecione...</option>
+                      <option value="indicacao">Indicação</option>
+                      <option value="outbound">Prospecção ativa (SDR)</option>
+                      <option value="base_cnae">Base CNAE / Leads RF</option>
+                      <option value="wolf_tv">Conteúdo / Wolf TV</option>
+                      <option value="parceria">Parceria B2B</option>
+                      <option value="trafego">Tráfego pago</option>
+                      <option value="outro">Outro</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
               {/* ── Contatos adicionais (Financeiro / Compras) ── */}
               <div>
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Contatos adicionais</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="border border-gray-200 rounded-apple p-3 bg-gray-50/40">
-                    <p className="text-xs font-semibold text-gray-700 mb-2">💰 Financeiro</p>
+                    <p className="text-xs font-semibold text-gray-700 mb-2">Financeiro</p>
                     <div className="space-y-2">
                       <input type="text" name="contatoFinanceiroNome" value={formData.contatoFinanceiroNome || ''} onChange={handleInputChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
@@ -399,7 +449,7 @@ export default function ClienteFormModal({
                     </div>
                   </div>
                   <div className="border border-gray-200 rounded-apple p-3 bg-gray-50/40">
-                    <p className="text-xs font-semibold text-gray-700 mb-2">🛒 Compras</p>
+                    <p className="text-xs font-semibold text-gray-700 mb-2">Compras</p>
                     <div className="space-y-2">
                       <input type="text" name="contatoComprasNome" value={formData.contatoComprasNome || ''} onChange={handleInputChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
@@ -710,7 +760,7 @@ export default function ClienteFormModal({
                     </div>
                     {homologados.length === 0 ? (
                       <div className="border border-dashed border-gray-200 rounded-apple p-4 text-center bg-green-50/30">
-                        <p className="text-sm text-gray-500">✅ Nenhum produto homologado ainda.</p>
+                        <p className="text-sm text-gray-500">Nenhum produto homologado ainda.</p>
                         <p className="text-xs text-gray-400 mt-1">Itens aparecem aqui automaticamente quando há compras ou demos aprovadas.</p>
                       </div>
                     ) : (
@@ -719,7 +769,7 @@ export default function ClienteFormModal({
                           <div key={i} className="flex items-center justify-between px-3 py-2 text-sm">
                             <span className="text-gray-800 flex-1 truncate">{it.nome}</span>
                             <div className="flex items-center gap-3 flex-shrink-0">
-                              <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${it.origem === 'Compra' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{it.origem === 'Compra' ? '🧾 Compra' : '💻 Demo Aprovada'}</span>
+                              <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${it.origem === 'Compra' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{it.origem === 'Compra' ? 'Compra' : 'Demo Aprovada'}</span>
                               <span className="text-xs text-gray-400 min-w-[80px] text-right">{it.data ? new Date(it.data).toLocaleDateString('pt-BR') : '—'}</span>
                             </div>
                           </div>
@@ -744,7 +794,7 @@ export default function ClienteFormModal({
                     className="px-4 py-2 text-gray-600 bg-gray-100 border border-gray-300 rounded-apple hover:bg-gray-200 hover:text-gray-800 transition-colors duration-200 text-sm font-medium"
                     title="Mover cliente para etapa Inativo (com motivo)"
                   >
-                    💤 Inativar
+                    Inativar
                   </button>
                 )}
                 {/* Menu Mais Opções (Reativar — só para Gestor, se cliente está inativo) */}
@@ -773,7 +823,7 @@ export default function ClienteFormModal({
                               }}
                               className="w-full px-3 py-2 text-sm text-green-700 hover:bg-green-50 text-left flex items-center gap-2"
                             >
-                              ♻️ Reativar Cliente
+                              Reativar Cliente
                             </button>
                           ) : (
                             <p className="px-3 py-2 text-xs text-gray-400">Nenhuma ação disponível.</p>

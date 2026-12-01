@@ -215,12 +215,12 @@ const CriarAutomacaoView: React.FC<CriarAutomacaoViewProps> = ({ loggedUser }) =
 
   const salvarAutomacao = async () => {
     if (!formData.nome.trim()) {
-      alert('⚠️ Preencha o nome da automação')
+      alert('Preencha o nome da automação')
       return
     }
 
     if (formData.acoes.length === 0) {
-      alert('⚠️ Adicione pelo menos uma ação')
+      alert('Adicione pelo menos uma ação')
       return
     }
 
@@ -264,13 +264,13 @@ const CriarAutomacaoView: React.FC<CriarAutomacaoViewProps> = ({ loggedUser }) =
         setEditando(null)
         setMostrarEditor(false)
         
-        alert(`✅ ${editando ? 'Automação atualizada' : 'Automação criada'} com sucesso no banco de dados!`)
+        alert(`${editando ? 'Automação atualizada' : 'Automação criada'} com sucesso no banco de dados!`)
       } else {
-        alert('❌ Erro ao salvar automação no banco')
+        alert('Erro ao salvar automação no banco')
       }
     } catch (error) {
       console.error('Erro ao salvar automação:', error)
-      alert('❌ Erro ao conectar com o banco de dados. Tente novamente.')
+      alert('Erro ao conectar com o banco de dados. Tente novamente.')
     } finally {
       setCarregando(false)
     }
@@ -366,7 +366,7 @@ Tipos de Gatilho:
 Você é um assistente especialista em automações de vendas para a Wolf Tech. Ajude o gerente a entender, criar e otimizar automações.
 `
 
-      setMensagensChat(prev => [...prev, { role: 'assistant', content: '🤖 Processando sua pergunta...' }])
+      setMensagensChat(prev => [...prev, { role: 'assistant', content: 'Processando sua pergunta...' }])
 
       const resposta = await callAI([{ role: 'user', content: mensagemUsuario }], contextoAutomacoes)
       
@@ -379,7 +379,7 @@ Você é um assistente especialista em automações de vendas para a Wolf Tech. 
       console.error('Erro ao enviar mensagem para IA:', error)
       setMensagensChat(prev => {
         const novas = [...prev]
-        novas[novas.length - 1] = { role: 'assistant', content: '❌ Desculpe, ocorreu um erro ao processar sua mensagem. Tente novamente.' }
+        novas[novas.length - 1] = { role: 'assistant', content: 'Desculpe, ocorreu um erro ao processar sua mensagem. Tente novamente.' }
         return novas
       })
     } finally {
@@ -405,12 +405,12 @@ Você é um assistente especialista em automações de vendas para a Wolf Tech. 
       setMensagensChat([
         { 
           role: 'assistant', 
-          content: `👋 Olá! Sou o assistente de automações da Wolf Tech. Posso ajudar você a:
+          content: `Olá! Sou o assistente de automações da Wolf Tech. Posso ajudar você a:
 
-🔧 **Criar automações** - Explicar passo a passo como configurar
-📊 **Analisar performance** - Avaliar suas automações atuais
-💡 **Sugerir melhorias** - Otimizar processos existentes
-❓ **Tirar dúvidas** - Esclarecer qualquer questão sobre automações
+**Criar automações** - Explicar passo a passo como configurar
+**Analisar performance** - Avaliar suas automações atuais
+**Sugerir melhorias** - Otimizar processos existentes
+**Tirar dúvidas** - Esclarecer qualquer questão sobre automações
 
 Como posso ajudar você hoje?` 
         }

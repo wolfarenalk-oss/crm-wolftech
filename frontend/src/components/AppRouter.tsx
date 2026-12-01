@@ -15,7 +15,9 @@ import {
 import * as db from '../lib/database'
 import { logger } from '../utils/logger'
 import { buildNovoCicloCliente } from '../utils/funil-logic'
-import { getParametrosAprovacao, pedidoPassaAutoAprovacao } from './views/AprovacaoView'
+
+import AssinaturasView from './views/AssinaturasView'
+import ImplantacoesView from './views/ImplantacoesView'
 import { aprovarPedidoComOmie, cancelarPedidoOmie, enviarPedidoOmie, checkCnpjsGlobais } from '../lib/botApi'
 
 interface AppRouterProps {
@@ -118,11 +120,11 @@ export default function AppRouter({
               tabelaPreco: tabela,
             }
             if (result.omie?.pending) {
-              addNotificacao('success', 'Pedido aprovado ✅', `Pedido ${pedido.numero} aprovado! Enviando ao Omie em background...`, pedido.clienteId)
+              addNotificacao('success', 'Pedido aprovado ', `Pedido ${pedido.numero} aprovado! Enviando ao Omie em background...`, pedido.clienteId)
             } else if (result.omie?.success) {
               omieUpdate.omieCodigo = String(result.omie.omie_codigo || '')
               omieUpdate.omieErro = undefined
-              addNotificacao('success', 'Pedido aprovado + Omie ✅', `Pedido ${pedido.numero} aprovado e enviado ao Omie com sucesso! (Cód: ${result.omie.omie_codigo})`, pedido.clienteId)
+              addNotificacao('success', 'Pedido aprovado + Omie ', `Pedido ${pedido.numero} aprovado e enviado ao Omie com sucesso! (Cód: ${result.omie.omie_codigo})`, pedido.clienteId)
             } else {
               omieUpdate.omieErro = result.omie?.error || 'Erro desconhecido ao enviar para o Omie'
               addNotificacao('warning', 'Pedido aprovado — Omie com erro', `Pedido ${pedido.numero} foi aprovado, mas o Omie rejeitou: ${result.omie?.error || 'erro desconhecido'}`, pedido.clienteId)
@@ -259,7 +261,7 @@ export default function AppRouter({
                   const novoCard = buildNovoCicloCliente(cli, 'proposta', cli.vendedorId)
                   const cardCriado = await db.insertCliente(novoCard)
                   setClientes(prev => [...prev, cardCriado])
-                  addNotificacao('info', '🔄 Novo ciclo criado', `Pedido cancelado — card de ${cli.razaoSocial} criado em Proposta para novo ciclo.`, cardCriado.id)
+                  addNotificacao('info', 'Novo ciclo criado', `Pedido cancelado — card de ${cli.razaoSocial} criado em Proposta para novo ciclo.`, cardCriado.id)
                 }
               } catch (moveErr) {
                 logger.error('Erro ao processar cancelamento no funil:', moveErr)
@@ -283,7 +285,7 @@ export default function AppRouter({
               ? { ...p, omieCodigo: omieCodigo || undefined, omieNumero: omieNumero || undefined, omieStatus: 'enviado', omieErro: undefined }
               : p
             ))
-            addNotificacao('success', 'Omie ✅', `Pedido ${pedido.numero} enviado ao Omie com sucesso!`, pedido.clienteId)
+            addNotificacao('success', 'Omie ', `Pedido ${pedido.numero} enviado ao Omie com sucesso!`, pedido.clienteId)
           } else {
             setPedidos(prev => prev.map(p => p.id === pedido.id
               ? { ...p, omieErro: result.error || 'Erro ao reenviar para o Omie' }
@@ -487,6 +489,10 @@ export default function AppRouter({
           } catch (err) { logger.error('Erro ao apagar todos:', err); showToast('error', 'Erro ao apagar clientes. Tente novamente.'); throw err }
         }}
       />
+    case 'assinaturas':
+      return <AssinaturasView clientes={clientes} loggedUser={loggedUser} showToast={showToast} />
+    case 'implantacoes':
+      return <ImplantacoesView clientes={clientes} showToast={showToast} />
     case 'automacoes':
       return <AutomacoesView clientes={clientes} vendedores={vendedores} templates={templatesMsgs} loggedUser={loggedUser} showToast={showToast} onAction={handleQuickAction} />
     case 'mapa':
@@ -675,82 +681,35 @@ export default function AppRouter({
         onMoverCliente={moverCliente}
         onAddPedido={async (p) => {
           try {
-            if (!p.tipoFrete) throw new Error('Selecione o frete (CIF ou FOB).')
             if (!p.formaPagamento?.trim()) throw new Error('Selecione a forma de pagamento.')
             if (!p.observacoes?.trim()) throw new Error('Informe as observações do pedido.')
-            if (p.itens.length === 0 || p.itens.some(i => !i.sku?.trim())) throw new Error('Todos os produtos devem ter SKU preenchido.')
+            if (p.itens.length === 0) throw new Error('Adicione ao menos um serviço ao pedido.')
             const saved = await db.insertPedido(p)
+            // Regra Wolf: TODA venda exige aprovação gerencial manual — sem auto-aprovação, independente do valor
             // Atualizar ultimaInteracao do cliente (evita auto-inativo)
             const now = new Date().toISOString()
             try {
               await db.updateCliente(p.clienteId, { ultimaInteracao: now.split('T')[0] })
               setClientes(prev => prev.map(c => c.id === p.clienteId ? { ...c, ultimaInteracao: now.split('T')[0], diasInativo: 0 } : c))
             } catch { /* non-critical */ }
-            const params = getParametrosAprovacao()
             // Vendedor: SEMPRE vai para aprovação do gerente. Auto-aprovação só para gerente.
-            if (loggedUser?.cargo === 'gerente' && pedidoPassaAutoAprovacao(saved, params)) {
+
+            setPedidos(prev => [...prev, saved])
+            // Move client to the correct stage based on order type
+            const cliSent = clientes.find(c => c.id === p.clienteId)
+            if (cliSent && cliSent.etapa !== 'perdido') {
               try {
-                const omieResult = await aprovarPedidoComOmie(saved.id)
-                setPedidos(prev => [...prev, { ...saved, status: 'confirmado', dataAprovacao: new Date().toISOString(), aprovadoPor: loggedUser?.id }])
-                // Auto-move client to negociacao when sale is approved (or create new cycle if lost)
-                const cli = clientes.find(c => c.id === p.clienteId)
-                if (cli) {
-                  try {
-                    if (cli.etapa === 'perdido') {
-                      const novoCard = buildNovoCicloCliente(cli, 'proposta', loggedUser?.id)
-                      const cardCriado = await db.insertCliente(novoCard)
-                      setClientes(prev => [...prev, cardCriado])
-                    } else {
-                      const targetStage = p.tipo === 'bonificacao' ? 'amostra' : 'negociacao'
-                      if (cli.etapa !== targetStage) {
-                        moverCliente(p.clienteId, targetStage)
-                      }
-                    }
-                  } catch { /* non-critical */ }
-                }
-                if (omieResult.omie?.success) {
-                  showToast('success', `Pedido ${saved.numero} aprovado e enviado ao Omie! ✅`)
-                } else {
-                  showToast('success', `Pedido ${saved.numero} aprovado! ${omieResult.omie?.error ? '⚠️ Omie: ' + omieResult.omie.error : ''}`)
-                }
-              } catch {
-                await db.aprovarPedido(saved.id, loggedUser?.id || 0)
-                setPedidos(prev => [...prev, { ...saved, status: 'confirmado', dataAprovacao: new Date().toISOString(), aprovadoPor: loggedUser?.id }])
-                // Auto-move client to negociacao when sale is approved (or create new cycle if lost)
-                const cli2 = clientes.find(c => c.id === p.clienteId)
-                if (cli2) {
-                  try {
-                    if (cli2.etapa === 'perdido') {
-                      const novoCard = buildNovoCicloCliente(cli2, 'proposta', loggedUser?.id)
-                      const cardCriado = await db.insertCliente(novoCard)
-                      setClientes(prev => [...prev, cardCriado])
-                    } else {
-                      const targetStage = p.tipo === 'bonificacao' ? 'amostra' : 'negociacao'
-                      if (cli2.etapa !== targetStage) {
-                        moverCliente(p.clienteId, targetStage)
-                      }
-                    }
-                  } catch { /* non-critical */ }
-                }
-                showToast('success', `Pedido ${saved.numero} aprovado automaticamente! ✅ (Omie offline)`)
-              }
-            } else {
-              setPedidos(prev => [...prev, saved])
-              // Move client to the correct stage based on order type
-              const cliSent = clientes.find(c => c.id === p.clienteId)
-              if (cliSent && cliSent.etapa !== 'perdido') {
-                try {
-                  if (p.tipo === 'bonificacao') {
-                    if (cliSent.etapa !== 'amostra') {
-                      moverCliente(p.clienteId, 'amostra', { statusAmostra: 'solicitada' })
-                    }
-                  } else if (cliSent.etapa !== 'negociacao') {
-                    moverCliente(p.clienteId, 'negociacao')
+                if (p.tipo === 'bonificacao') {
+                  if (cliSent.etapa !== 'amostra') {
+                    moverCliente(p.clienteId, 'amostra', { statusAmostra: 'solicitada' })
                   }
-                } catch { /* non-critical */ }
-              }
-              showToast('success', `Pedido ${p.numero} enviado para aprovação!`)
+                } else if (cliSent.etapa !== 'negociacao') {
+                  moverCliente(p.clienteId, 'negociacao')
+                }
+              } catch { /* non-critical */ }
             }
+            showToast('success', `Pedido ${p.numero} enviado para aprovação!`)
+          
           } catch (err: any) { logger.error('Erro ao criar pedido:', err); showToast('error', err?.message || 'Erro ao salvar pedido. Tente novamente.'); throw err }
         }}
         onUpdatePedido={async (p) => {
@@ -777,9 +736,9 @@ export default function AppRouter({
                   } catch { /* non-critical */ }
                 }
                 if (result.omie?.success) {
-                  showToast('success', `Pedido ${p.numero} aprovado e enviado ao Omie! ✅`)
+                  showToast('success', `Pedido ${p.numero} aprovado e enviado ao Omie! `)
                 } else {
-                  showToast('success', `Pedido ${p.numero} aprovado! ${result.omie?.error ? '⚠️ Omie: ' + result.omie.error : ''}`)
+                  showToast('success', `Pedido ${p.numero} aprovado! ${result.omie?.error ? 'Omie: ' + result.omie.error : ''}`)
                 }
               } catch {
                 await db.aprovarPedido(p.id, loggedUser?.id || 0)

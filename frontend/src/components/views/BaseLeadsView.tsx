@@ -18,38 +18,38 @@ async function marcarImportados(cnpjs: string[]) {
 
 const SEGMENTOS = [
   // Prioridade comercial Wolf — empresas com força de vendas
-  { label: '🚛 Atacado / Distribuidores', cnae: '4691500', desc: 'Atacado não especializado' },
-  { label: '🚚 Atacado Alimentar', cnae: '4632001', desc: 'Distribuidoras de gêneros alimentícios' },
-  { label: '📦 Atacado Alimentício', cnae: '4637199', desc: 'Atacado alimentício diverso' },
-  { label: '🍺 Distribuidora de Bebidas', cnae: '4635402,4635499', desc: 'Distribuidoras de bebidas' },
+  { label: 'Atacado / Distribuidores', cnae: '4691500', desc: 'Atacado não especializado' },
+  { label: 'Atacado Alimentar', cnae: '4632001', desc: 'Distribuidoras de gêneros alimentícios' },
+  { label: 'Atacado Alimentício', cnae: '4637199', desc: 'Atacado alimentício diverso' },
+  { label: 'Distribuidora de Bebidas', cnae: '4635402,4635499', desc: 'Distribuidoras de bebidas' },
   { label: '� Atacado Sorvetes', cnae: '4637106', desc: 'Distribuidoras de sorvetes' },
-  { label: '👔 Atacado Vestuário', cnae: '4641902', desc: 'Distribuidoras de roupas' },
-  { label: '💊 Atacado Farmácia', cnae: '4644302', desc: 'Distribuidoras de medicamentos' },
-  { label: '🔧 Auto Peças', cnae: '4530703', desc: 'Peças e acessórios automotivos' },
+  { label: 'Atacado Vestuário', cnae: '4641902', desc: 'Distribuidoras de roupas' },
+  { label: 'Atacado Farmácia', cnae: '4644302', desc: 'Distribuidoras de medicamentos' },
+  { label: 'Auto Peças', cnae: '4530703', desc: 'Peças e acessórios automotivos' },
   // Imobiliário e construção
-  { label: '🏠 Imobiliárias', cnae: '6821801,6821802', desc: 'Corretagem de imóveis' },
-  { label: '🏢 Adm. Imobiliária', cnae: '6822600', desc: 'Gestão e administração de imóveis' },
-  { label: '🏗️ Construtoras', cnae: '4120400', desc: 'Construção de edifícios' },
-  { label: '🧱 Material de Construção', cnae: '4751201', desc: 'Lojas de material de construção' },
-  { label: '🛋️ Lojas de Móveis', cnae: '4754701', desc: 'Comércio de móveis' },
-  { label: '🛡️ Corretoras de Seguros', cnae: '6622300', desc: 'Corretoras e seguradoras' },
+  { label: 'Imobiliárias', cnae: '6821801,6821802', desc: 'Corretagem de imóveis' },
+  { label: 'Adm. Imobiliária', cnae: '6822600', desc: 'Gestão e administração de imóveis' },
+  { label: 'Construtoras', cnae: '4120400', desc: 'Construção de edifícios' },
+  { label: 'Material de Construção', cnae: '4751201', desc: 'Lojas de material de construção' },
+  { label: 'Lojas de Móveis', cnae: '4754701', desc: 'Comércio de móveis' },
+  { label: 'Corretoras de Seguros', cnae: '6622300', desc: 'Corretoras e seguradoras' },
   // Indústrias com representantes
-  { label: '🍦 Fábrica de Sorvetes', cnae: '1053800', desc: 'Sorveterias e fabricantes que vendem no PDV' },
-  { label: '🥛 Laticínios', cnae: '1052000', desc: 'Fabricantes de laticínios e derivados' },
-  { label: '🍽️ Fábrica de Alimentos', cnae: '1099602', desc: 'Indústria alimentícia em geral' },
-  { label: '👕 Fábrica de Roupas', cnae: '1411802', desc: 'Confecções de vestuário sob encomenda' },
-  { label: '🧵 Confecção Vestuário', cnae: '1412601', desc: 'Vestuário íntimo e peças de vestuário' },
-  { label: '🛏️ Têxtil / Cama e Banho', cnae: '1322700', desc: 'Artefatos têxteis para uso doméstico' },
-  { label: '🏬 Varejo Vestuário', cnae: '4781400', desc: 'Lojas de roupas' },
-  { label: '🛏️ Cama, Mesa e Banho', cnae: '4783101', desc: 'Lojas de utilidades domésticas' },
+  { label: 'Fábrica de Sorvetes', cnae: '1053800', desc: 'Sorveterias e fabricantes que vendem no PDV' },
+  { label: 'Laticínios', cnae: '1052000', desc: 'Fabricantes de laticínios e derivados' },
+  { label: 'Fábrica de Alimentos', cnae: '1099602', desc: 'Indústria alimentícia em geral' },
+  { label: 'Fábrica de Roupas', cnae: '1411802', desc: 'Confecções de vestuário sob encomenda' },
+  { label: 'Confecção Vestuário', cnae: '1412601', desc: 'Vestuário íntimo e peças de vestuário' },
+  { label: 'Têxtil / Cama e Banho', cnae: '1322700', desc: 'Artefatos têxteis para uso doméstico' },
+  { label: 'Varejo Vestuário', cnae: '4781400', desc: 'Lojas de roupas' },
+  { label: 'Cama, Mesa e Banho', cnae: '4783101', desc: 'Lojas de utilidades domésticas' },
   // Serviços B2B
-  { label: '💻 Software sob Encomenda', cnae: '6201501', desc: 'Fábricas de software e agências dev' },
-  { label: '📱 Agências de Publicidade', cnae: '7311400', desc: 'Agências e produtoras de conteúdo' },
+  { label: 'Software sob Encomenda', cnae: '6201501', desc: 'Fábricas de software e agências dev' },
+  { label: 'Agências de Publicidade', cnae: '7311400', desc: 'Agências e produtoras de conteúdo' },
   { label: '� Consultoria Empresarial', cnae: '7020400', desc: 'Consultorias de gestão e negócios' },
-  { label: '📚 Treinamento Profissional', cnae: '8599604', desc: 'Escolas de treinamento corporativo' },
+  { label: 'Treinamento Profissional', cnae: '8599604', desc: 'Escolas de treinamento corporativo' },
   { label: '� Organização de Eventos', cnae: '8230001', desc: 'Promotoras e produtoras de eventos' },
-  { label: '🏥 Clínicas e Consultórios', cnae: '8630503', desc: 'Clínicas médicas e odontológicas' },
-  { label: '💪 Academias', cnae: '9313100', desc: 'Academias de ginástica e musculação' },
+  { label: 'Clínicas e Consultórios', cnae: '8630503', desc: 'Clínicas médicas e odontológicas' },
+  { label: 'Academias', cnae: '9313100', desc: 'Academias de ginástica e musculação' },
   { label: '� Recreação & Lazer', cnae: '9329899', desc: 'Lan houses, arenas gamer e espaços de lazer' },
 ]
 
@@ -123,7 +123,7 @@ const LeadGooglePanel: React.FC<{ lead: LeadRf; onClose: () => void }> = ({ lead
   return (
     <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-xl space-y-2" onClick={e => e.stopPropagation()}>
       <div className="flex items-center justify-between">
-        <p className="text-xs font-bold text-blue-700">🔍 Google Places</p>
+        <p className="text-xs font-bold text-blue-700">Google Places</p>
         <button onClick={onClose} className="text-xs text-gray-400 hover:text-gray-600">✕ Fechar</button>
       </div>
 
@@ -162,7 +162,7 @@ const LeadGooglePanel: React.FC<{ lead: LeadRf; onClose: () => void }> = ({ lead
           <div className="grid grid-cols-2 gap-1.5 text-xs">
             {details.phone && (
               <div className="flex items-center gap-1.5 p-2 bg-green-50 rounded-lg border border-green-200">
-                <span className="text-green-600">📞</span>
+                <span className="text-green-600"></span>
                 <div>
                   <p className="font-bold text-green-700">Telefone</p>
                   <a href={`tel:${details.phone}`} className="text-green-900 font-semibold">{details.phone}</a>
@@ -173,7 +173,7 @@ const LeadGooglePanel: React.FC<{ lead: LeadRf; onClose: () => void }> = ({ lead
             )}
             {details.website && (
               <div className="flex items-center gap-1.5 p-2 bg-blue-50 rounded-lg border border-blue-200">
-                <span>🌐</span>
+                <span></span>
                 <div className="min-w-0">
                   <p className="font-bold text-blue-700">Site</p>
                   <a href={details.website} target="_blank" rel="noopener noreferrer"
@@ -185,7 +185,7 @@ const LeadGooglePanel: React.FC<{ lead: LeadRf; onClose: () => void }> = ({ lead
             )}
             {details.website?.includes('instagram.com') && (
               <div className="flex items-center gap-1.5 p-2 bg-pink-50 rounded-lg border border-pink-200">
-                <span>📸</span>
+                <span></span>
                 <div className="min-w-0">
                   <p className="font-bold text-pink-700">Instagram</p>
                   <a href={details.website} target="_blank" rel="noopener noreferrer"
@@ -208,7 +208,7 @@ const LeadGooglePanel: React.FC<{ lead: LeadRf; onClose: () => void }> = ({ lead
               <div className={`flex items-center gap-1.5 p-2 rounded-lg border ${
                 details.isOpen ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'
               }`}>
-                <span>{details.isOpen ? '✅' : '❌'}</span>
+                <span>{details.isOpen ? '' : ''}</span>
                 <div>
                   <p className={`font-bold ${details.isOpen ? 'text-green-700' : 'text-red-600'}`}>
                     {details.isOpen ? 'Aberto agora' : 'Fechado agora'}
@@ -218,7 +218,7 @@ const LeadGooglePanel: React.FC<{ lead: LeadRf; onClose: () => void }> = ({ lead
             )}
             {details.googleMapsUrl && (
               <div className="flex items-center gap-1.5 p-2 bg-gray-50 rounded-lg border border-gray-200">
-                <span>🗺️</span>
+                <span></span>
                 <div>
                   <p className="font-bold text-gray-600">Maps</p>
                   <a href={details.googleMapsUrl} target="_blank" rel="noopener noreferrer"
@@ -327,7 +327,7 @@ const LeadDetailModal: React.FC<{
           {/* Status badges */}
           <div className="flex flex-wrap gap-2">
             {jaNoCrm && (
-              <span className="text-xs bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-semibold">✅ Já no CRM</span>
+              <span className="text-xs bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-semibold">Já no CRM</span>
             )}
             <span className="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full font-mono">
               {lead.segmento || SEGMENTOS.find(s => s.cnae === lead.cnae)?.label || lead.cnae}
@@ -339,7 +339,7 @@ const LeadDetailModal: React.FC<{
           <div className="grid grid-cols-1 gap-2">
             {/* Localização */}
             <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
-              <span className="text-lg flex-shrink-0">📍</span>
+              <span className="text-lg flex-shrink-0"></span>
               <div className="text-sm text-gray-700">
                 <p className="font-semibold text-gray-900">{lead.municipio} — {lead.uf}</p>
                 {lead.logradouro && <p className="text-gray-500 text-xs mt-0.5">{lead.logradouro}{lead.bairro ? `, ${lead.bairro}` : ''}{cepFmt ? ` — CEP ${cepFmt}` : ''}</p>}
@@ -349,12 +349,12 @@ const LeadDetailModal: React.FC<{
             {/* Contato RF */}
             {(lead.telefone || lead.email) && (
               <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
-                <span className="text-lg flex-shrink-0">📋</span>
+                <span className="text-lg flex-shrink-0"></span>
                 <div className="text-sm space-y-1">
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Dados da Receita Federal</p>
                   {lead.telefone && (
                     <div className="flex items-center gap-2">
-                      <span className="text-gray-600">📞</span>
+                      <span className="text-gray-600"></span>
                       <a href={`tel:${lead.telefone}`} className="text-gray-800 font-medium hover:text-blue-600">{lead.telefone}</a>
                       <a href={`https://wa.me/55${lead.telefone.replace(/\D/g,'')}`} target="_blank" rel="noopener noreferrer"
                         className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-lg hover:bg-green-600">WA</a>
@@ -362,7 +362,7 @@ const LeadDetailModal: React.FC<{
                   )}
                   {lead.email && (
                     <div className="flex items-center gap-2">
-                      <span className="text-gray-600">✉️</span>
+                      <span className="text-gray-600"></span>
                       <a href={`mailto:${lead.email}`} className="text-gray-800 hover:text-blue-600 text-xs break-all">{lead.email}</a>
                     </div>
                   )}
@@ -373,12 +373,12 @@ const LeadDetailModal: React.FC<{
             {/* Enriquecido */}
             {enriched && (
               <div className="flex items-start gap-3 p-3 bg-blue-50 border border-blue-200 rounded-xl">
-                <span className="text-lg flex-shrink-0">✨</span>
+                <span className="text-lg flex-shrink-0"></span>
                 <div className="text-sm space-y-1">
                   <p className="text-xs font-semibold text-blue-700 uppercase tracking-wide">Dados enriquecidos (Google)</p>
                   {enriched.phone && (
                     <div className="flex items-center gap-2">
-                      <span>📞</span>
+                      <span></span>
                       <span className="font-semibold text-gray-900">{enriched.phone}</span>
                       <a href={`https://wa.me/${enriched.phone.replace(/\D/g,'')}`} target="_blank" rel="noopener noreferrer"
                         className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-lg">WA</a>
@@ -386,14 +386,14 @@ const LeadDetailModal: React.FC<{
                   )}
                   {enriched.website && (
                     <div className="flex items-center gap-2">
-                      <span>🌐</span>
+                      <span></span>
                       <a href={enriched.website} target="_blank" rel="noopener noreferrer"
                         className="text-blue-600 hover:underline text-xs truncate max-w-xs">{enriched.website.replace(/^https?:\/\//, '')}</a>
                     </div>
                   )}
                   {enriched.googleMapsUrl && (
                     <a href={enriched.googleMapsUrl} target="_blank" rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-blue-600">🗺️ Ver no Google Maps</a>
+                      className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-blue-600">Ver no Google Maps</a>
                   )}
                 </div>
               </div>
@@ -567,7 +567,7 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
       <div className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">📇 Base de Leads — Receita Federal</h1>
+            <h1 className="text-xl font-bold text-gray-900">Base de Leads — Receita Federal</h1>
             <p className="text-sm text-gray-500 mt-0.5">
               Empresas ativas do CNPJ por segmento B2B • Base Receita Federal filtrada por CNAE
             </p>
@@ -579,7 +579,7 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
                 className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors"
                 title="Baixar lista em Excel/CSV"
               >
-                📥 Excel
+                Excel
               </button>
             )}
             {selecionados.size > 0 && (
@@ -685,7 +685,7 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
         {/* Estado vazio */}
         {!loading && leads.length === 0 && (
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <div className="text-6xl mb-4">📇</div>
+            <div className="text-6xl mb-4"></div>
             <p className="text-lg font-medium text-gray-700">Selecione um segmento ou estado para começar</p>
             <p className="text-sm text-gray-500 mt-1">Ex: clique em um segmento e escolha o estado</p>
           </div>
@@ -761,7 +761,7 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
                         <div className="flex items-center gap-1.5 flex-shrink-0">
                           {(lead.importado || jaNoCrm) && (
                             <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">
-                              ✅ No CRM
+                              No CRM
                             </span>
                           )}
                           <span className="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-mono">
@@ -772,11 +772,11 @@ export default function BaseLeadsView({ loggedUser, clientes, setClientes, showT
 
                       <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
                         <span className="font-mono text-gray-400">{cnpjFmt}</span>
-                        <span>📍 {lead.municipio} — {lead.uf}</span>
-                        {lead.telefone && <span>📞 {lead.telefone}</span>}
+                        <span>{lead.municipio} — {lead.uf}</span>
+                        {lead.telefone && <span>{lead.telefone}</span>}
                         {lead.email && (
                           <span className="truncate max-w-[200px]" title={lead.email}>
-                            ✉️ {lead.email}
+                            {lead.email}
                           </span>
                         )}
                         {lead.logradouro && (

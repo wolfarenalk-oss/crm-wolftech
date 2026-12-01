@@ -212,8 +212,8 @@ const VendedoresView: React.FC<{
                 <span className={`px-2 py-1 text-xs font-semibold rounded-full ${selectedVendedor.ativo ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>{selectedVendedor.ativo ? 'Ativo' : 'Inativo'}</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-1 sm:gap-6 mt-3 text-sm text-gray-600">
-                <span className="truncate">📧 {selectedVendedor.email}</span>
-                <span>📞 {selectedVendedor.telefone}</span>
+                <span className="truncate">{selectedVendedor.email}</span>
+                <span>{selectedVendedor.telefone}</span>
               </div>
             </div>
             <button onClick={() => onUpdateVendedor({ ...selectedVendedor, ativo: !selectedVendedor.ativo })} className={`px-4 py-2 rounded-apple text-sm font-semibold self-start ${selectedVendedor.ativo ? 'bg-red-50 text-red-700 border-2 border-red-200 hover:bg-red-100' : 'bg-green-600 text-white hover:bg-green-700'}`}>
@@ -252,18 +252,18 @@ const VendedoresView: React.FC<{
 
         <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900">🔐 Credenciais de Acesso</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Credenciais de Acesso</h3>
             {isGerente && !editingCredenciais && (
               <button
                 onClick={() => { setEditingCredenciais(true); setEditEmail(selectedVendedor.email); setEditSenha(''); setCredenciaisError('') }}
                 className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50 font-medium"
-              >✏️ Editar Login/Senha</button>
+              >Editar Login/Senha</button>
             )}
           </div>
 
           {credenciaisSuccess && (
             <div className="mb-4 p-3 rounded-apple bg-green-50 border border-green-200 text-sm text-green-700 font-medium">
-              ✅ {credenciaisSuccess}
+              {credenciaisSuccess}
             </div>
           )}
 
@@ -302,9 +302,9 @@ const VendedoresView: React.FC<{
 
         <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900">🎯 Metas Individuais</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Metas Individuais</h3>
             {!editingMetas ? (
-              <button onClick={() => { setEditingMetas(true); setEditMetaVendas(String(selectedVendedor.metaVendas)); setEditMetaLeads(String(selectedVendedor.metaLeads)); setEditMetaConversao(String(selectedVendedor.metaConversao)) }} className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50 font-medium">✏️ Editar Metas</button>
+              <button onClick={() => { setEditingMetas(true); setEditMetaVendas(String(selectedVendedor.metaVendas)); setEditMetaLeads(String(selectedVendedor.metaLeads)); setEditMetaConversao(String(selectedVendedor.metaConversao)) }} className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50 font-medium">Editar Metas</button>
             ) : (
               <div className="flex gap-2">
                 <button onClick={() => setEditingMetas(false)} className="px-3 py-1.5 text-sm bg-white border border-gray-300 rounded-apple hover:bg-gray-50">Cancelar</button>
@@ -321,17 +321,17 @@ const VendedoresView: React.FC<{
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 rounded-apple border border-gray-200">
-                <div className="flex items-center justify-between mb-2"><p className="text-sm font-medium text-gray-600">💰 Vendas</p><p className="text-sm font-bold text-gray-900">R$ {m.valorPipeline.toLocaleString('pt-BR')} / {selectedVendedor.metaVendas.toLocaleString('pt-BR')}</p></div>
+                <div className="flex items-center justify-between mb-2"><p className="text-sm font-medium text-gray-600">Vendas</p><p className="text-sm font-bold text-gray-900">R$ {m.valorPipeline.toLocaleString('pt-BR')} / {selectedVendedor.metaVendas.toLocaleString('pt-BR')}</p></div>
                 <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden"><div className={`h-3 rounded-full transition-all duration-500 ${getBarColor(pctVendas)}`} style={{ width: `${pctVendas}%` }}></div></div>
                 <p className="text-xs text-gray-500 mt-1">{pctVendas.toFixed(0)}% da meta</p>
               </div>
               <div className="p-4 rounded-apple border border-gray-200">
-                <div className="flex items-center justify-between mb-2"><p className="text-sm font-medium text-gray-600">📋 Leads</p><p className="text-sm font-bold text-gray-900">{m.totalLeads} / {selectedVendedor.metaLeads}</p></div>
+                <div className="flex items-center justify-between mb-2"><p className="text-sm font-medium text-gray-600">Leads</p><p className="text-sm font-bold text-gray-900">{m.totalLeads} / {selectedVendedor.metaLeads}</p></div>
                 <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden"><div className={`h-3 rounded-full transition-all duration-500 ${getBarColor(pctLeads)}`} style={{ width: `${pctLeads}%` }}></div></div>
                 <p className="text-xs text-gray-500 mt-1">{pctLeads.toFixed(0)}% da meta</p>
               </div>
               <div className="p-4 rounded-apple border border-gray-200">
-                <div className="flex items-center justify-between mb-2"><p className="text-sm font-medium text-gray-600">🔄 Conversão</p><p className="text-sm font-bold text-gray-900">{m.taxaConversao.toFixed(1)}% / {selectedVendedor.metaConversao}%</p></div>
+                <div className="flex items-center justify-between mb-2"><p className="text-sm font-medium text-gray-600">Conversão</p><p className="text-sm font-bold text-gray-900">{m.taxaConversao.toFixed(1)}% / {selectedVendedor.metaConversao}%</p></div>
                 <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden"><div className={`h-3 rounded-full transition-all duration-500 ${getBarColor(pctConversao)}`} style={{ width: `${pctConversao}%` }}></div></div>
                 <p className="text-xs text-gray-500 mt-1">{pctConversao.toFixed(0)}% da meta</p>
               </div>
@@ -372,7 +372,7 @@ const VendedoresView: React.FC<{
                 {historico.map(a => (
                   <div key={a.id} className="flex items-start gap-3 p-3 bg-gray-50 rounded-apple border border-gray-200">
                     <span className="text-lg flex-shrink-0 mt-0.5">
-                      {a.tipo === 'whatsapp' ? '📱' : a.tipo === 'email' ? '📧' : a.tipo === 'nota' ? '📝' : a.tipo === 'tarefa' ? '✅' : a.tipo === 'ia' ? '🤖' : a.tipo === 'ligacao' ? '📞' : '📋'}
+                      {a.tipo === 'whatsapp' ? '' : a.tipo === 'email' ? '' : a.tipo === 'nota' ? '' : a.tipo === 'tarefa' ? '' : a.tipo === 'ia' ? '' : a.tipo === 'ligacao' ? '' : ''}
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-gray-800">{a.descricao}</p>
@@ -446,11 +446,11 @@ const VendedoresView: React.FC<{
       </div>
 
       <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200">
-        <div className="px-6 py-4 border-b border-gray-200"><h3 className="text-lg font-semibold text-gray-900">🏆 Ranking da Equipe</h3></div>
+        <div className="px-6 py-4 border-b border-gray-200"><h3 className="text-lg font-semibold text-gray-900">Ranking da Equipe</h3></div>
         <div className="p-6">
           <div className="space-y-3">
             {ranking.map((v, index) => {
-              const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}º`
+              const medal = index === 0 ? '' : index === 1 ? '' : index === 2 ? '' : `${index + 1}º`
               return (
                 <div key={v.id} className={`flex items-center gap-4 p-4 rounded-apple border-2 transition-all ${index === 0 ? 'bg-yellow-50 border-yellow-200' : index === 1 ? 'bg-gray-50 border-gray-300' : index === 2 ? 'bg-orange-50 border-orange-200' : 'bg-white border-gray-200'}`}>
                   <div className="text-2xl w-10 text-center font-bold">{medal}</div>
@@ -479,7 +479,7 @@ const VendedoresView: React.FC<{
               </div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1">Cargo</label><select value={newCargo} onChange={(e) => setNewCargo(e.target.value as Vendedor['cargo'])} className="w-full px-3 py-2 border border-gray-300 rounded-apple focus:outline-none focus:ring-2 focus:ring-primary-500"><option value="vendedor">Vendedor</option><option value="sdr">SDR</option><option value="gerente">Gerente</option></select></div>
               <div className="border-t border-gray-200 pt-4">
-                <p className="text-sm font-semibold text-gray-700 mb-3">🔐 Credenciais de Acesso</p>
+                <p className="text-sm font-semibold text-gray-700 mb-3">Credenciais de Acesso</p>
                 <p className="text-xs text-gray-500 mb-3">O email acima será o login. Defina a senha abaixo (mínimo 6 caracteres).</p>
                 <div>
                   <label className="block text-xs text-gray-600 mb-1">Senha *</label>

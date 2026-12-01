@@ -17,7 +17,7 @@ const sistemas: SistemaCard[] = [
     id: 'crm',
     nome: 'CRM Wolf Tech',
     descricao: 'Gestão de clientes, funil de vendas, pedidos e relacionamento comercial',
-    icone: '🎯',
+    icone: '',
     cor: 'from-blue-500 to-blue-700',
     status: 'disponivel',
     categoria: 'Comercial'
@@ -26,7 +26,7 @@ const sistemas: SistemaCard[] = [
     id: 'cerebro',
     nome: 'Cérebro Wolf (IA)',
     descricao: 'IA contextual com visão 360° de todas operações da empresa',
-    icone: '🧠',
+    icone: '',
     cor: 'from-purple-500 to-indigo-700',
     status: 'disponivel',
     categoria: 'Inteligência'
@@ -35,7 +35,7 @@ const sistemas: SistemaCard[] = [
     id: 'academia',
     nome: 'Wolf Academy',
     descricao: 'Treinamento e certificação de equipes comerciais com roleplay de IA',
-    icone: '🎓',
+    icone: '',
     cor: 'from-amber-500 to-orange-600',
     status: 'em_breve',
     categoria: 'Pessoas'
@@ -44,7 +44,7 @@ const sistemas: SistemaCard[] = [
     id: 'arena',
     nome: 'Wolf Arena',
     descricao: 'SaaS de gestão para lan houses — reservas, créditos, loja e ranking',
-    icone: '🎮',
+    icone: '',
     cor: 'from-cyan-500 to-blue-600',
     status: 'em_breve',
     categoria: 'Produtos'
@@ -53,7 +53,7 @@ const sistemas: SistemaCard[] = [
     id: 'wolftv',
     nome: 'Wolf TV',
     descricao: 'Canal de conteúdo, campeonatos e mídia patrocinável do grupo',
-    icone: '📺',
+    icone: '',
     cor: 'from-rose-500 to-pink-700',
     status: 'em_breve',
     categoria: 'Mídia'
@@ -79,14 +79,7 @@ export default function GrupoParisHome({ usuario, onSelectSistema, onSignOut }: 
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 relative overflow-hidden">
-      {/* Watermark logo de fundo */}
-      <img
-        src="/logo-wolf.jpg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none select-none fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] max-w-[85vw] opacity-[0.05] blur-[1px] z-0"
-      />
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 ">
       {/* Header */}
       <header className="border-b border-white/10 backdrop-blur-md bg-black/20 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -133,10 +126,10 @@ export default function GrupoParisHome({ usuario, onSelectSistema, onSignOut }: 
       </header>
 
       {/* Hero */}
-      <div className="max-w-7xl mx-auto px-6 pt-12 pb-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 pt-12 pb-8">
         <div className="text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-3">
-            Bem-vindo{usuario?.nome ? `, ${usuario.nome.split(' ')[0]}` : ''}! 👋
+            Bem-vindo{usuario?.nome ? `, ${usuario.nome.split(' ')[0]}` : ''}!
           </h2>
           <p className="text-lg text-indigo-200 max-w-2xl mx-auto">
             Acesse todos os sistemas do Wolf Tech em um só lugar.
@@ -146,7 +139,7 @@ export default function GrupoParisHome({ usuario, onSelectSistema, onSignOut }: 
       </div>
 
       {/* Grid de Sistemas por Categoria */}
-      <div className="max-w-7xl mx-auto px-6 pb-16 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 pb-16">
         {categorias.map(categoria => {
           const sistemasCategoria = sistemas.filter(s => s.categoria === categoria)
           return (

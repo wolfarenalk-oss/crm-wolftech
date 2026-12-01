@@ -110,7 +110,7 @@ function calcStatusAutomatico(c: { statusCliente?: string; etapa?: string; dataU
 const etapaLabels: Record<string, string> = { 'lead': 'Leads', 'prospecção': 'Prospecção', 'amostra': 'Demo / Piloto', 'amostra_perdida': 'Demo Encerrada', 'proposta': 'Proposta', 'negociacao': 'Negociação', 'follow_up': 'Follow-up', 'inativo': 'Clientes Inativos', 'perdido': 'Perdido' }
 const etapaCores: Record<string, string> = { 'lead': 'bg-emerald-100 text-emerald-800', 'prospecção': 'bg-sky-100 text-sky-800', 'amostra': 'bg-amber-100 text-amber-800', 'amostra_perdida': 'bg-orange-100 text-orange-800', 'proposta': 'bg-indigo-100 text-indigo-800', 'negociacao': 'bg-purple-100 text-purple-800', 'follow_up': 'bg-blue-100 text-blue-800', 'inativo': 'bg-gray-200 text-gray-700', 'perdido': 'bg-red-100 text-red-800' }
 const catLabels: Record<string, string> = { preco: 'Preço', prazo: 'Prazo', qualidade: 'Qualidade', concorrencia: 'Concorrência', sem_resposta: 'Sem resposta', outro: 'Outro' }
-const tipoInteracaoIcon: Record<string, string> = { email: '📧', whatsapp: '💬', ligacao: '📞', reuniao: '🤝', instagram: '📸', linkedin: '💼', nota: '📝' }
+const tipoInteracaoIcon: Record<string, string> = { email: '', whatsapp: '', ligacao: '', reuniao: '', instagram: '', linkedin: '', nota: '' }
 const tipoInteracaoLabel: Record<string, string> = { email: 'Email', whatsapp: 'WhatsApp', ligacao: 'Ligação', reuniao: 'Reunião', instagram: 'Instagram', linkedin: 'LinkedIn', nota: 'Nota', proposta: 'Proposta', visita: 'Visita' }
 const tipoInteracaoCor: Record<string, { bg: string; border: string; dot: string }> = {
   ligacao: { bg: 'bg-green-50', border: 'border-green-200', dot: 'bg-green-500' },
@@ -231,8 +231,8 @@ export default function ClientePanel({
     const base = parseRedesSociais(c.redesSociais || '')
     // Merge campos individuais (importados do Agendor/CSV) no mapa JSON
     if (c.instagram && !base.instagram) base.instagram = c.instagram
-    if (c.facebook  && !base.facebook)  base.facebook  = c.facebook
-    if (c.linkedin  && !base.linkedin)  base.linkedin  = c.linkedin
+    if (c.facebook && !base.facebook) base.facebook = c.facebook
+    if (c.linkedin && !base.linkedin) base.linkedin = c.linkedin
     return base
   })
   const [socialModalOpen, setSocialModalOpen] = useState<string | null>(null)
@@ -531,7 +531,7 @@ export default function ClientePanel({
         }
       }
 
-      const descFinal = panelAtividadeDesc.trim() + (anexoUrl ? `\n\n📎 [${anexoNome}](${anexoUrl})` : '')
+      const descFinal = panelAtividadeDesc.trim() + (anexoUrl ? `\n\n[${anexoNome}](${anexoUrl})` : '')
       const savedI = await db.insertInteracao({
         clienteId: c.id, tipo: tipoInteracao, data: new Date().toISOString(),
         assunto: `${labelAtividade} - ${c.razaoSocial}`,
@@ -587,19 +587,19 @@ export default function ClientePanel({
   }
 
   const REDES_CONFIG: { key: string; label: string; placeholder: string; icon: React.ReactNode; activeColor: string }[] = [
-    { key: 'facebook',  label: 'Facebook',  placeholder: 'facebook.com/suapagina',  activeColor: 'text-blue-600',
+    { key: 'facebook', label: 'Facebook', placeholder: 'facebook.com/suapagina', activeColor: 'text-blue-600',
       icon: <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> },
     { key: 'instagram', label: 'Instagram', placeholder: 'instagram.com/suapagina', activeColor: 'text-pink-600',
       icon: <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> },
-    { key: 'linkedin',  label: 'LinkedIn',  placeholder: 'linkedin.com/in/seuperfil', activeColor: 'text-sky-600',
+    { key: 'linkedin', label: 'LinkedIn', placeholder: 'linkedin.com/in/seuperfil', activeColor: 'text-sky-600',
       icon: <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> },
-    { key: 'twitter',   label: 'X / Twitter', placeholder: 'x.com/seuperfil',     activeColor: 'text-gray-800',
+    { key: 'twitter', label: 'X / Twitter', placeholder: 'x.com/seuperfil', activeColor: 'text-gray-800',
       icon: <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.213 5.567zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
-    { key: 'tiktok',    label: 'TikTok',    placeholder: 'tiktok.com/@seuperfil',   activeColor: 'text-gray-900',
+    { key: 'tiktok', label: 'TikTok', placeholder: 'tiktok.com/@seuperfil', activeColor: 'text-gray-900',
       icon: <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg> },
-    { key: 'youtube',   label: 'YouTube',   placeholder: 'youtube.com/@seucanal',   activeColor: 'text-red-600',
+    { key: 'youtube', label: 'YouTube', placeholder: 'youtube.com/@seucanal', activeColor: 'text-red-600',
       icon: <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> },
-    { key: 'site',      label: 'Site',      placeholder: 'www.seusite.com.br',      activeColor: 'text-emerald-600',
+    { key: 'site', label: 'Site', placeholder: 'www.seusite.com.br', activeColor: 'text-emerald-600',
       icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg> },
   ]
 
@@ -719,14 +719,14 @@ export default function ClientePanel({
   }, [pedidoTipo])
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-0 sm:p-[5vh_5vw]">
-      <div className="absolute inset-0 bg-black bg-opacity-40" onClick={onClose} />
-      <div className="relative w-full h-[100dvh] sm:w-[90vw] sm:h-[90vh] bg-white shadow-2xl rounded-none sm:rounded-2xl overflow-hidden">
+    <div className="fixed inset-0 z-40 flex items-center justify-center p-0 sm:p-[4vh_4vw]">
+      <div className="absolute inset-0 bg-black/45 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="relative w-full h-[100dvh] sm:w-[92vw] sm:h-[92vh] bg-[#F5F5F7] dark:bg-[#141416] shadow-[0_24px_64px_rgba(0,0,0,0.28)] border border-black/[0.08] dark:border-white/[0.10] rounded-none sm:rounded-2xl overflow-hidden">
         {/* Header — Perfil do Cliente (referência: Agendor) */}
-        <div className="sticky top-0 bg-white border-b border-gray-200 z-10 px-4 sm:px-6 py-4 flex items-start justify-between gap-3">
+        <div className="sticky top-0 bg-white/90 dark:bg-[#1C1C1E]/90 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.08] z-10 px-4 sm:px-6 py-3.5 flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg font-bold text-gray-900 truncate">{c.razaoSocial}</h2>
+              <h2 className="text-[17px] font-semibold tracking-tight text-gray-900 truncate">{c.razaoSocial}</h2>
               {/* Tag Status do Cliente */}
               {(() => {
                 const statusKey = calcStatusAutomatico(c)
@@ -740,9 +740,9 @@ export default function ClientePanel({
                   <div className="flex items-center gap-1">
                     {fone && (
                       <button type="button" onClick={() => setShowCallRecorder(true)}
-                        className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-green-50 text-green-700 border border-green-200 hover:bg-green-100 transition-colors"
+                        className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-700 dark:text-gray-200 hover:bg-black/[0.08] transition-colors"
                         title="Ligar">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                       </button>
                     )}
                     {fone && (
@@ -753,7 +753,7 @@ export default function ClientePanel({
                           setShowWhatsApp(true)
                         }
                       }}
-                        className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                        className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-700 dark:text-gray-200 hover:bg-black/[0.08] transition-colors"
                         title="WhatsApp">
                         <WhatsAppIcon variant="outline" className="h-3.5 w-3.5" />
                       </button>
@@ -766,9 +766,9 @@ export default function ClientePanel({
                           setShowEmail(true); setTimeout(() => emailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100)
                         }
                       }}
-                        className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors"
+                        className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-700 dark:text-gray-200 hover:bg-black/[0.08] transition-colors"
                         title="E-mail">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                       </button>
                     )}
                   </div>
@@ -777,19 +777,19 @@ export default function ClientePanel({
               {/* Última Demo */}
               {c.dataUltimaAmostra && (
                 <span className="text-[11px] text-gray-500">
-                  🧪 Última amostra: <strong className="text-gray-700">{new Date(c.dataUltimaAmostra).toLocaleDateString('pt-BR')}</strong>
+                  Última demo/piloto: <strong className="font-medium text-gray-800">{new Date(c.dataUltimaAmostra).toLocaleDateString('pt-BR')}</strong>
                 </span>
               )}
               {/* Última Venda */}
               {(c.dataUltimaVenda || c.dataUltimoPedido) && (
                 <span className="text-[11px] text-gray-500">
-                  🛒 Última venda: <strong className="text-gray-700">{new Date(c.dataUltimaVenda || c.dataUltimoPedido!).toLocaleDateString('pt-BR')}</strong>
+                  Última venda: <strong className="font-medium text-gray-800">{new Date(c.dataUltimaVenda || c.dataUltimoPedido!).toLocaleDateString('pt-BR')}</strong>
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-2 mt-1 flex-wrap">
-              <span className={`px-2 py-0.5 text-xs font-bold rounded-full ${etapaCores[c.etapa] || 'bg-gray-100 text-gray-800'}`}>{etapaLabels[c.etapa] || c.etapa}</span>
-              <span className="text-xs text-gray-500">Há {diasNaEtapa}d nesta etapa</span>
+            <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+              <span className="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200">{etapaLabels[c.etapa] || c.etapa}</span>
+              <span className="text-xs text-gray-500 tabular-nums">Há {diasNaEtapa}d nesta etapa</span>
               {(() => {
                 const vend = vendedores.find(v => v.id === c.vendedorId)
                 return (
@@ -843,15 +843,15 @@ export default function ClientePanel({
           </div>
 
           {/* Ações no canto direito do header */}
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-1.5 flex-shrink-0">
             {/* VER TAREFAS */}
             {onVerTarefas && (
               <button
                 onClick={() => { onVerTarefas(); onClose() }}
-                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 rounded-apple hover:bg-orange-100 transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-700 dark:text-gray-200 rounded-lg hover:bg-black/[0.08] transition-colors"
                 title="Ir para a página de Tarefas"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
                 Tarefas
               </button>
             )}
@@ -859,37 +859,37 @@ export default function ClientePanel({
             {onVerNoFunil && (
               <button
                 onClick={() => { onVerNoFunil(c); onClose() }}
-                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-200 rounded-apple hover:bg-primary-100 transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-700 dark:text-gray-200 rounded-lg hover:bg-black/[0.08] transition-colors"
                 title="Abrir o card deste cliente no Funil"
               >
-                🎯 Ver no Funil
+                Ver no Funil
               </button>
             )}
             {/* Menu Mais Opções */}
             <div className="relative">
               <button
                 onClick={() => setShowMaisOpcoesHeader(v => !v)}
-                className="px-2.5 py-1.5 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded-apple hover:bg-gray-50"
+                className="px-2.5 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 bg-[#EFEFF4] dark:bg-[#2C2C30] rounded-lg hover:bg-black/[0.08] transition-colors"
                 title="Mais opções"
               >
-                Mais opções ▾
+                Opções ▾
               </button>
               {showMaisOpcoesHeader && (
                 <>
                   <div className="fixed inset-0 z-30" onClick={() => setShowMaisOpcoesHeader(false)} />
-                  <div className="absolute right-0 top-full mt-1 w-56 bg-white rounded-apple shadow-lg border border-gray-200 z-40 py-1">
+                  <div className="absolute right-0 top-full mt-1.5 w-52 bg-white dark:bg-[#2C2C30] rounded-xl shadow-xl border border-gray-200 z-40 py-1">
                     <button
                       onClick={() => { setShowMaisOpcoesHeader(false); onEditCliente(c); onClose() }}
                       className="w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 text-left flex items-center gap-2"
                     >
-                      ✏️ Editar Empresa
+                      Editar empresa
                     </button>
                     {onVerNoFunil && (
                       <button
                         onClick={() => { setShowMaisOpcoesHeader(false); onVerNoFunil(c); onClose() }}
                         className="sm:hidden w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 text-left flex items-center gap-2"
                       >
-                        🎯 Ver no Funil
+                        Ver no Funil
                       </button>
                     )}
                     {isGerente && (
@@ -930,7 +930,7 @@ export default function ClientePanel({
                         }}
                         className="w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 text-left flex items-center gap-2"
                       >
-                        📥 Exportar Histórico
+                        Exportar Histórico
                         <span className="ml-auto text-[9px] text-gray-400 font-medium">GESTOR</span>
                       </button>
                     )}
@@ -945,7 +945,7 @@ export default function ClientePanel({
                         }}
                         className="w-full px-3 py-2 text-sm text-green-700 hover:bg-green-50 text-left flex items-center gap-2"
                       >
-                        ♻️ Reativar Cliente
+                        Reativar Cliente
                         <span className="ml-auto text-[9px] text-gray-400 font-medium">GESTOR</span>
                       </button>
                     )}
@@ -956,7 +956,7 @@ export default function ClientePanel({
                           onClick={() => { setShowMaisOpcoesHeader(false); setExcluirConfirmText(''); setShowExcluirConfirm(true) }}
                           className="w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 text-left flex items-center gap-2"
                         >
-                          🗑️ Excluir Empresa
+                          Excluir Empresa
                           <span className="ml-auto text-[9px] text-gray-400 font-medium">GESTOR</span>
                         </button>
                       </>
@@ -975,32 +975,32 @@ export default function ClientePanel({
 
           {/* === AÇÕES RÁPIDAS === */}
           <div className="space-y-2">
-            <h3 className="text-sm font-semibold text-gray-900">⚡ Ações Rápidas</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">Ações da etapa</h3>
             <div className="flex flex-wrap gap-1.5">
               <button
                 onClick={abrirEdicaoProposta}
-                className="px-3 py-1.5 text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-apple hover:bg-indigo-100"
+                className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]"
                 title={ultimaProposta ? `Editar proposta ${ultimaProposta.numero}` : 'Criar proposta para este cliente'}
               >
-                📝 {ultimaProposta ? 'Editar Proposta' : 'Criar Proposta'}
+                {ultimaProposta ? 'Editar Proposta' : 'Criar Proposta'}
               </button>
               {ultimaProposta && isGerente && (
                 <button
                   onClick={() => gerarPropostaPDF(c, ultimaProposta.itens, ultimaProposta.observacoes, ultimaProposta.vendedorNome, ultimaProposta.numero, { tipoFrete: (ultimaProposta.frete as 'CIF' | 'FOB' | '') || '', formaPagamento: ultimaProposta.pagamento, dataLancamento: ultimaProposta.criadoEm })}
-                  className="px-3 py-1.5 text-xs font-medium bg-indigo-600 text-white border border-indigo-200 rounded-apple hover:bg-indigo-700"
+                  className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]"
                   title={`Baixar PDF da ${ultimaProposta.numero}`}
                 >
-                  📄 Baixar PDF
+                  Baixar PDF
                 </button>
               )}
               {todasPropostas.length > 1 && (
                 <div className="relative">
                   <button
                     onClick={() => setShowPropostasAnteriores(v => !v)}
-                    className="px-3 py-1.5 text-xs font-medium bg-gray-50 text-gray-700 border border-gray-200 rounded-apple hover:bg-gray-100"
+                    className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]"
                     title="Ver histórico de propostas"
                   >
-                    📋 Anteriores ({todasPropostas.length - 1})
+                    Anteriores ({todasPropostas.length - 1})
                   </button>
                   {showPropostasAnteriores && (
                     <div className="absolute left-0 top-full mt-1 z-50 bg-white border border-gray-200 rounded-lg shadow-lg min-w-[260px] max-h-72 overflow-y-auto">
@@ -1019,7 +1019,7 @@ export default function ClientePanel({
                             className="flex-shrink-0 px-2 py-1 text-[10px] bg-indigo-600 text-white rounded hover:bg-indigo-700"
                             title="Baixar PDF"
                           >
-                            📄 PDF
+                            PDF
                           </button>
                         </div>
                       ))}
@@ -1029,8 +1029,8 @@ export default function ClientePanel({
               )}
               {c.etapa === 'prospecção' && (
                 <>
-                  <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-yellow-600 text-white rounded-apple hover:bg-yellow-700">📦 Enviar Demo</button>
-                  <button onClick={() => { onMoverCliente(c.id, 'proposta', { etapaAnterior: 'prospecção', dataEntradaEtapa: new Date().toISOString() }); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-indigo-600 text-white rounded-apple hover:bg-indigo-700">📋 Ir para Proposta</button>
+                  <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]">Enviar Demo</button>
+                  <button onClick={() => { onMoverCliente(c.id, 'proposta', { etapaAnterior: 'prospecção', dataEntradaEtapa: new Date().toISOString() }); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-primary-700 text-white rounded-lg hover:bg-primary-800 shadow-apple-sm">Ir para Proposta</button>
                 </>
               )}
               {c.etapa === 'amostra' && (
@@ -1045,20 +1045,20 @@ export default function ClientePanel({
                           setAvaliacaoItens(initMap)
                           setShowAvaliarAmostra(true)
                         }}
-                        className="px-3 py-1.5 text-xs font-medium bg-green-600 text-white rounded-apple hover:bg-green-700"
-                      >💻 Resultado da Demo</button>
+                        className="px-3 py-1.5 text-xs font-medium bg-primary-700 text-white rounded-lg hover:bg-primary-800 shadow-apple-sm"
+                      >Resultado da Demo</button>
                     </>
                   )}
                   {c.statusAmostra === 'cancelamento_pendente' && (
                     <div className="bg-amber-50 border border-amber-200 rounded-apple p-2.5 space-y-2">
-                      <p className="text-xs text-amber-800 font-medium">⏳ Cancelamento aguardando aprovação do gerente.</p>
+                      <p className="text-xs text-amber-800 font-medium">Cancelamento aguardando aprovação do gerente.</p>
                       {isGerente && (
-                        <button onClick={async () => { if (confirm(`Aprovar cancelamento da demo de ${c.razaoSocial}?`)) { await onMoverCliente(c.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }); onClose() } }} className="w-full px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">✅ Aprovar Cancelamento</button>
+                        <button onClick={async () => { if (confirm(`Aprovar cancelamento da demo de ${c.razaoSocial}?`)) { await onMoverCliente(c.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }); onClose() } }} className="w-full px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]">Aprovar cancelamento</button>
                       )}
                     </div>
                   )}
                   {c.statusAmostra !== 'cancelamento_pendente' && !['aprovada', 'reprovada', 'faturado', 'expedido', 'entregue'].includes(c.statusAmostra || '') && (
-                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de demo para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded-apple hover:bg-red-100">❌ Cancelar Envio</button>
+                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de demo para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg">Cancelar envio</button>
                   )}
                 </>
               )}
@@ -1066,21 +1066,21 @@ export default function ClientePanel({
                 <>
                   {c.statusAmostra === 'cancelamento_pendente' && (
                     <div className="bg-amber-50 border border-amber-200 rounded-apple p-2.5 space-y-2">
-                      <p className="text-xs text-amber-800 font-medium">⏳ Cancelamento aguardando aprovação do gerente.</p>
+                      <p className="text-xs text-amber-800 font-medium">Cancelamento aguardando aprovação do gerente.</p>
                       {isGerente && (
-                        <button onClick={async () => { if (confirm(`Aprovar cancelamento da demo de ${c.razaoSocial}?`)) { await onMoverCliente(c.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }); onClose() } }} className="w-full px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">✅ Aprovar Cancelamento</button>
+                        <button onClick={async () => { if (confirm(`Aprovar cancelamento da demo de ${c.razaoSocial}?`)) { await onMoverCliente(c.id, 'prospecção', { statusAmostra: undefined, dataEnvioAmostra: undefined, resultadoAmostra: undefined, dataResultadoAmostra: undefined }); onClose() } }} className="w-full px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]">Aprovar cancelamento</button>
                       )}
                     </div>
                   )}
                   {c.statusAmostra !== 'cancelamento_pendente' && (
-                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de demo para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded-apple hover:bg-red-100">🚫 Cancelar Envio</button>
+                    <button onClick={async () => { if (confirm(`Solicitar cancelamento do envio de demo para ${c.razaoSocial}?`)) { try { await db.updateCliente(c.id, { statusAmostra: 'cancelamento_pendente' }); setClientes(prev => prev.map(cl => cl.id === c.id ? { ...cl, statusAmostra: 'cancelamento_pendente' } : cl)); addNotificacao('warning', 'Cancelamento solicitado', `${c.razaoSocial}: aguardando aprovação do gerente`, c.id); onClose() } catch { addNotificacao('error', 'Erro', 'Falha ao solicitar cancelamento', c.id) } } }} className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg">Cancelar envio</button>
                   )}
                 </>
               )}
               {c.etapa === 'proposta' && (
                 <>
-                  <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">📦 Enviar Demo</button>
-                  <button onClick={() => { onTriggerNegociacao(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-purple-600 text-white rounded-apple hover:bg-purple-700">💰 Negociar</button>
+                  <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]">Enviar Demo</button>
+                  <button onClick={() => { onTriggerNegociacao(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-primary-700 text-white rounded-lg hover:bg-primary-800 shadow-apple-sm">Negociar</button>
                 </>
               )}
               {c.etapa === 'negociacao' && (
@@ -1150,9 +1150,9 @@ export default function ClientePanel({
                         : 'bg-green-600 text-white hover:bg-green-700'
                     }`}
                   >
-                    {pedidoAguardandoAprovacao ? 'Pedido em aprovação' : ganhouLoading ? '⏳ Processando...' : '🎉 Ganhou'}
+                    {pedidoAguardandoAprovacao ? 'Pedido em aprovação' : ganhouLoading ? 'Processando...' : 'Ganhou'}
                   </button>
-                  <button onClick={() => { onMoverCliente(c.id, 'proposta', {}); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-gray-200 text-gray-700 rounded-apple hover:bg-gray-300">↩ Voltou p/ Proposta</button>
+                  <button onClick={() => { onMoverCliente(c.id, 'proposta', {}); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]">Voltar para Proposta</button>
                 </>
               )}
               {c.etapa === 'follow_up' && (() => {
@@ -1175,7 +1175,7 @@ export default function ClientePanel({
                     }`}
                     title={jaSolicitado ? 'Cancelamento já solicitado — aguardando aprovação do gerente' : 'Solicitar cancelamento do pedido (requer aprovação do gerente)'}
                   >
-                    {jaSolicitado ? '⏳ Cancelamento Solicitado' : '🚫 Cancelar Pedido'}
+                    {jaSolicitado ? 'Cancelamento solicitado' : 'Cancelar pedido'}
                   </button>
                 )
               })()}
@@ -1187,7 +1187,7 @@ export default function ClientePanel({
                     onTriggerPerda(c)
                   }
                   onClose()
-                }} className="px-3 py-1.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200 rounded-apple hover:bg-red-100">❌ Perdido</button>
+                }} className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg">Perdido</button>
               )}
               {c.etapa === 'lead' && !showProspeccaoModal && (
                 <button
@@ -1197,12 +1197,12 @@ export default function ClientePanel({
                   }}
                   className="px-3 py-1.5 text-xs font-medium bg-sky-600 text-white rounded-apple hover:bg-sky-700"
                 >
-                  🔎 Enviar para Prospecção
+                  Enviar para Prospecção
                 </button>
               )}
               {c.etapa === 'lead' && showProspeccaoModal && (
                 <div className="w-full mt-1 p-3 bg-sky-50 border border-sky-200 rounded-xl space-y-2" onClick={e => e.stopPropagation()}>
-                  <p className="text-xs font-bold text-sky-800">🔎 Designar responsável pela prospecção</p>
+                  <p className="text-xs font-bold text-sky-800">Designar responsável pela prospecção</p>
                   <select
                     value={prospeccaoVendedorId}
                     onChange={e => setProspeccaoVendedorId(e.target.value === '' ? '' : Number(e.target.value))}
@@ -1232,23 +1232,23 @@ export default function ClientePanel({
                       }}
                       className="flex-1 py-1.5 text-xs font-bold bg-sky-600 text-white rounded-lg hover:bg-sky-700 disabled:opacity-50"
                     >
-                      ✅ Confirmar
+                      Confirmar
                     </button>
                   </div>
                 </div>
               )}
               {c.etapa === 'amostra_perdida' && (c.tentativaAmostra || 0) < 2 && (
-                <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-amber-600 text-white rounded-apple hover:bg-amber-700">🔄 2ª Tentativa Demo</button>
+                <button onClick={() => { onTriggerAmostra(c); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-[#EFEFF4] dark:bg-[#2C2C30] text-gray-800 dark:text-gray-200 rounded-lg hover:bg-black/[0.08]">2ª Tentativa Demo</button>
               )}
               {c.etapa === 'inativo' && (
-                <button onClick={() => { onMoverCliente(c.id, 'prospecção', { motivoPerda: undefined, categoriaPerda: undefined, dataPerda: undefined }); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-blue-600 text-white rounded-apple hover:bg-blue-700">🔄 Reativar</button>
+                <button onClick={() => { onMoverCliente(c.id, 'prospecção', { motivoPerda: undefined, categoriaPerda: undefined, dataPerda: undefined }); onClose() }} className="px-3 py-1.5 text-xs font-medium bg-blue-600 text-white rounded-apple hover:bg-blue-700">Reativar</button>
               )}
             </div>
           </div>
 
           {/* === CONTATO === */}
           <div className="bg-gray-50 rounded-apple border border-gray-200 p-4 space-y-2">
-            <h3 className="text-sm font-semibold text-gray-900">🏢 Dados básicos da empresa</h3>
+            <h3 className="text-sm font-semibold text-gray-900">Dados básicos da empresa</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
               <div><p className="text-xs text-gray-500">Razão social</p><p className="font-medium text-gray-900">{c.razaoSocial}</p></div>
               <div><p className="text-xs text-gray-500">CNPJ</p><p className="font-medium text-gray-900">{formatCNPJ(c.cnpj || '') || '-'}</p></div>
@@ -1266,13 +1266,13 @@ export default function ClientePanel({
           {/* === INFORMAÇÕES ADICIONAIS === */}
           <div className="bg-gray-50 rounded-apple border border-gray-200 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-gray-900">📋 Informações adicionais</h3>
+              <h3 className="text-sm font-semibold text-gray-900">Informações adicionais</h3>
               {!editingInfoAdicional && (
                 <button
                   onClick={() => setEditingInfoAdicional(true)}
                   className="flex items-center gap-1 px-2.5 py-1 text-xs text-gray-500 hover:text-primary-600 hover:bg-primary-50 rounded-lg border border-gray-200 transition-colors"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-3.5 w-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                   Editar
                 </button>
               )}
@@ -1292,7 +1292,7 @@ export default function ClientePanel({
                     onClick={async () => { await handleSalvarDadosEmpresa(); setEditingInfoAdicional(false) }}
                     className="px-4 py-1.5 bg-gray-800 text-white rounded-apple text-xs font-medium hover:bg-gray-900 transition-colors"
                   >
-                    💾 Salvar
+                    Salvar
                   </button>
                   <button
                     onClick={() => setEditingInfoAdicional(false)}
@@ -1328,7 +1328,7 @@ export default function ClientePanel({
             const socios: { nome_socio?: string; qualificacao_socio?: string }[] = dadosCnpj?.qsa || []
             return (c.cnpj || loadingCnpj || dadosCnpj) ? (
               <div className="bg-gray-50 rounded-apple border border-gray-200 p-4 space-y-3">
-                <h3 className="text-sm font-semibold text-gray-900">🏛️ Dados cadastrais <span className="text-xs font-normal text-gray-500">(Receita Federal)</span></h3>
+                <h3 className="text-sm font-semibold text-gray-900">Dados cadastrais <span className="text-xs font-normal text-gray-500">(Receita Federal)</span></h3>
                 {loadingCnpj ? (
                   <p className="text-sm text-gray-400 italic">Consultando CNPJ...</p>
                 ) : dadosCnpj ? (
@@ -1386,7 +1386,7 @@ export default function ClientePanel({
 
           {/* === CONTATO E LOCALIZAÇÃO === */}
           <div className="bg-gray-50 rounded-apple border border-gray-200 p-4 space-y-2">
-            <h3 className="text-sm font-semibold text-gray-900">📇 Informações para contato</h3>
+            <h3 className="text-sm font-semibold text-gray-900">Informações para contato</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
               <div><p className="text-xs text-gray-500">Pessoa responsável</p><p className="font-medium text-gray-900">{c.contatoNome || '-'}</p></div>
               <div>
@@ -1404,7 +1404,7 @@ export default function ClientePanel({
               <div><p className="text-xs text-gray-500">Telefone</p>
                 {(c.contatoTelefone || c.contatoCelular) ? (
                   <button onClick={() => setShowCallRecorder(true)} className="font-medium text-orange-600 hover:text-orange-700 hover:underline cursor-pointer flex items-center gap-1" title="Ligar com gravação">
-                    📞 {c.contatoCelular || c.contatoTelefone}
+                    {c.contatoCelular || c.contatoTelefone}
                   </button>
                 ) : (
                   <p className="font-medium text-gray-900">{c.contatoTelefone || '-'}</p>
@@ -1461,7 +1461,7 @@ export default function ClientePanel({
             const lista = Array.from(nomesHomologados)
             return (
               <div className="bg-green-50 rounded-apple border border-green-200 p-4 space-y-2">
-                <h3 className="text-sm font-semibold text-green-900">✅ Produtos Homologados</h3>
+                <h3 className="text-sm font-semibold text-green-900">Produtos Homologados</h3>
                 {lista.length > 0 ? (
                   <div className="flex flex-wrap gap-1">
                     {lista.map(nome => (
@@ -1488,7 +1488,7 @@ export default function ClientePanel({
             }
             return (
               <div className="bg-red-50 rounded-apple border border-red-200 p-4 space-y-2">
-                <h3 className="text-sm font-semibold text-red-900">🚫 Produtos Reprovados</h3>
+                <h3 className="text-sm font-semibold text-red-900">Produtos Reprovados</h3>
                 {lista.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
                     {lista.map(nome => (
@@ -1507,7 +1507,7 @@ export default function ClientePanel({
 
           {/* === PRODUTOS DE INTERESSE === */}
           <div className="bg-gray-50 rounded-apple border border-gray-200 p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-gray-900">📦 Produtos de interesse</h3>
+            <h3 className="text-sm font-semibold text-gray-900">Produtos de interesse</h3>
             {c.produtosInteresse && c.produtosInteresse.length > 0 ? (
               <div className="flex flex-wrap gap-1">
                 {c.produtosInteresse.map(p => <span key={p} className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-primary-50 text-primary-700 rounded-full border border-primary-100">{p}<button type="button" onClick={() => atualizarProdutosInteresse(c.produtosInteresse!.filter(nome => nome !== p))} disabled={salvandoProdutosInteresse} className="font-bold text-primary-500 hover:text-red-600 disabled:opacity-50" aria-label={`Remover ${p}`}>×</button></span>)}
@@ -1528,7 +1528,7 @@ export default function ClientePanel({
 
           <div className="bg-gray-50 rounded-apple border border-gray-200 p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-gray-900">📋 Histórico de tarefas ({clienteTarefas.length})</h3>
+              <h3 className="text-sm font-semibold text-gray-900">Histórico de tarefas ({clienteTarefas.length})</h3>
               {filteredTaskHistory.length > visibleTaskHistory.length && <span className="text-[11px] text-gray-500">{visibleTaskHistory.length}/{filteredTaskHistory.length}</span>}
             </div>
             {clienteTarefas.length === 0 ? <p className="text-xs text-gray-500">Nenhuma tarefa registrada para este cliente.</p> : <>
@@ -1558,7 +1558,7 @@ export default function ClientePanel({
                   />
                   {redesSociaisMap[rede.key] && (
                     <a href={redesSociaisMap[rede.key].startsWith('http') ? redesSociaisMap[rede.key] : `https://${redesSociaisMap[rede.key]}`} target="_blank" rel="noopener noreferrer" className="block text-xs text-primary-600 hover:underline truncate">
-                      🔗 {redesSociaisMap[rede.key]}
+                      {redesSociaisMap[rede.key]}
                     </a>
                   )}
                   <div className="flex gap-2 pt-1">
@@ -1571,7 +1571,7 @@ export default function ClientePanel({
           })()}
 
           <div className="bg-gray-50 rounded-apple border border-gray-200 p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-gray-900">🌐 Redes sociais e informações adicionais</h3>
+            <h3 className="text-sm font-semibold text-gray-900">Redes sociais e informações adicionais</h3>
             <div>
               <label className="block text-xs text-gray-500 mb-2">Redes sociais — clique no ícone para adicionar o link</label>
               <div className="flex items-center gap-3 flex-wrap">
@@ -1695,7 +1695,7 @@ export default function ClientePanel({
                     )}
                     {m.mediaUrl && m.tipo === 'document' && (
                       <a href={m.mediaUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline text-xs block mb-1">
-                        📎 {m.fileName || 'Documento'}
+                        {m.fileName || 'Documento'}
                       </a>
                     )}
                     <p className="whitespace-pre-wrap">{m.mensagem}</p>
@@ -1770,7 +1770,7 @@ export default function ClientePanel({
                 {/* Lista de Pedidos */}
                 <div className="bg-white rounded-apple border border-gray-200">
                   <div className="px-4 py-2.5 border-b border-gray-200 bg-gray-50">
-                    <p className="text-sm font-semibold text-gray-900">🧾 Pedidos do cliente</p>
+                    <p className="text-sm font-semibold text-gray-900">Pedidos do cliente</p>
                   </div>
                   {pedidosCli.length === 0 ? (
                     <p className="text-sm text-gray-400 p-4 text-center">Nenhum pedido registrado ainda.</p>
@@ -1794,7 +1794,7 @@ export default function ClientePanel({
                                     className="px-2 py-0.5 text-[10px] font-medium bg-sky-50 text-sky-700 border border-sky-200 rounded-lg hover:bg-sky-100 disabled:opacity-50"
                                     title="Documentos fiscais do pedido no Omie"
                                   >
-                                    {docsPedido[p.id] === 'loading' ? '⏳' : docsPedido[p.id] ? '▲ Docs' : '📄 NF/PDF'}
+                                    {docsPedido[p.id] === 'loading' ? '⏳' : docsPedido[p.id] ? '▲ Docs' : 'NF/PDF'}
                                   </button>
                                 </div>
                               )}
@@ -1804,7 +1804,7 @@ export default function ClientePanel({
                                   className="px-2 py-0.5 text-[10px] font-medium bg-orange-50 text-orange-700 border border-orange-200 rounded-lg hover:bg-orange-100"
                                   title="Reportar e ver ocorrências do pedido"
                                 >
-                                  {ocorrenciasAbertas[p.id] ? '▲ Ocorrências' : '⚠️ Ocorrências'}
+                                  {ocorrenciasAbertas[p.id] ? '▲ Ocorrências' : 'Ocorrências'}
                                 </button>
                               </div>
                               {(p.status === 'rascunho' || p.status === 'enviado') && (
@@ -1821,7 +1821,7 @@ export default function ClientePanel({
                                     className="px-2 py-0.5 text-[10px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-lg hover:bg-indigo-100"
                                     title="Editar pedido (antes de integrar ao Omie)"
                                   >
-                                    ✏️ Editar
+                                    Editar
                                   </button>
                                 </div>
                               )}
@@ -1838,7 +1838,7 @@ export default function ClientePanel({
                             return (
                               <div className="mt-2 p-2 bg-sky-50 border border-sky-100 rounded-lg space-y-1.5">
                                 {docs.pdfPedido && (
-                                  <a href={docs.pdfPedido} target="_blank" rel="noreferrer" className="block text-[11px] text-sky-700 hover:underline font-medium">📄 PDF do pedido (Omie)</a>
+                                  <a href={docs.pdfPedido} target="_blank" rel="noreferrer" className="block text-[11px] text-sky-700 hover:underline font-medium">PDF do pedido (Omie)</a>
                                 )}
                                 {docs.nfe ? (
                                   <>
@@ -1848,13 +1848,13 @@ export default function ClientePanel({
                                       {docs.nfe.valor != null ? ` · R$ ${Number(docs.nfe.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : ''}
                                     </p>
                                     {docs.nfe.pdfDanfe && (
-                                      <a href={docs.nfe.pdfDanfe} target="_blank" rel="noreferrer" className="block text-[11px] text-sky-700 hover:underline font-medium">🧾 DANFE — NF-e nº {docs.nfe.numero || '-'}{docs.nfe.serie ? `/${docs.nfe.serie}` : ''}</a>
+                                      <a href={docs.nfe.pdfDanfe} target="_blank" rel="noreferrer" className="block text-[11px] text-sky-700 hover:underline font-medium">DANFE — NF-e nº {docs.nfe.numero || '-'}{docs.nfe.serie ? `/${docs.nfe.serie}` : ''}</a>
                                     )}
                                     {docs.nfe.temXml && (
                                       <button onClick={async () => { const r = await downloadXmlNfePedido(p.id); if (!r.success) showToast?.('error', r.error || 'Falha ao baixar XML') }} className="block text-[11px] text-sky-700 hover:underline font-medium">⬇ XML da NF-e{docs.nfe.chave ? ` (${docs.nfe.chave.slice(-8)})` : ''}</button>
                                     )}
                                     {docs.nfe.linkPortal && (
-                                      <a href={docs.nfe.linkPortal} target="_blank" rel="noreferrer" className="block text-[11px] text-sky-700 hover:underline font-medium">🔗 Documentos no portal Omie</a>
+                                      <a href={docs.nfe.linkPortal} target="_blank" rel="noreferrer" className="block text-[11px] text-sky-700 hover:underline font-medium">Documentos no portal Omie</a>
                                     )}
                                   </>
                                 ) : (
@@ -1875,7 +1875,7 @@ export default function ClientePanel({
                 {/* Conta corrente de margem (item 6.1) */}
                 <div className="bg-white rounded-apple border border-gray-200">
                   <div className="px-4 py-2.5 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-                    <p className="text-sm font-semibold text-gray-900">💰 Conta Corrente de Margem</p>
+                    <p className="text-sm font-semibold text-gray-900">Conta Corrente de Margem</p>
                     <span className="text-[10px] text-gray-400">estimada via margem cadastrada no produto</span>
                   </div>
                   {ledgerMargem.length === 0 ? (
@@ -1898,7 +1898,7 @@ export default function ClientePanel({
                       </div>
                       {receitaSemMargem > 0 && (
                         <p className="px-4 py-1.5 text-[10px] text-amber-700 bg-amber-50 border-b border-amber-100">
-                          ⚠️ R$ {receitaSemMargem.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} em vendas sem margem cadastrada no produto — fora do cálculo.
+                          R$ {receitaSemMargem.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} em vendas sem margem cadastrada no produto — fora do cálculo.
                         </p>
                       )}
                       <div className="divide-y divide-gray-100 max-h-56 overflow-y-auto">
@@ -1925,7 +1925,7 @@ export default function ClientePanel({
                 {todasPropostas.length > 0 && (
                   <div className="bg-white rounded-apple border border-gray-200">
                     <div className="px-4 py-2.5 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-                      <p className="text-sm font-semibold text-gray-900">📋 Histórico de Propostas</p>
+                      <p className="text-sm font-semibold text-gray-900">Histórico de Propostas</p>
                       <span className="text-[10px] text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{todasPropostas.length} proposta(s)</span>
                     </div>
                     <div className="divide-y divide-gray-100">
@@ -1987,13 +1987,13 @@ export default function ClientePanel({
           {/* === REGISTRAR ATIVIDADE === */}
           {(() => {
             const TIPOS_ATIV = [
-              { tipo: 'nota',     label: 'Nota',      icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg> },
-              { tipo: 'email',    label: 'E-mail',    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg> },
-              { tipo: 'ligacao',  label: 'Ligação',  icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg> },
-              { tipo: 'whatsapp', label: 'WhatsApp',  icon: <WhatsAppIcon variant="outline" className="h-4 w-4" /> },
-              { tipo: 'proposta', label: 'Proposta',  icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg> },
-              { tipo: 'reuniao',  label: 'Reunião',  icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg> },
-              { tipo: 'visita',   label: 'Visita',   icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg> },
+              { tipo: 'nota', label: 'Nota', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg> },
+              { tipo: 'email', label: 'E-mail', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg> },
+              { tipo: 'ligacao', label: 'Ligação', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg> },
+              { tipo: 'whatsapp', label: 'WhatsApp', icon: <WhatsAppIcon variant="outline" className="h-4 w-4" /> },
+              { tipo: 'proposta', label: 'Proposta', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg> },
+              { tipo: 'reuniao', label: 'Reunião', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg> },
+              { tipo: 'visita', label: 'Visita', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg> },
             ] as const
             const isNota = panelAtividadeTipo === 'nota'
             const semTipo = !panelAtividadeTipo
@@ -2137,7 +2137,7 @@ export default function ClientePanel({
           {editingInter && (
             <div className="bg-white rounded-apple border border-primary-200 shadow-md p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-gray-900">✏️ Editar atividade</h3>
+                <h3 className="text-sm font-bold text-gray-900">Editar atividade</h3>
                 <button onClick={() => setEditingInter(null)} className="text-gray-400 hover:text-gray-600 text-lg leading-none">✕</button>
               </div>
               {/* Abas de tipo */}
@@ -2266,7 +2266,7 @@ export default function ClientePanel({
                         : 'border-transparent text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    🕐 Histórico de atividades
+                    Histórico de atividades
                     <span className="text-[11px] font-normal text-gray-400">({clienteInteracoes.length})</span>
                   </button>
                   <button
@@ -2277,7 +2277,7 @@ export default function ClientePanel({
                         : 'border-transparent text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    📌 Fixadas
+                    Fixadas
                     <span className="text-[11px] font-normal text-gray-400">({totalFixadas})</span>
                   </button>
                 </div>
@@ -2311,7 +2311,7 @@ export default function ClientePanel({
                       const tarefaVinculada = isTaskItem ? clienteTarefas.find(t => t.id === Math.abs(inter.id)) : interacaoTarefaMap.get(inter.id)
                       const cor = isTaskItem ? { bg: 'bg-orange-50', border: 'border-orange-200', dot: 'bg-orange-500' } : (tipoInteracaoCor[tipo] || { bg: 'bg-gray-50', border: 'border-gray-200', dot: 'bg-gray-400' })
                       const criador = inter.automatico ? 'Automação' : (vendedor?.nome?.split(' ')[0] || '—')
-                      const criadorIniciais = inter.automatico ? '⚡' : (vendedor?.nome?.charAt(0) || '?').toUpperCase()
+                      const criadorIniciais = inter.automatico ? '' : (vendedor?.nome?.charAt(0) || '?').toUpperCase()
                       const responsavelVendedor = tarefaVinculada?.vendedorId
                         ? (vendedores.find(v => v.id === tarefaVinculada.vendedorId) || vendedor)
                         : vendedor
@@ -2356,14 +2356,14 @@ export default function ClientePanel({
                           <div className={`flex items-center justify-between gap-2 px-3 py-2.5 ${isPinned ? 'bg-amber-50' : 'bg-primary-50'} border-b ${isPinned ? 'border-amber-100' : 'border-primary-100'}`}>
                             <div className="flex items-center gap-2 min-w-0 flex-1">
                               <div className={`flex-shrink-0 w-8 h-8 rounded-full bg-white border ${cor.border} flex items-center justify-center text-sm shadow-sm`}>
-                                {isTaskItem ? '📋' : (tipoInteracaoIcon[tipo] || '📋')}
+                                {isTaskItem ? '' : (tipoInteracaoIcon[tipo] || '')}
                               </div>
                               <div className="min-w-0">
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-primary-500 truncate leading-none mb-0.5">{c.razaoSocial}</p>
                                 <div className="flex items-center gap-2 flex-wrap">
                                   <span className="text-sm font-semibold text-gray-700">{labelReal}</span>
                                   {inter.automatico && (
-                                    <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide bg-purple-100 text-purple-700 border border-purple-200 rounded-full">⚡ Auto</span>
+                                    <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide bg-purple-100 text-purple-700 border border-purple-200 rounded-full">Auto</span>
                                   )}
                                 </div>
                                 <p className="text-[11px] text-gray-500">Criada {fmtRelativo(inter.data)}</p>
@@ -2382,7 +2382,7 @@ export default function ClientePanel({
                                   }`}
                                   title={tarefaVinculada?.status === 'concluida' ? 'Tarefa concluída' : prazoVencido ? 'Vencida' : 'Prazo'}
                                 >
-                                  📅 {fmtPrazo}
+                                  {fmtPrazo}
                                 </span>
                               </div>
                             )}
@@ -2425,14 +2425,14 @@ export default function ClientePanel({
                                   {!tid && (
                                     <button onClick={() => handleTranscrever(gravacao.id)} disabled={carregando}
                                       className="flex items-center gap-1 px-2 py-1 text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-200 rounded-lg hover:bg-purple-100 disabled:opacity-50 transition-colors">
-                                      {carregando ? '⏳ Transcrevendo...' : '🤖 Transcrever com IA'}
+                                      {carregando ? '⏳ Transcrevendo...' : 'Transcrever com IA'}
                                     </button>
                                   )}
                                   <span className="text-[9px] text-gray-400 self-center">{Math.floor((gravacao.duracao_segundos || 0) / 60)}:{String((gravacao.duracao_segundos || 0) % 60).padStart(2, '0')} min</span>
                                 </div>
                                 {tid && (
                                   <div className={`rounded-lg p-2 text-[10px] leading-relaxed ${tid.startsWith('Erro') ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-white text-gray-700 border border-gray-200'}`}>
-                                    <span className="font-semibold block mb-0.5">📝 Transcrição:</span>{tid}
+                                    <span className="font-semibold block mb-0.5">Transcrição:</span>{tid}
                                   </div>
                                 )}
                               </div>
@@ -2556,8 +2556,7 @@ export default function ClientePanel({
                                 }`}
                                 title={isPinned ? 'Desafixar' : 'Fixar'}
                               >
-                                📌
-                              </button>
+                                </button>
                               {isGerente && isTaskItem && onDeleteTarefa && (
                                 <button
                                   onClick={() => {
@@ -2569,8 +2568,7 @@ export default function ClientePanel({
                                   className="flex-shrink-0 p-1 rounded-full text-gray-400 opacity-0 group-hover:opacity-100 hover:text-red-600 transition-all"
                                   title="Excluir tarefa"
                                 >
-                                  🗑️
-                                </button>
+                                  </button>
                               )}
                             </div>
                           </div>
@@ -2708,7 +2706,7 @@ export default function ClientePanel({
           {/* === EMAIL (collapsible) === */}
           <div ref={emailRef} className="bg-gray-50 rounded-apple border border-gray-200">
             <button onClick={() => setShowEmail(!showEmail)} className="w-full flex items-center justify-between p-4 text-sm font-semibold text-gray-900 hover:bg-gray-100 transition-colors rounded-apple">
-              <span>📧 Email</span>
+              <span>Email</span>
               <span>{showEmail ? '▲' : '▼'}</span>
             </button>
             {showEmail && (
@@ -2781,7 +2779,7 @@ export default function ClientePanel({
             {/* Header */}
             <div className="px-4 sm:px-6 py-4 border-b border-gray-200 flex items-center justify-between flex-shrink-0">
               <div>
-                <h2 className="text-base font-bold text-gray-900">📝 {ultimaProposta ? 'Editar Proposta' : 'Nova Proposta'}</h2>
+                <h2 className="text-base font-bold text-gray-900">{ultimaProposta ? 'Editar Proposta' : 'Nova Proposta'}</h2>
                 <p className="text-xs text-gray-500 mt-0.5">{ultimaProposta ? `${ultimaProposta.numero} · ${new Date(ultimaProposta.criadoEm).toLocaleDateString('pt-BR')}` : 'Itens, modalidade e pagamento são exigidos pelo botão "Ganhou"'}</p>
               </div>
               <button onClick={() => { setShowEditProposta(false); setEditPropostaProdSearch('') }} className="p-1.5 hover:bg-gray-100 rounded-lg"><XMarkIcon className="h-5 w-5 text-gray-500" /></button>
@@ -2793,8 +2791,8 @@ export default function ClientePanel({
               <div>
                 <p className="text-xs font-medium text-gray-700 mb-2">Modalidade</p>
                 <div className="flex gap-2">
-                  <button onClick={() => setEditPropostaFrete('CIF')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${editPropostaFrete === 'CIF' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>🏢 Com implantação</button>
-                  <button onClick={() => setEditPropostaFrete('FOB')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${editPropostaFrete === 'FOB' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>💻 Remoto</button>
+                  <button onClick={() => setEditPropostaFrete('CIF')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${editPropostaFrete === 'CIF' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>Com implantação</button>
+                  <button onClick={() => setEditPropostaFrete('FOB')} className={`flex-1 py-2 rounded-apple text-sm font-medium border-2 transition-colors ${editPropostaFrete === 'FOB' ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>Remoto</button>
                 </div>
               </div>
 
@@ -2871,7 +2869,7 @@ export default function ClientePanel({
                     <p className="text-[10px] text-gray-500 mb-1">Adicionar produto:</p>
                     <input
                       type="text"
-                      placeholder="🔍 Buscar produto para adicionar..."
+                      placeholder="Buscar produto para adicionar..."
                       value={editPropostaProdSearch}
                       onChange={e => setEditPropostaProdSearch(e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
@@ -2963,7 +2961,7 @@ export default function ClientePanel({
               >
                 {editPropostaSaving
                   ? <><svg className="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg> Gerando...</>
-                  : '📄 Gerar Nova Versão PDF'
+                  : 'Gerar Nova Versão PDF'
                 }
               </button>
             </div>
@@ -2975,7 +2973,7 @@ export default function ClientePanel({
       {showCancelModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[60] p-4" onClick={() => setShowCancelModal(false)}>
           <div className="bg-white rounded-apple shadow-apple-lg max-w-md w-full p-6" onClick={e => e.stopPropagation()}>
-            <h2 className="text-lg font-semibold text-gray-900 mb-1">🚫 Solicitar Cancelamento de Pedido</h2>
+            <h2 className="text-lg font-semibold text-gray-900 mb-1">Solicitar Cancelamento de Pedido</h2>
             <p className="text-sm text-gray-500 mb-4">A solicitação será enviada para aprovação do gerente. O pedido só será cancelado após confirmação.</p>
             <label className="block text-sm font-medium text-gray-700 mb-1">Motivo do cancelamento <span className="text-red-500">*</span></label>
             <textarea
@@ -3032,7 +3030,7 @@ export default function ClientePanel({
         return (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[60] p-4" onClick={() => !editPedidoSaving && setEditPedido(null)}>
             <div className="bg-white rounded-apple shadow-apple-lg max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-              <h2 className="text-lg font-semibold text-gray-900 mb-1">✏️ Editar Pedido {editPedido.numero}</h2>
+              <h2 className="text-lg font-semibold text-gray-900 mb-1">Editar Pedido {editPedido.numero}</h2>
               <p className="text-xs text-gray-500 mb-4">Edição disponível enquanto o pedido não foi integrado ao Omie. Após a aprovação, use o cancelamento.</p>
 
               <label className="block text-sm font-medium text-gray-700 mb-1">Itens</label>
@@ -3129,7 +3127,7 @@ export default function ClientePanel({
                         setEditPedidoSaving(false)
                       }
                     }}
-                    className="px-4 py-2 bg-indigo-600 text-white rounded-apple hover:bg-indigo-700 text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 bg-primary-700 text-white rounded-lg hover:bg-primary-800 shadow-apple-sm text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {editPedidoSaving ? '⏳ Salvando...' : 'Salvar alterações'}
                   </button>
@@ -3194,7 +3192,7 @@ export default function ClientePanel({
           <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[60] p-4" onClick={() => setShowAvaliarAmostra(false)}>
             <div className="bg-white rounded-apple shadow-apple-lg max-w-lg w-full p-6 space-y-4" onClick={e => e.stopPropagation()}>
               <div>
-                <h2 className="text-lg font-semibold text-gray-900">💻 Resultado da Demo por Item</h2>
+                <h2 className="text-lg font-semibold text-gray-900">Resultado da Demo por Item</h2>
                 <p className="text-sm text-gray-500 mt-0.5">{c.razaoSocial} — Classifique cada produto como Aprovado ou Reprovado</p>
               </div>
 
@@ -3203,8 +3201,8 @@ export default function ClientePanel({
                   <p>Nenhum item encontrado no pedido de demo.</p>
                   <p className="text-xs mt-1">Use os botões gerais de Homologado / Denegado.</p>
                   <div className="flex gap-3 justify-center mt-4">
-                    <button onClick={async () => { const hoje = new Date().toISOString().split('T')[0]; onMoverCliente(c.id, 'proposta', { resultadoAmostra: 'aprovada', dataResultadoAmostra: hoje }); await criarNovoCicloEmProposta(); setShowAvaliarAmostra(false); onClose() }} className="px-4 py-2 bg-green-600 text-white rounded-apple text-sm hover:bg-green-700">✅ Aprovado</button>
-                    <button onClick={() => { onMoverCliente(c.id, 'amostra_perdida', { resultadoAmostra: 'reprovada', dataResultadoAmostra: new Date().toISOString().split('T')[0] }); setShowAvaliarAmostra(false); onClose() }} className="px-4 py-2 bg-red-600 text-white rounded-apple text-sm hover:bg-red-700">🚫 Reprovado</button>
+                    <button onClick={async () => { const hoje = new Date().toISOString().split('T')[0]; onMoverCliente(c.id, 'proposta', { resultadoAmostra: 'aprovada', dataResultadoAmostra: hoje }); await criarNovoCicloEmProposta(); setShowAvaliarAmostra(false); onClose() }} className="px-4 py-2 bg-green-600 text-white rounded-apple text-sm hover:bg-green-700">Aprovado</button>
+                    <button onClick={() => { onMoverCliente(c.id, 'amostra_perdida', { resultadoAmostra: 'reprovada', dataResultadoAmostra: new Date().toISOString().split('T')[0] }); setShowAvaliarAmostra(false); onClose() }} className="px-4 py-2 bg-red-600 text-white rounded-apple text-sm hover:bg-red-700">Reprovado</button>
                   </div>
                 </div>
               ) : (
@@ -3222,11 +3220,11 @@ export default function ClientePanel({
                             <button
                               onClick={() => setAvaliacaoItens(prev => ({ ...prev, [idx]: { aprovado: true, motivo: '' } }))}
                               className={`px-3 py-1 rounded-apple text-xs font-medium border transition-colors ${av.aprovado === true ? 'bg-green-600 text-white border-green-600' : 'bg-white text-green-700 border-green-300 hover:bg-green-50'}`}
-                            >✅ Aprovado</button>
+                            >Aprovado</button>
                             <button
                               onClick={() => setAvaliacaoItens(prev => ({ ...prev, [idx]: { ...prev[idx], aprovado: false, motivo: prev[idx]?.motivo || '' } }))}
                               className={`px-3 py-1 rounded-apple text-xs font-medium border transition-colors ${av.aprovado === false ? 'bg-red-600 text-white border-red-600' : 'bg-white text-red-700 border-red-300 hover:bg-red-50'}`}
-                            >🚫 Reprovado</button>
+                            >Reprovado</button>
                           </div>
                         </div>
                         {av.aprovado === false && (
@@ -3251,11 +3249,11 @@ export default function ClientePanel({
                     <p className="text-xs text-gray-500 mb-3">
                       {todosAprovados
                         ? c.etapaAnterior === 'proposta'
-                          ? '✅ Todos homologados — cliente volta para Proposta e novo card será criado'
-                          : '✅ Todos homologados — cliente será movido para Proposta'
+                          ? 'Todos homologados — cliente volta para Proposta e novo card será criado'
+                          : 'Todos homologados — cliente será movido para Proposta'
                         : algumReprovado && !todosAprovados
-                          ? '⚠️ Resultado parcial — cliente será movido para Demo Encerrada, denegados registrados'
-                          : '🚫 Todos denegados — cliente será movido para Demo Encerrada'}
+                          ? 'Resultado parcial — cliente será movido para Demo Encerrada, denegados registrados'
+                          : 'Todos denegados — cliente será movido para Demo Encerrada'}
                     </p>
                   )}
                   <div className="flex justify-end gap-3">
@@ -3281,7 +3279,7 @@ export default function ClientePanel({
           <div className="bg-white rounded-apple shadow-apple-lg max-w-md w-full p-5" onClick={e => e.stopPropagation()}>
             <div className="text-center mb-3">
               <div className="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span className="text-2xl">⚠️</span>
+                <span className="text-red-600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-7 w-7"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.3 3.38c-.87 1.5.22 3.37 1.95 3.37h14.7c1.73 0 2.81-1.87 1.95-3.37L13.95 3.38c-.87-1.5-3.03-1.5-3.9 0L2.7 16.13zM12 15.75h.01" /></svg></span>
               </div>
               <h3 className="text-base font-bold text-gray-900">Excluir Empresa</h3>
               <p className="text-sm text-gray-600 mt-1">Você está prestes a excluir <strong>{c.razaoSocial}</strong> permanentemente.</p>
@@ -3308,7 +3306,7 @@ export default function ClientePanel({
                 disabled={excluirConfirmText !== 'EXCLUIR'}
                 className={`flex-1 px-3 py-2 rounded-apple font-medium text-sm text-white ${excluirConfirmText === 'EXCLUIR' ? 'bg-red-600 hover:bg-red-700' : 'bg-gray-300 cursor-not-allowed'}`}
               >
-                🗑️ Excluir definitivamente
+                Excluir definitivamente
               </button>
             </div>
           </div>

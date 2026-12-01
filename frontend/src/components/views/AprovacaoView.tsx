@@ -181,7 +181,7 @@ export default function AprovacaoView({
       const updated = pedidos.find(p => p.id === pedido.id)
       if (updated?.omieCodigo) {
         setOmieResultMap(prev => ({ ...prev, [pedido.id]: { success: true, codigo: updated.omieCodigo } }))
-        showToast('success', `Pedido ${pedido.numero} aprovado e enviado ao Omie! ✅`)
+        showToast('success', `Pedido ${pedido.numero} aprovado e enviado ao Omie! `)
       } else if (updated?.omieErro) {
         setOmieResultMap(prev => ({ ...prev, [pedido.id]: { success: false, erro: updated.omieErro } }))
         showToast('error', `Pedido aprovado, mas Omie rejeitou: ${updated.omieErro}`)
@@ -255,7 +255,7 @@ export default function AprovacaoView({
                 )}
                 {!showActions && (
                   <span className={`px-2 py-0.5 text-xs font-bold rounded-full ${pedido.status === 'confirmado' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700'}`}>
-                    {pedido.status === 'confirmado' ? '✅ Aprovado' : '❌ Não Aprovado'}
+                    {pedido.status === 'confirmado' ? 'Aprovado' : 'Não Aprovado'}
                   </span>
                 )}
               </div>
@@ -272,11 +272,11 @@ export default function AprovacaoView({
                   <p className="text-sm font-medium text-gray-800">{cliente?.razaoSocial || '—'}</p>
                 )}
                 <div className="flex items-center gap-2 flex-wrap text-xs text-gray-500">
-                  {vendedor && <span>👤 {vendedor.nome}</span>}
+                  {vendedor && <span>{vendedor.nome}</span>}
                   <span>·</span>
-                  <span>📅 {new Date(pedido.dataCriacao).toLocaleDateString('pt-BR')}</span>
-                  {pedido.dataEnvio && <><span>·</span><span>📤 Enviado: {new Date(pedido.dataEnvio).toLocaleDateString('pt-BR')}</span></>}
-                  {pedido.dataAprovacao && <><span>·</span><span>{pedido.status === 'confirmado' ? '✅' : '❌'} {new Date(pedido.dataAprovacao).toLocaleDateString('pt-BR')}</span></>}
+                  <span>{new Date(pedido.dataCriacao).toLocaleDateString('pt-BR')}</span>
+                  {pedido.dataEnvio && <><span>·</span><span>Enviado: {new Date(pedido.dataEnvio).toLocaleDateString('pt-BR')}</span></>}
+                  {pedido.dataAprovacao && <><span>·</span><span>{pedido.status === 'confirmado' ? '' : ''} {new Date(pedido.dataAprovacao).toLocaleDateString('pt-BR')}</span></>}
                   {cliente && onVerNoFunil && (
                     <>
                       <span>·</span>
@@ -378,7 +378,7 @@ export default function AprovacaoView({
                     className="mt-2 px-2.5 py-1 bg-white border border-green-300 text-green-700 text-[10px] font-bold rounded-lg hover:bg-green-100 transition-colors"
                     title="Ver e editar todos os parâmetros do pedido no Omie (frete, impostos, parcelas, itens…)"
                   >
-                    ⚙️ Parâmetros Omie
+                    Parâmetros Omie
                   </button>
                 )}
               </div>
@@ -396,7 +396,7 @@ export default function AprovacaoView({
                         setReenviandoId(pedido.id)
                         try {
                           await onReenviarOmie(pedido)
-                          showToast('success', `Pedido ${pedido.numero} enviado ao Omie! ✅`)
+                          showToast('success', `Pedido ${pedido.numero} enviado ao Omie! `)
                         } catch {
                           showToast('error', 'Falha ao reenviar ao Omie.')
                         } finally {
@@ -408,7 +408,7 @@ export default function AprovacaoView({
                     >
                       {reenviandoId === pedido.id
                         ? <><svg className="animate-spin h-3 w-3" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg> Enviando</>
-                        : '🔄 Reenviar ao Omie'
+                        : 'Reenviar ao Omie'
                       }
                     </button>
                   )}
@@ -520,7 +520,7 @@ export default function AprovacaoView({
                   disabled={isLoading || !motivoRecusa.trim()}
                   className="flex-1 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-sm font-semibold rounded-apple transition-colors"
                 >
-                  {isLoading ? 'Recusando...' : '❌ Confirmar Recusa'}
+                  {isLoading ? 'Recusando...' : 'Confirmar Recusa'}
                 </button>
                 <button
                   onClick={() => { setRecusandoId(null); setMotivoRecusa('') }}
@@ -587,19 +587,19 @@ export default function AprovacaoView({
             onClick={() => setActiveTab('cancelamentos')}
             className={`px-4 py-2 rounded-apple text-sm font-medium transition-colors ${activeTab === 'cancelamentos' ? 'bg-red-600 text-white' : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'}`}
           >
-            🚫 Cancelamentos {cancelamentosPendentes.length > 0 && <span className="ml-1.5 bg-white text-red-600 rounded-full px-1.5 py-0.5 text-[10px] font-bold">{cancelamentosPendentes.length}</span>}
+            Cancelamentos {cancelamentosPendentes.length > 0 && <span className="ml-1.5 bg-white text-red-600 rounded-full px-1.5 py-0.5 text-[10px] font-bold">{cancelamentosPendentes.length}</span>}
           </button>
           <button
             onClick={() => setActiveTab('amostras')}
             className={`px-4 py-2 rounded-apple text-sm font-medium transition-colors ${activeTab === 'amostras' ? 'bg-amber-600 text-white' : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'}`}
           >
-            💻 Demos {amostrasCancelamentoPendentes.length > 0 && <span className="ml-1.5 bg-white text-amber-600 rounded-full px-1.5 py-0.5 text-[10px] font-bold">{amostrasCancelamentoPendentes.length}</span>}
+            Demos {amostrasCancelamentoPendentes.length > 0 && <span className="ml-1.5 bg-white text-amber-600 rounded-full px-1.5 py-0.5 text-[10px] font-bold">{amostrasCancelamentoPendentes.length}</span>}
           </button>
           <button
             onClick={() => setActiveTab('historico')}
             className={`px-4 py-2 rounded-apple text-sm font-medium transition-colors ${activeTab === 'historico' ? 'bg-primary-600 text-white' : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'}`}
           >
-            📋 Histórico
+            Histórico
           </button>
           <button
             onClick={() => setActiveTab('parametros')}
@@ -616,7 +616,7 @@ export default function AprovacaoView({
             onChange={e => setFiltroVendedor(e.target.value ? Number(e.target.value) : '')}
             className="px-3 py-2 border border-gray-300 rounded-apple text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
           >
-            <option value="">👥 Todos os vendedores</option>
+            <option value="">Todos os vendedores</option>
             {vendedores.filter(v => v.ativo && v.cargo !== 'gerente').map(v => (
               <option key={v.id} value={v.id}>{v.nome}</option>
             ))}
@@ -636,7 +636,7 @@ export default function AprovacaoView({
                   <Cog6ToothIcon className="h-5 w-5 text-gray-600" />
                   <h3 className="font-semibold text-gray-900">Auto-Aprovação de Pedidos</h3>
                   {params.ativo ? (
-                    <span className="px-2 py-0.5 text-xs font-bold bg-green-100 text-green-800 rounded-full border border-green-200">✅ Ativa</span>
+                    <span className="px-2 py-0.5 text-xs font-bold bg-green-100 text-green-800 rounded-full border border-green-200">Ativa</span>
                   ) : (
                     <span className="px-2 py-0.5 text-xs font-bold bg-gray-100 text-gray-500 rounded-full border border-gray-200">⏸ Inativa</span>
                   )}
@@ -717,7 +717,7 @@ export default function AprovacaoView({
             {/* Preview da regra */}
             {params.ativo && (
               <div className="mx-5 mb-5 p-3 bg-blue-50 rounded-apple border border-blue-200">
-                <p className="text-xs font-semibold text-blue-800 mb-1">📋 Regra ativa:</p>
+                <p className="text-xs font-semibold text-blue-800 mb-1">Regra ativa:</p>
                 <p className="text-xs text-blue-700">
                   Pedidos serão auto-aprovados se
                   {params.descontoMaxPct !== null ? <strong> o desconto for ≤ {params.descontoMaxPct}%</strong> : <span> (sem limite de desconto)</span>}
@@ -732,14 +732,14 @@ export default function AprovacaoView({
                 onClick={handleResetParams}
                 className="px-4 py-2 text-sm text-gray-500 hover:text-red-600 border border-gray-200 rounded-apple hover:border-red-200 transition-colors"
               >
-                🗑 Resetar tudo
+                Resetar tudo
               </button>
               <button
                 onClick={handleSaveParams}
                 disabled={!paramsDirty}
                 className="px-6 py-2 bg-primary-600 hover:bg-primary-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-apple transition-colors"
               >
-                {paramsDirty ? '💾 Salvar Parâmetros' : '✅ Salvo'}
+                {paramsDirty ? 'Salvar Parâmetros' : 'Salvo'}
               </button>
             </div>
           </div>
@@ -780,14 +780,14 @@ export default function AprovacaoView({
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-base font-bold text-gray-900">{pedido.numero}</span>
-                          <span className="px-2 py-0.5 text-[10px] font-bold bg-red-100 text-red-700 rounded-full border border-red-200 animate-pulse">🚫 Cancelamento Solicitado</span>
+                          <span className="px-2 py-0.5 text-[10px] font-bold bg-red-100 text-red-700 rounded-full border border-red-200 animate-pulse">Cancelamento Solicitado</span>
                         </div>
                         <div className="mt-1 space-y-0.5">
                           <p className="text-sm font-medium text-gray-800">{cliente?.razaoSocial || '—'}</p>
                           <div className="flex items-center gap-2 flex-wrap text-xs text-gray-500">
-                            {vendedor && <span>👤 {vendedor.nome}</span>}
+                            {vendedor && <span>{vendedor.nome}</span>}
                             <span>·</span>
-                            <span>📅 {new Date(pedido.dataCriacao).toLocaleDateString('pt-BR')}</span>
+                            <span>{new Date(pedido.dataCriacao).toLocaleDateString('pt-BR')}</span>
                           </div>
                         </div>
                       </div>
@@ -816,7 +816,7 @@ export default function AprovacaoView({
                         disabled={isLoading}
                         className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-sm font-semibold rounded-apple transition-colors"
                       >
-                        {isLoading ? '⏳ Processando...' : '✅ Confirmar Cancelamento'}
+                        {isLoading ? '⏳ Processando...' : 'Confirmar Cancelamento'}
                       </button>
                       <button
                         onClick={async () => {
@@ -863,13 +863,13 @@ export default function AprovacaoView({
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-base font-bold text-gray-900">{cliente.razaoSocial}</span>
-                          <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-700 rounded-full border border-amber-200 animate-pulse">🚫 Cancelamento Solicitado</span>
+                          <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-700 rounded-full border border-amber-200 animate-pulse">Cancelamento Solicitado</span>
                         </div>
                         <div className="mt-1 space-y-0.5">
                           <div className="flex items-center gap-2 flex-wrap text-xs text-gray-500">
-                            {vendedor && <span>👤 {vendedor.nome}</span>}
+                            {vendedor && <span>{vendedor.nome}</span>}
                             <span>·</span>
-                            {cliente.dataEnvioAmostra && <span>📤 Envio da amostra: {new Date(cliente.dataEnvioAmostra).toLocaleDateString('pt-BR')}</span>}
+                            {cliente.dataEnvioAmostra && <span>Envio da demo: {new Date(cliente.dataEnvioAmostra).toLocaleDateString('pt-BR')}</span>}
                           </div>
                         </div>
                       </div>
@@ -889,7 +889,7 @@ export default function AprovacaoView({
                         disabled={isLoading}
                         className="flex-1 py-2.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-60 text-white text-sm font-semibold rounded-apple transition-colors"
                       >
-                        {isLoading ? '⏳ Processando...' : '✅ Aprovar Cancelamento'}
+                        {isLoading ? '⏳ Processando...' : 'Aprovar Cancelamento'}
                       </button>
                     </div>
                   </div>
@@ -907,7 +907,7 @@ export default function AprovacaoView({
             <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-16 text-center">
               <CheckCircleIcon className="h-16 w-16 text-green-300 mx-auto mb-4" />
               <p className="text-lg font-semibold text-gray-700">Nenhum pedido aguardando aprovação</p>
-              <p className="text-sm text-gray-400 mt-1">Todos os pedidos foram processados ✅</p>
+              <p className="text-sm text-gray-400 mt-1">Todos os pedidos foram processados </p>
             </div>
           ) : (
             <div className="space-y-4">

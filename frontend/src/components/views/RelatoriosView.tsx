@@ -118,7 +118,7 @@ const RelatoriosView: React.FC<{ clientes: Cliente[], vendedores: Vendedor[], in
       `Receita projetada (ponderada por probabilidade): <strong>R$ ${receitaProjetada.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</strong>.`,
       motivoTop.length > 0 ? `O principal motivo de perda é <strong>"${catLabels[motivoTop[0][0]] || motivoTop[0][0]}"</strong> com ${motivoTop[0][1]} ocorrência(s).` : '',
       etapaMaisPerdas.length > 0 ? `A etapa com mais perdas é <strong>"${stLabels[etapaMaisPerdas[0][0]] || etapaMaisPerdas[0][0]}"</strong> (${etapaMaisPerdas[0][1]} clientes).` : '',
-      clientesRisco.length > 0 ? `⚠️ <strong>${clientesRisco.length}</strong> cliente(s) em risco de perda por prazo: ${clientesRisco.map(c => c.razaoSocial).join(', ')}.` : 'Nenhum cliente em risco iminente de prazo.',
+      clientesRisco.length > 0 ? `<strong>${clientesRisco.length}</strong> cliente(s) em risco de perda por prazo: ${clientesRisco.map(c => c.razaoSocial).join(', ')}.` : 'Nenhum cliente em risco iminente de prazo.',
       `Ticket médio: <strong>R$ ${ticketMedio.toLocaleString('pt-BR')}</strong>.`,
     ].filter(Boolean)
 
@@ -148,16 +148,16 @@ const RelatoriosView: React.FC<{ clientes: Cliente[], vendedores: Vendedor[], in
 
     const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório Comercial Wolf Tech</title>
 <style>@page{margin:20mm;size:A4}body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a1a;font-size:11pt;line-height:1.5}h1{font-size:22pt;color:#1e40af;margin-bottom:4px;border-bottom:3px solid #3b82f6;padding-bottom:8px}h2{font-size:14pt;color:#1e3a5f;margin-top:28px;margin-bottom:8px;border-left:4px solid #3b82f6;padding-left:10px}.subtitle{font-size:10pt;color:#666;margin-bottom:20px}.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;text-align:center}.kpi .label{font-size:9pt;color:#64748b;text-transform:uppercase;letter-spacing:.5px}.kpi .value{font-size:16pt;font-weight:700;color:#1e293b;margin-top:4px}.kpi .value.green{color:#16a34a}.kpi .value.red{color:#dc2626}.kpi .value.blue{color:#2563eb}table{width:100%;border-collapse:collapse;margin:10px 0 20px 0;font-size:10pt}th{background:#f1f5f9;font-weight:600;text-align:left;padding:8px 10px;border-bottom:2px solid #cbd5e1}td{padding:6px 10px;border-bottom:1px solid #e2e8f0}tr:nth-child(even){background:#f8fafc}.insights{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:16px;margin:16px 0}.insights h2{color:#1e40af;border-left-color:#3b82f6;margin-top:0}.insights ul{margin:8px 0;padding-left:20px}.insights li{margin-bottom:6px;font-size:10.5pt}.footer{margin-top:30px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:9pt;color:#94a3b8;text-align:center}.page-break{page-break-before:always}</style></head><body>
-<h1>📊 Relatório Comercial — Wolf Tech</h1><p class="subtitle">Gerado em ${hoje} • Dados em tempo real do CRM</p>
+<h1>Relatório Comercial — Wolf Tech</h1><p class="subtitle">Gerado em ${hoje} • Dados em tempo real do CRM</p>
 <div class="kpi-grid"><div class="kpi"><div class="label">Total Leads</div><div class="value">${totalLeads}</div></div><div class="kpi"><div class="label">Leads Ativos</div><div class="value blue">${leadsAtivos}</div></div><div class="kpi"><div class="label">Pipeline Total</div><div class="value">R$ ${totalPipeline.toLocaleString('pt-BR')}</div></div><div class="kpi"><div class="label">Ticket Médio</div><div class="value">R$ ${ticketMedio.toLocaleString('pt-BR')}</div></div><div class="kpi"><div class="label">Conversão</div><div class="value green">${taxaConversao}%</div></div><div class="kpi"><div class="label">Vendas Fechadas</div><div class="value green">R$ ${valorGanho.toLocaleString('pt-BR')}</div></div><div class="kpi"><div class="label">Taxa de Perda</div><div class="value red">${taxaPerda}%</div></div><div class="kpi"><div class="label">Valor Perdido</div><div class="value red">R$ ${valorPerdido.toLocaleString('pt-BR')}</div></div></div>
-<div class="insights"><h2>🤖 Análise Inteligente (IA)</h2><ul>${insights.map(i => `<li>${i}</li>`).join('')}</ul></div>
-<h2>📊 Pipeline por Etapa</h2><table><thead><tr><th>Etapa</th><th style="text-align:center">Leads</th><th style="text-align:right">Valor</th></tr></thead><tbody>${pipelineRows}</tbody></table>
-<h2>📈 Funil de Conversão</h2><table><thead><tr><th>Etapa</th><th style="text-align:center">Passaram</th><th style="text-align:center">Taxa</th></tr></thead><tbody>${convRows}</tbody></table>
-<h2>👥 Desempenho por Vendedor</h2><table><thead><tr><th>Vendedor</th><th style="text-align:center">Leads</th><th style="text-align:center">Ganhos</th><th style="text-align:center">Perdidos</th><th style="text-align:right">Pipeline Ativo</th></tr></thead><tbody>${vendRows}</tbody></table>
+<div class="insights"><h2>Análise Inteligente (IA)</h2><ul>${insights.map(i => `<li>${i}</li>`).join('')}</ul></div>
+<h2>Pipeline por Etapa</h2><table><thead><tr><th>Etapa</th><th style="text-align:center">Leads</th><th style="text-align:right">Valor</th></tr></thead><tbody>${pipelineRows}</tbody></table>
+<h2>Funil de Conversão</h2><table><thead><tr><th>Etapa</th><th style="text-align:center">Passaram</th><th style="text-align:center">Taxa</th></tr></thead><tbody>${convRows}</tbody></table>
+<h2>Desempenho por Vendedor</h2><table><thead><tr><th>Vendedor</th><th style="text-align:center">Leads</th><th style="text-align:center">Ganhos</th><th style="text-align:center">Perdidos</th><th style="text-align:right">Pipeline Ativo</th></tr></thead><tbody>${vendRows}</tbody></table>
 <div class="page-break"></div>
-<h2>🏆 Top 10 Clientes (por valor)</h2><table><thead><tr><th>Cliente</th><th>Etapa</th><th style="text-align:center">Score</th><th style="text-align:right">Valor</th><th>Vendedor</th></tr></thead><tbody>${topRows}</tbody></table>
-${perdidos.length > 0 ? `<h2>❌ Análise de Perdas</h2><table><thead><tr><th>Motivo</th><th style="text-align:center">Qtd</th><th style="text-align:right">% do Total</th></tr></thead><tbody>${perdaRows}</tbody></table>` : ''}
-<h2>🔮 Projeção de Receita</h2><table><thead><tr><th>Etapa</th><th style="text-align:center">Leads</th><th style="text-align:center">Prob.</th><th style="text-align:right">Valor Pipeline</th><th style="text-align:right">Projetado</th></tr></thead><tbody>
+<h2>Top 10 Clientes (por valor)</h2><table><thead><tr><th>Cliente</th><th>Etapa</th><th style="text-align:center">Score</th><th style="text-align:right">Valor</th><th>Vendedor</th></tr></thead><tbody>${topRows}</tbody></table>
+${perdidos.length > 0 ? `<h2>Análise de Perdas</h2><table><thead><tr><th>Motivo</th><th style="text-align:center">Qtd</th><th style="text-align:right">% do Total</th></tr></thead><tbody>${perdaRows}</tbody></table>` : ''}
+<h2>Projeção de Receita</h2><table><thead><tr><th>Etapa</th><th style="text-align:center">Leads</th><th style="text-align:center">Prob.</th><th style="text-align:right">Valor Pipeline</th><th style="text-align:right">Projetado</th></tr></thead><tbody>
 ${funilStages.map(s => { const cls = clientes.filter(c => c.etapa === s); const val = cls.reduce((sum, c) => sum + (c.valorEstimado || 0), 0); const proj = val * (probEtapa[s] || 0); return `<tr><td>${stLabels[s]}</td><td style="text-align:center">${cls.length}</td><td style="text-align:center">${((probEtapa[s] || 0) * 100).toFixed(0)}%</td><td style="text-align:right">R$ ${val.toLocaleString('pt-BR')}</td><td style="text-align:right"><strong>R$ ${proj.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</strong></td></tr>` }).join('')}
 <tr style="background:#f0fdf4;font-weight:700"><td colspan="4">Total Projetado</td><td style="text-align:right;color:#16a34a">R$ ${receitaProjetada.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</td></tr>
 </tbody></table>
@@ -226,25 +226,25 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">📊 Pipeline por Etapa (R$)</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Pipeline por Etapa (R$)</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={pipelineData}><CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} /><Tooltip formatter={(value: number) => [`R$ ${value.toLocaleString('pt-BR')}`, 'Valor']} /><Bar dataKey="valor" radius={[6, 6, 0, 0]}>{pipelineData.map((_e, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}</Bar></BarChart>
           </ResponsiveContainer>
         </div>
         <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">🥧 Distribuição de Leads</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Distribuição de Leads</h3>
           <ResponsiveContainer width="100%" height={280}>
             <PieChart><Pie data={pieData} cx="50%" cy="50%" outerRadius={100} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`} labelLine={false}>{pieData.map((_e, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}</Pie><Tooltip /><Legend /></PieChart>
           </ResponsiveContainer>
         </div>
         <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">👥 Desempenho por Vendedor</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Desempenho por Vendedor</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={vendedorData}><CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" /><XAxis dataKey="name" tick={{ fontSize: 12 }} /><YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} /><Tooltip formatter={(value: number, name: string) => [name === 'pipeline' ? `R$ ${value.toLocaleString('pt-BR')}` : value, name === 'pipeline' ? 'Pipeline' : name === 'leads' ? 'Leads' : 'Conversões']} /><Bar dataKey="pipeline" fill="#6366F1" name="Pipeline" radius={[4, 4, 0, 0]} /></BarChart>
           </ResponsiveContainer>
         </div>
         <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">💬 Interações por Canal</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Interações por Canal</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={interacaoData} layout="vertical"><CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" /><XAxis type="number" tick={{ fontSize: 11 }} /><YAxis dataKey="name" type="category" tick={{ fontSize: 12 }} width={80} /><Tooltip /><Bar dataKey="qtd" fill="#10B981" name="Quantidade" radius={[0, 6, 6, 0]} /></BarChart>
           </ResponsiveContainer>
@@ -253,7 +253,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
 
       {/* Produtos por Pipeline */}
       <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">📦 Produtos por Volume de Pipeline</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">Produtos por Volume de Pipeline</h3>
         <ResponsiveContainer width="100%" height={280}>
           <BarChart data={(() => { const prodPipeline: Record<string, number> = {}; clientes.forEach(c => (c.produtosInteresse || []).forEach(p => { prodPipeline[p] = (prodPipeline[p] || 0) + (c.valorEstimado || 0) })); return Object.entries(prodPipeline).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, valor]) => ({ name: name.length > 18 ? name.slice(0, 18) + '…' : name, valor })) })()} layout="vertical">
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" /><XAxis type="number" tick={{ fontSize: 11 }} tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} /><YAxis dataKey="name" type="category" tick={{ fontSize: 11 }} width={140} /><Tooltip formatter={(value: number) => [`R$ ${value.toLocaleString('pt-BR')}`, 'Pipeline']} /><Bar dataKey="valor" fill="#F59E0B" name="Pipeline" radius={[0, 6, 6, 0]} />
@@ -263,7 +263,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
 
       {/* Resumo Executivo */}
       <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">📋 Resumo Executivo</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">Resumo Executivo</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="p-4 bg-blue-50 rounded-apple border border-blue-200"><p className="text-xs text-blue-600 font-medium">Total Pipeline</p><p className="text-xl font-bold text-blue-900">R$ {fc.reduce((s, c) => s + (c.valorEstimado || 0), 0).toLocaleString('pt-BR')}</p></div>
           <div className="p-4 bg-green-50 rounded-apple border border-green-200"><p className="text-xs text-green-600 font-medium">Vendas Fechadas</p><p className="text-xl font-bold text-green-900">R$ {fc.filter(c => c.etapa === 'follow_up').reduce((s, c) => s + (c.valorEstimado || 0), 0).toLocaleString('pt-BR')}</p></div>
@@ -284,7 +284,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
         const funilColors = ['#0EA5E9', '#F59E0B', '#6366F1', '#A855F7', '#3B82F6', '#22C55E']
         return (
           <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-1">📈 Funil de Conversão</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-1">Funil de Conversão</h3>
             <p className="text-sm text-gray-500 mb-5">Taxa de conversão entre cada etapa do funil</p>
             <div className="space-y-3">
               {convData.map((d, i) => (
@@ -354,7 +354,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
             </div>
 
             <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-1">🕒 Tempo de Tela por Cliente</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-1">Tempo de Tela por Cliente</h3>
               <p className="text-sm text-gray-500 mb-4">Quanto tempo cada cliente está na etapa atual</p>
               {tempoAtualClientes.length === 0 ? <p className="text-sm text-gray-400 py-8 text-center">Nenhum cliente nos funil</p> : (
                 <div className="overflow-x-auto">
@@ -633,7 +633,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
 
         return (
           <div className="space-y-6">
-            <h2 className="text-xl font-bold text-gray-900">❌ Relatório de Perdas</h2>
+            <h2 className="text-xl font-bold text-gray-900">Relatório de Perdas</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-4 bg-red-50 rounded-apple border border-red-200"><p className="text-xs text-red-600 font-medium">Total Perdidos</p><p className="text-2xl font-bold text-red-900">{totalPerdido}</p></div>
               <div className="p-4 bg-red-50 rounded-apple border border-red-200"><p className="text-xs text-red-600 font-medium">Valor Perdido</p><p className="text-2xl font-bold text-red-900">R$ {valorPerdido.toLocaleString('pt-BR')}</p></div>
@@ -642,23 +642,23 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">🥧 Perdas por Motivo</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Perdas por Motivo</h3>
                 {porCategoria.length > 0 ? (<ResponsiveContainer width="100%" height={250}><PieChart><Pie data={porCategoria} cx="50%" cy="50%" outerRadius={90} dataKey="value" label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`} labelLine={false}>{porCategoria.map((entry, i) => <Cell key={i} fill={entry.fill} />)}</Pie><Tooltip /></PieChart></ResponsiveContainer>) : <p className="text-sm text-gray-400 text-center py-12">Nenhum cliente perdido</p>}
               </div>
               <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">📊 Perdas por Etapa de Origem</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Perdas por Etapa de Origem</h3>
                 {porEtapaOrigem.length > 0 ? (<ResponsiveContainer width="100%" height={250}><BarChart data={porEtapaOrigem}><CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} allowDecimals={false} /><Tooltip /><Bar dataKey="qtd" fill="#EF4444" name="Perdidos" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>) : <p className="text-sm text-gray-400 text-center py-12">Nenhum dado</p>}
               </div>
             </div>
             {porVendedor.length > 0 && (
               <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">👥 Perdas por Vendedor</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Perdas por Vendedor</h3>
                 <div className="overflow-x-auto"><table className="min-w-full"><thead><tr className="border-b border-gray-200"><th className="text-left py-2 px-3 text-xs font-medium text-gray-600">Vendedor</th><th className="text-right py-2 px-3 text-xs font-medium text-gray-600">Clientes Perdidos</th><th className="text-right py-2 px-3 text-xs font-medium text-gray-600">Valor Perdido</th></tr></thead><tbody>{porVendedor.map((v, i) => (<tr key={i} className="border-b border-gray-100"><td className="py-2 px-3 text-sm font-medium text-gray-900">{v.name}</td><td className="py-2 px-3 text-sm text-right text-red-600 font-bold">{v.perdidos}</td><td className="py-2 px-3 text-sm text-right text-red-600">R$ {v.valorPerdido.toLocaleString('pt-BR')}</td></tr>))}</tbody></table></div>
               </div>
             )}
             {perdidos.length > 0 && (
               <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">📋 Clientes Perdidos — Detalhe</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Clientes Perdidos — Detalhe</h3>
                 <div className="overflow-x-auto"><table className="min-w-full"><thead><tr className="border-b border-gray-200"><th className="text-left py-2 px-3 text-xs font-medium text-gray-600">Cliente</th><th className="text-left py-2 px-3 text-xs font-medium text-gray-600">Motivo</th><th className="text-left py-2 px-3 text-xs font-medium text-gray-600">Etapa Anterior</th><th className="text-right py-2 px-3 text-xs font-medium text-gray-600">Valor</th><th className="text-left py-2 px-3 text-xs font-medium text-gray-600">Data</th><th className="text-left py-2 px-3 text-xs font-medium text-gray-600">Vendedor</th></tr></thead><tbody>{perdidos.map(c => { const vend = vendedores.find(v => v.id === c.vendedorId); return (<tr key={c.id} className="border-b border-gray-100"><td className="py-2 px-3 text-sm font-medium text-gray-900">{c.razaoSocial}</td><td className="py-2 px-3"><span className="px-2 py-0.5 text-xs font-medium bg-red-100 text-red-700 rounded-full">{catLabels[c.categoriaPerda || 'outro']}</span>{c.motivoPerda && <p className="text-xs text-gray-500 mt-0.5">{c.motivoPerda}</p>}</td><td className="py-2 px-3 text-sm text-gray-700">{stageLabels[c.etapaAnterior || ''] || '—'}</td><td className="py-2 px-3 text-sm text-right font-medium text-red-600">R$ {(c.valorEstimado || 0).toLocaleString('pt-BR')}</td><td className="py-2 px-3 text-sm text-gray-700">{c.dataPerda ? new Date(c.dataPerda).toLocaleDateString('pt-BR') : '—'}</td><td className="py-2 px-3 text-sm text-gray-700">{vend?.nome || '—'}</td></tr>) })}</tbody></table></div>
               </div>
             )}
@@ -695,7 +695,7 @@ ${Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>
                 {chartData.length > 0 ? (<ResponsiveContainer width="100%" height={250}><BarChart data={chartData}><CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip formatter={(v: any) => [`${v} h`, 'Horas']} /><Bar dataKey="horas" fill="#3B82F6" name="Horas" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>) : <p className="text-sm text-gray-400 text-center py-12">{ttLoading ? 'Carregando...' : 'Nenhum dado no período'}</p>}
               </div>
               <div className="bg-white rounded-apple shadow-apple-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">📋 Detalhamento</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Detalhamento</h3>
                 <div className="overflow-x-auto">
                   <table className="min-w-full">
                     <thead>

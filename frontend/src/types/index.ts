@@ -1,4 +1,4 @@
-export type ViewType = 'dashboard' | 'funil' | 'aprovacao' | 'clientes' | 'automacoes' | 'mapa' | 'prospeccao' | 'tarefas' | 'social' | 'integracoes' | 'equipe' | 'relatorios' | 'templates' | 'produtos' | 'pedidos' | 'ia' | 'ia-contexto' | 'criar-automacao' | 'omie' | 'trafico' | 'baseleads' | 'licitacoes' | 'treinamento' | 'configuracao-tarefas' | 'configuracao-mensagens' | 'missao' | 'protocolos' | 'sac' | 'tabela-precos'
+export type ViewType = 'dashboard' | 'funil' | 'aprovacao' | 'clientes' | 'automacoes' | 'mapa' | 'prospeccao' | 'tarefas' | 'social' | 'integracoes' | 'equipe' | 'relatorios' | 'templates' | 'produtos' | 'pedidos' | 'ia' | 'ia-contexto' | 'criar-automacao' | 'omie' | 'trafico' | 'baseleads' | 'licitacoes' | 'treinamento' | 'configuracao-tarefas' | 'configuracao-mensagens' | 'missao' | 'protocolos' | 'sac' | 'tabela-precos' | 'assinaturas' | 'implantacoes'
 
 export interface HistoricoEtapa {
   etapa: string
@@ -77,6 +77,16 @@ export interface Cliente {
   statusFaturamento?: 'a_faturar' | 'faturado'
   dataUltimoPedido?: string
   etapaAnterior?: string
+  numVendedores?: number
+  erpUsado?: string
+  usaCrm?: string
+  ticketMedio?: number
+  canalOrigem?: string
+  pilotoInicio?: string
+  pilotoFim?: string
+  pilotoValor?: number
+  pilotoMeta?: string
+  pilotoResultado?: string
   categoriaPerda?: 'preco' | 'prazo' | 'qualidade' | 'concorrencia' | 'sem_resposta' | 'outro'
   motivoPerda?: string
   dataPerda?: string
@@ -169,6 +179,10 @@ export interface FormData {
   contatoFinanceiroTelefone?: string
   contatoComprasNome?: string
   contatoComprasTelefone?: string
+  numVendedores?: string
+  erpUsado?: string
+  usaCrm?: string
+  canalOrigem?: string
   // Quantidade mensal estimada por produto
   produtosQuantidadesMensais?: Record<string, number>
   descricao?: string
@@ -518,4 +532,36 @@ export interface MissaoDespesa {
   comprovanteUrl?: string
   observacao?: string
   createdAt?: string
+}
+
+export interface Assinatura {
+  id: number
+  clienteId: number
+  plano: string
+  setupValor?: number
+  valorMensal: number
+  usuariosLicenciados?: number
+  status: 'pendente' | 'trial' | 'ativa' | 'inadimplente' | 'cancelada'
+  dataInicio?: string
+  diaCobranca?: number
+  dataCancelamento?: string
+  motivoCancelamento?: string
+  observacoes?: string
+  createdAt?: string
+  updatedAt?: string
+}
+
+export interface Implantacao {
+  id: number
+  clienteId: number
+  assinaturaId?: number
+  status: 'kickoff' | 'configuracao' | 'importacao' | 'treinamento' | 'go_live' | 'concluida'
+  dataKickoff?: string
+  previsaoGoLive?: string
+  goLive?: string
+  responsavel?: string
+  checklist?: { item: string; feito: boolean }[]
+  observacoes?: string
+  createdAt?: string
+  updatedAt?: string
 }

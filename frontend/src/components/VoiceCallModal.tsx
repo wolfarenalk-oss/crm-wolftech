@@ -6,8 +6,8 @@
  *
  * Speech-to-Text: Web Speech API nativa (Chrome/Edge, pt-BR)
  * Text-to-Speech: ElevenLabs ou Google TTS Neural via backend /api/tts
- *                 Fallback automático para browser SpeechSynthesis
- * AI:             Gemini com contexto completo do CRM
+ * Fallback automático para browser SpeechSynthesis
+ * AI: Gemini com contexto completo do CRM
  */
 import React, { useState, useRef, useCallback, useEffect } from 'react'
 import { PhoneXMarkIcon } from '@heroicons/react/24/solid'
@@ -133,8 +133,8 @@ function getSpeechRecognition(): any | null {
   if (!SpeechRec) return null
   const rec = new SpeechRec()
   rec.lang = 'pt-BR'
-  rec.continuous = true       // Continua ouvindo — o timeout de silêncio controla o fim
-  rec.interimResults = true   // Recebe palavras intermediárias para detectar pausas
+  rec.continuous = true // Continua ouvindo — o timeout de silêncio controla o fim
+  rec.interimResults = true // Recebe palavras intermediárias para detectar pausas
   rec.maxAlternatives = 1
   return rec
 }
@@ -215,9 +215,9 @@ async function callAIVoiceStream(
     if (!res.ok) {
       throw new Error(`Edge Function ${res.status}: ${res.statusText}`)
     }
-    console.log('🚀 Usando Gemini Edge Function (Fase 3)')
+    console.log('Usando Gemini Edge Function (Fase 3)')
   } catch (edgeError) {
-    console.warn('⚠️ Edge Function falhou, usando backend (Fase 2):', edgeError)
+    console.warn('Edge Function falhou, usando backend (Fase 2):', edgeError)
     
     // Fallback para backend streaming
     try {
@@ -235,9 +235,9 @@ async function callAIVoiceStream(
       if (!res.ok) {
         throw new Error(`Backend Stream ${res.status}: ${res.statusText}`)
       }
-      console.log('🔄 Usando Backend Stream (Fase 2)')
+      console.log('Usando Backend Stream (Fase 2)')
     } catch (backendError) {
-      console.warn('⚠️ Backend streaming falhou, usando API simples:', backendError)
+      console.warn('Backend streaming falhou, usando API simples:', backendError)
       
       // Fallback final para API simples
       res = await fetch(`${BOT_URL}/api/gemini`, {
@@ -258,7 +258,7 @@ async function callAIVoiceStream(
         throw new Error(`API Simples ${res.status}: ${res.statusText}`)
       }
       
-      console.log('🔄 Usando API Simples (Fallback)')
+      console.log('Usando API Simples (Fallback)')
       
       // Para API simples, processar resposta normal
       const data = await res.json()
@@ -681,10 +681,10 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const closingRef = useRef(false)
-  const processingRef = useRef(false)  // true enquanto pensa/fala — evita restart prematuro
+  const processingRef = useRef(false) // true enquanto pensa/fala — evita restart prematuro
   const callStateRef = useRef<CallState>('connecting')
-  const listenSessionRef = useRef(0)    // incrementado a cada nova sessão de escuta
-  const interimTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)  // timer de silêncio 1.5s
+  const listenSessionRef = useRef(0) // incrementado a cada nova sessão de escuta
+  const interimTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null) // timer de silêncio 1.5s
 
   // ── Timer ──
   useEffect(() => {
@@ -753,8 +753,8 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
     }
 
     rec.onresult = (event: any) => {
-      if (listenSessionRef.current !== sessionId) return  // instância obsoleta, ignorar
-      if (processingRef.current) return  // já processando, ignorar
+      if (listenSessionRef.current !== sessionId) return // instância obsoleta, ignorar
+      if (processingRef.current) return // já processando, ignorar
 
       // Acumular todos os resultados (finais e intermediários)
       let fullTranscript = ''
@@ -765,7 +765,7 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
       if (!text) return
 
       interimAccumulated = text
-      setTranscript(text)  // mostrar em tempo real na UI
+      setTranscript(text) // mostrar em tempo real na UI
 
       // Verificar se o Chrome já marcou como final
       const lastResult = event.results[event.results.length - 1]
@@ -865,7 +865,7 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
     rec.onerror = (event: any) => {
       // Se esta instância foi abortada por nós mesmos, ignorar o onerror('aborted') resultante
       if ((rec as any)._abortedByUs) return
-      if (listenSessionRef.current !== sessionId) return  // instância obsoleta, ignorar
+      if (listenSessionRef.current !== sessionId) return // instância obsoleta, ignorar
       if (closingRef.current) return
       const err = event.error
       // 'no-speech' é normal — onend já reinicia
@@ -886,8 +886,8 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
     }
 
     rec.onend = () => {
-      if ((rec as any)._abortedByUs) return  // abortado por nós mesmos, ignorar
-      if (listenSessionRef.current !== sessionId) return  // instância obsoleta, ignorar
+      if ((rec as any)._abortedByUs) return // abortado por nós mesmos, ignorar
+      if (listenSessionRef.current !== sessionId) return // instância obsoleta, ignorar
       if (closingRef.current) return
       // Com continuous:true, onend só dispara após stop() (que chamamos ao processar)
       // ou por erro — não reiniciar se já estamos processando
@@ -935,18 +935,18 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
 
   const stateLabel: Record<CallState, string> = {
     connecting: 'Conectando...',
-    listening:  'Ouvindo você...',
-    thinking:   'Pensando...',
-    speaking:   'Falando...',
-    error:      'Erro',
+    listening: 'Ouvindo você...',
+    thinking: 'Pensando...',
+    speaking: 'Falando...',
+    error: 'Erro',
   }
 
   const stateColor: Record<CallState, string> = {
     connecting: 'bg-gray-400',
-    listening:  'bg-green-500 animate-pulse',
-    thinking:   'bg-yellow-400 animate-pulse',
-    speaking:   'bg-blue-500 animate-pulse',
-    error:      'bg-red-500',
+    listening: 'bg-green-500 animate-pulse',
+    thinking: 'bg-yellow-400 animate-pulse',
+    speaking: 'bg-blue-500 animate-pulse',
+    error: 'bg-red-500',
   }
 
   return (
@@ -973,13 +973,12 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
             )}
             <div className={`w-24 h-24 rounded-full flex items-center justify-center text-5xl shadow-xl transition-all duration-300 ${
               callState === 'listening' ? 'bg-green-600' :
-              callState === 'speaking'  ? 'bg-blue-600' :
-              callState === 'thinking'  ? 'bg-yellow-500' :
-              callState === 'error'     ? 'bg-red-600' :
+              callState === 'speaking' ? 'bg-blue-600' :
+              callState === 'thinking' ? 'bg-yellow-500' :
+              callState === 'error' ? 'bg-red-600' :
               'bg-gray-600'
             }`}>
-              🤖
-            </div>
+              </div>
           </div>
         </div>
 
@@ -998,7 +997,7 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
           ) : callState === 'listening' && transcript ? (
             <p className="text-sm text-green-300 italic">"{transcript}"</p>
           ) : callState === 'listening' ? (
-            <p className="text-sm text-gray-500 text-center mt-2">🎤 Pode falar...</p>
+            <p className="text-sm text-gray-500 text-center mt-2">Pode falar...</p>
           ) : aiText ? (
             <p className="text-sm text-gray-200 leading-relaxed">{stripMarkdown(aiText).slice(0, 250)}{stripMarkdown(aiText).length > 250 ? '...' : ''}</p>
           ) : null}
@@ -1009,7 +1008,7 @@ export default function VoiceCallModal({ systemPrompt, loggedUserName, onClose }
           <div className="mx-4 mb-3 space-y-1 max-h-24 overflow-y-auto">
             {turns.slice(-4).map((t, i) => (
               <div key={i} className={`text-xs px-2 py-1 rounded-xl ${t.role === 'user' ? 'bg-gray-700 text-gray-300 text-right' : 'bg-gray-800 text-blue-300'}`}>
-                {t.role === 'user' ? '🎤 ' : '🤖 '}{t.text.slice(0, 80)}{t.text.length > 80 ? '…' : ''}
+                {t.role === 'user' ? '' : ''}{t.text.slice(0, 80)}{t.text.length > 80 ? '…' : ''}
               </div>
             ))}
           </div>

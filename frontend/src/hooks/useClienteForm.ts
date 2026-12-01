@@ -19,6 +19,7 @@ const emptyForm: FormData = {
   contatoFinanceiroNome: '', contatoFinanceiroTelefone: '',
   contatoComprasNome: '', contatoComprasTelefone: '',
   valorEstimado: '',
+  numVendedores: '', erpUsado: '', usaCrm: '', canalOrigem: '',
   produtosInteresse: '', produtosQuantidades: {}, produtosQuantidadesMensais: {},
   vendedorId: '',
   statusCliente: '', grupoEconomicoId: '', descricao: ''
@@ -189,7 +190,7 @@ export function useClienteForm({ loggedUser, setClientes, setInteracoes, showToa
 
     const enderecoCompleto = buildEnderecoCompleto(formData)
 
-    const { vendedorId: vIdStr, produtosInteresse: _pi, produtosQuantidades: _pq, produtosQuantidadesMensais: _pqm, valorEstimado: _ve, statusCliente: _sc, grupoEconomicoId: _gei, classeCliente: _cc, descricao, ...restForm } = formData
+    const { vendedorId: vIdStr, produtosInteresse: _pi, produtosQuantidades: _pq, produtosQuantidadesMensais: _pqm, valorEstimado: _ve, statusCliente: _sc, grupoEconomicoId: _gei, classeCliente: _cc, descricao, numVendedores: _nv, ...restForm } = formData
 
     const vendedorResponsavelId = loggedUser?.cargo === 'gerente'
       ? (vIdStr ? Number(vIdStr) : undefined)
@@ -203,6 +204,7 @@ export function useClienteForm({ loggedUser, setClientes, setInteracoes, showToa
       produtosQuantidadesMensais: _pqm && Object.keys(_pqm).length > 0 ? _pqm : undefined,
       statusCliente: (_sc || undefined) as Cliente['statusCliente'],
       grupoEconomicoId: _gei ? Number(_gei) : undefined,
+      numVendedores: _nv ? Number(_nv) : undefined,
     }
 
     setIsSaving(true)
@@ -328,6 +330,7 @@ export function useClienteForm({ loggedUser, setClientes, setInteracoes, showToa
       produtosQuantidades: {},
       produtosQuantidadesMensais: cliente.produtosQuantidadesMensais || {},
       valorEstimado: cliente.valorEstimado?.toString() || '',
+      numVendedores: cliente.numVendedores?.toString() || '', erpUsado: cliente.erpUsado || '', usaCrm: cliente.usaCrm || '', canalOrigem: cliente.canalOrigem || '',
       vendedorId: cliente.vendedorId?.toString() || '',
       statusCliente: cliente.statusCliente || '',
       grupoEconomicoId: cliente.grupoEconomicoId?.toString() || '',

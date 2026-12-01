@@ -1,141 +1,37 @@
-# Grupo MF Paris — CRM de Vendas
+# Wolf Tech — CRM Comercial
 
-Sistema CRM completo para gestão de vendas B2B da MF Paris, com funil de vendas, automações, bot WhatsApp e integração por email.
+CRM de vendas da **Wolf Tech**, adaptado para o processo comercial de tecnologia B2B: prospecção por base CNAE, demo, piloto pago, proposta, contrato e recorrência (MRR).
 
-## Arquitetura
+## O que o sistema faz
 
-```
-┌─────────────────┐     ┌──────────────────┐     ┌──────────────┐
-│    Frontend      │────▶│     Backend      │────▶│   Supabase   │
-│  React + Vite    │     │  Express + Bot   │     │  PostgreSQL  │
-│   (Netlify)      │     │   (Railway)      │     │  Auth + RLS  │
-└─────────────────┘     └──────────────────┘     └──────────────┘
-                               │
-                         ┌─────┴──────┐
-                         │  WhatsApp  │
-                         │ (Baileys)  │
-                         └────────────┘
-```
+- **Funil comercial Wolf** — Prospecção → Demo/Piloto → Proposta → Negociação → Implantação/Ativos
+- **Base de leads CNAE** — 339 mil empresas ativas de MG por segmento (a "isca dos 30 CNPJs")
+- **Assinaturas / MRR** — controle de planos (Start/Pro/Scale/Bot/Arena), mensalidades, inadimplência e churn
+- **Implantações** — onboarding pós-venda com checklist padrão (kickoff → go-live em 2–4 semanas)
+- **Propostas de serviço** — setup + mensalidade, catálogo Wolf (CRM, automação, IA, audiovisual, Academy)
+- **WhatsApp integrado + bot** — conversas, templates do playbook, cadências e follow-up automático
+- **Academia de vendas** — roleplay por IA com os roteiros do playbook (passar secretária, demo 20 min, 10 objeções, ancoragem ROI)
+- **Qualificação ICP** — nº de vendedores, ERP usado, canal de origem no card do cliente
 
-## Tecnologias
+## Stack
 
 | Camada | Tecnologia |
 |--------|-----------|
-| Frontend | React 18, TypeScript, Vite 4, TailwindCSS 3, Recharts |
-| Backend | Node.js, Express 4, TypeScript |
+| Frontend | React 18, TypeScript, Vite, TailwindCSS |
+| Backend | Node.js, Express, TypeScript |
 | Bot WhatsApp | @whiskeysockets/baileys |
-| Email | Nodemailer (SMTP) |
-| Banco de dados | Supabase (PostgreSQL + Auth + RLS) |
-| Logger | pino (backend), logger condicional (frontend) |
-| Testes | Vitest |
+| Banco | Supabase (PostgreSQL + Auth + RLS) |
 | Deploy | Netlify (frontend), Railway/Render (backend) |
 
-## Quick Start
-
-### 1. Clone e instale
+## Quick start
 
 ```bash
-git clone <repo-url>
-
-# Frontend
-cd frontend
-npm install
-cp .env.example .env
-# Preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY
-
-# Backend
-cd ../backend
-npm install
-copy env.example .env
-# Preencha SUPABASE_ANON_KEY
+cd frontend && npm install && npm run dev    # http://localhost:5173
+cd backend && npm install && npm run dev     # bot + API
 ```
 
-### 2. Rode
+Credenciais em `frontend/.env` e `backend/.env` (não versionadas).
 
-```bash
-# Terminal 1 — Frontend
-cd frontend
-npm run dev          # http://localhost:5173
+## Documentos comerciais
 
-# Terminal 2 — Backend
-cd backend
-npm run dev          # http://localhost:3001
-```
-
-### 3. Acesse
-
-- Abra http://localhost:5173
-- Login: `rafael@mfparis.com.br` (gerente)
-- Para conectar WhatsApp: Integrações → Conectar WhatsApp → Escanear QR
-
-## Banco de Dados (Supabase)
-
-| Tabela | Descrição |
-|--------|-----------|
-| `vendedores` | Equipe de vendas (gerente, vendedor, SDR) |
-| `clientes` | Leads e clientes B2B |
-| `historico_etapas` | Jornada do cliente no funil |
-| `interacoes` | Emails, ligações, WhatsApp, reuniões |
-| `tarefas` | Follow-ups e agenda de atividades |
-| `produtos` | Catálogo de produtos MF Paris |
-| `pedidos` | Pedidos de venda |
-| `itens_pedido` | Itens dos pedidos |
-| `templates` | Templates de email por etapa do funil |
-| `templates_msgs` | Templates de mensagens (prospecção) |
-| `cadencias` | Cadências de automação |
-| `cadencia_steps` | Passos de cada cadência |
-| `campanhas` | Campanhas de automação ativas |
-| `jobs_automacao` | Jobs agendados de envio automático |
-| `atividades` | Log de atividades da equipe |
-| `notificacoes` | Notificações do sistema |
-| `bot_config` | Configurações do bot (email SMTP, etc.) |
-
-## Testes
-
-```bash
-# Frontend (Vitest)
-cd frontend
-npm test
-
-# Backend (Vitest)
-cd backend
-npm test
-```
-
-## Estrutura
-
-```
-gm-paris/
-├── frontend/               # React + Vite
-│   ├── src/
-│   │   ├── App.tsx         # Orquestrador principal
-│   │   ├── components/     # Views: Dashboard, Funil, Clientes, etc.
-│   │   ├── hooks/          # useNotificacoes, useRealtimeSubscription, etc.
-│   │   ├── lib/            # database.ts, supabase.ts, botApi.ts
-│   │   ├── utils/          # logger.ts, constants.ts
-│   │   ├── types/          # Interfaces TypeScript
-│   │   └── __tests__/      # Testes unitários
-│   ├── .env.example
-│   └── package.json
-├── backend/                # Express + Bot WhatsApp
-│   ├── src/
-│   │   ├── index.ts        # Servidor Express + rotas API
-│   │   ├── bot.ts          # Router central de mensagens
-│   │   ├── whatsapp.ts     # Conexão Baileys
-│   │   ├── email.ts        # Nodemailer SMTP
-│   │   ├── logger.ts       # pino structured logging
-│   │   ├── session.ts      # Sessões WhatsApp
-│   │   ├── handlers/       # auth, clientes, vendas, tarefas, pipeline
-│   │   ├── middleware/      # auth, rate-limit
-│   │   └── __tests__/      # Testes unitários
-│   ├── env.example
-│   ├── README.md           # Docs detalhadas do bot
-│   └── package.json
-└── README.md               # Este arquivo
-```
-
-> Para documentação detalhada do bot WhatsApp e API endpoints, veja [`backend/README.md`](backend/README.md).
-
-## Licença
-
-© 2026 Grupo MF Paris — Uso interno.
+Playbook do vendedor, plano comercial e apresentação em `arenawolf/docs/`.

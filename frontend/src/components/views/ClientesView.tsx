@@ -1,5 +1,5 @@
 import React from 'react'
-import { PlusIcon, MagnifyingGlassIcon, EllipsisVerticalIcon, FunnelIcon, ArrowsUpDownIcon, ViewColumnsIcon, CheckIcon, PencilIcon } from '@heroicons/react/24/outline'
+import { PlusIcon, MagnifyingGlassIcon, EllipsisVerticalIcon, FunnelIcon, ArrowsUpDownIcon, ViewColumnsIcon, CheckIcon, PencilIcon, ClipboardDocumentListIcon } from '@heroicons/react/24/outline'
 import type { ClientesViewProps, Cliente } from '../../types'
 import { useDebounce } from '../../hooks/useDebounce'
 
@@ -660,27 +660,27 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
       }
 
       // Montar mensagem de resultado com base no que REALMENTE foi salvo no banco
-      let mensagem = `✅ Importação concluída!\n\n`
+      let mensagem = `Importação concluída!\n\n`
       if (resultado) {
-        mensagem += `📥 ${resultado.inserted} cliente(s) novo(s) salvo(s) no banco\n`
+        mensagem += `${resultado.inserted} cliente(s) novo(s) salvo(s) no banco\n`
         if (resultado.updated > 0) {
-          mensagem += `🔄 ${resultado.updated} cliente(s) atualizado(s)\n`
+          mensagem += `${resultado.updated} cliente(s) atualizado(s)\n`
         }
         if (resultado.errors.length > 0) {
-          mensagem += `\n❌ ${resultado.errors.length} cliente(s) NÃO foram salvos. Motivo:\n`
+          mensagem += `\n${resultado.errors.length} cliente(s) NÃO foram salvos. Motivo:\n`
           resultado.errors.slice(0, 3).forEach(e => { mensagem += `• ${e}\n` })
           if (resultado.errors.length > 3) {
             mensagem += `• ... e mais ${resultado.errors.length - 3}\n`
           }
         }
       } else if (novos.length > 0) {
-        mensagem += `📥 ${novos.length} cliente(s) novo(s) importado(s)\n`
+        mensagem += `${novos.length} cliente(s) novo(s) importado(s)\n`
       }
       if (atualizados.length > 0) {
-        mensagem += `🔄 ${atualizados.length} cliente(s) atualizado(s) (duplicados)\n`
+        mensagem += `${atualizados.length} cliente(s) atualizado(s) (duplicados)\n`
       }
       if (duplicados.length > 0) {
-        mensagem += `\n📋 Clientes duplicados encontrados:\n`
+        mensagem += `\nClientes duplicados encontrados:\n`
         duplicados.slice(0, 5).forEach(d => {
           mensagem += `• ${d.razaoSocial} (${d.cnpj})\n`
         })
@@ -690,7 +690,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
       }
       
       if (isAgendor) {
-        mensagem += `\n📋 Formato Agendor detectado automaticamente.`
+        mensagem += `\nFormato Agendor detectado automaticamente.`
       }
 
       alert(mensagem)
@@ -927,19 +927,19 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
               <div className="fixed inset-0 z-30" onClick={() => setShowMenu(false)} />
               <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-apple shadow-lg border border-gray-200 z-40 py-1">
                 <button onClick={() => { importRef.current?.click(); setShowMenu(false) }} className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 text-left">
-                  <span className="text-base">📥</span> Importar CSV
+                  <span className="text-base"></span> Importar CSV
                 </button>
                 <button onClick={() => { handleExportCSV(); setShowMenu(false) }} className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 text-left">
-                  <span className="text-base">📤</span> Exportar CSV {filtersActive && <span className="text-xs text-gray-400">(filtros ativos)</span>}
+                  <span className="text-base"></span> Exportar CSV {filtersActive && <span className="text-xs text-gray-400">(filtros ativos)</span>}
                 </button>
                 <button onClick={() => { handleDownloadModelo(); setShowMenu(false) }} className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 text-left">
-                  <span className="text-base">📋</span> Baixar modelo CSV
+                  <span className="text-base"></span> Baixar modelo CSV
                 </button>
                 {isGerente && onDeleteAll && clientes.length > 0 && (
                   <>
                     <div className="border-t border-gray-100 my-1" />
                     <button onClick={() => { setShowDeleteAllModal(true); setShowMenu(false) }} className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-red-600 hover:bg-red-50 text-left">
-                      <span className="text-base">🗑️</span> Apagar todos
+                      <span className="text-base"></span> Apagar todos
                     </button>
                   </>
                 )}
@@ -1094,7 +1094,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
       {/* Empty state */}
       {filteredClientes.length === 0 && (
         <div className="bg-white rounded-apple border border-gray-200 py-16 text-center">
-          <div className="text-4xl mb-3">{scopedClientes.length === 0 ? '📋' : '🔍'}</div>
+          <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#F5F5F7] dark:bg-[#262629] flex items-center justify-center">{scopedClientes.length === 0 ? <ClipboardDocumentListIcon className="h-6 w-6 text-gray-400" /> : <MagnifyingGlassIcon className="h-6 w-6 text-gray-400" />}</div>
           <p className="text-gray-600 font-medium">{scopedClientes.length === 0 ? 'Nenhum cliente cadastrado ainda' : 'Nenhum cliente encontrado'}</p>
           <p className="text-sm text-gray-400 mt-1">{scopedClientes.length === 0 ? 'Clique em "Novo Cliente" ou importe um CSV para começar.' : 'Tente ajustar os filtros ou o termo de busca.'}</p>
         </div>
@@ -1211,8 +1211,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
                           className="text-gray-300 hover:text-red-500 transition-colors p-1 rounded-apple text-sm"
                           title="Excluir"
                         >
-                          🗑️
-                        </button>
+                          </button>
                       </div>
                     </td>
                   </tr>
@@ -1267,10 +1266,10 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
                           <div className="fixed inset-0 z-30" onClick={() => setOpenCardMenu(null)} />
                           <div className="absolute right-0 top-full mt-1 w-36 bg-white rounded-apple shadow-lg border border-gray-200 z-40 py-1">
                             <button onClick={() => { onEditCliente(cliente); setOpenCardMenu(null) }} className="w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 text-left">
-                              ✏️ Editar
+                              Editar
                             </button>
                             <button onClick={() => { setDeleteClienteModal(cliente); setOpenCardMenu(null) }} className="w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 text-left">
-                              🗑️ Excluir
+                              Excluir
                             </button>
                           </div>
                         </>
@@ -1335,7 +1334,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
           <div className="bg-white rounded-apple shadow-apple-lg max-w-md w-full p-6" onClick={e => e.stopPropagation()}>
             <div className="text-center mb-4">
               <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span className="text-3xl">⚠️</span>
+                <span className="text-red-600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-8 w-8"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.3 3.38c-.87 1.5.22 3.37 1.95 3.37h14.7c1.73 0 2.81-1.87 1.95-3.37L13.95 3.38c-.87-1.5-3.03-1.5-3.9 0L2.7 16.13zM12 15.75h.01" /></svg></span>
               </div>
               <h3 className="text-lg font-bold text-gray-900">Apagar TODOS os clientes?</h3>
               <p className="text-sm text-gray-500 mt-2">
@@ -1381,7 +1380,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
                 disabled={deleteConfirmText !== 'APAGAR' || isDeleting}
                 className={`flex-1 px-4 py-2.5 rounded-apple font-medium transition-colors ${deleteConfirmText === 'APAGAR' ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}
               >
-                {isDeleting ? '⏳ Apagando...' : '🗑️ Apagar Tudo'}
+                {isDeleting ? '⏳ Apagando...' : 'Apagar Tudo'}
               </button>
             </div>
           </div>
@@ -1394,7 +1393,7 @@ const ClientesView: React.FC<ClientesViewProps> = ({ clientes, vendedores, logge
           <div className="bg-white rounded-apple shadow-apple-lg max-w-sm w-full p-6" onClick={e => e.stopPropagation()}>
             <div className="text-center mb-4">
               <div className="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span className="text-2xl">🗑️</span>
+                <span className="text-red-600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} className="h-7 w-7"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.3 3.38c-.87 1.5.22 3.37 1.95 3.37h14.7c1.73 0 2.81-1.87 1.95-3.37L13.95 3.38c-.87-1.5-3.03-1.5-3.9 0L2.7 16.13zM12 15.75h.01" /></svg></span>
               </div>
               <h3 className="text-lg font-semibold text-gray-900">Excluir Cliente</h3>
               <p className="text-sm text-gray-600 mt-2">Tem certeza que deseja excluir <strong>{deleteClienteModal.razaoSocial}</strong>?</p>

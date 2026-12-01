@@ -69,6 +69,9 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
   })
 
   const totalPedido = itensPedido.reduce((sum, item) => sum + item.preco * item.quantidade, 0)
+  const isRecorrente = (u?: string) => !!u && u.toLowerCase().includes('mês')
+  const totalRecorrente = itensPedido.filter(i => isRecorrente(i.unidade)).reduce((sum, item) => sum + item.preco * item.quantidade, 0)
+  const totalUnico = totalPedido - totalRecorrente
   const totalKg = itensPedido.reduce((s, i) => s + i.quantidade, 0)
   const getItemQtd = (produtoId: number) => itensPedido.find(i => i.produtoId === produtoId)?.quantidade ?? 0
 
@@ -79,7 +82,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
       setItensPedido(prev => {
         const existe = prev.find(i => i.produtoId === produto.id)
         if (existe) return prev.map(i => i.produtoId === produto.id ? { ...i, quantidade: qtd, unidade: 'un' } : i)
-        return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.omieCodigo || produto.sku || '', unidade: 'un', preco: 0, quantidade: qtd }]
+        return [...prev, { produtoId: produto.id, nomeProduto: produto.nome, sku: produto.omieCodigo || produto.sku || '', unidade: produto.unidade || 'un', preco: produto.preco || 0, quantidade: qtd }]
       })
     }
   }
@@ -135,10 +138,8 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
       return
     }
     if (tipoPedido === 'venda' && totalPedido <= 0) { showToast?.('error', 'Valor total deve ser > zero para venda.'); return }
-    if (!tipoFrete) { showToast?.('error', 'Selecione a modalidade de entrega.'); return }
     if (!formaPagamento.trim()) { showToast?.('error', 'Selecione a forma de pagamento.'); return }
     if (!observacoes.trim()) { showToast?.('error', 'Informe as observações do pedido.'); return }
-    if (itensPedido.some(i => !i.sku?.trim())) { showToast?.('error', 'Todos os produtos devem ter SKU preenchido.'); return }
     setIsSaving(true)
     const numero = `PED-${Date.now().toString().slice(-6)}`
     const novoPedido: Omit<Pedido, 'id'> = {
@@ -211,7 +212,7 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
         </div>
         {tab === 'novo' && itensPedido.length > 0 && (
           <div className="hidden sm:flex items-center gap-2">
-            <span className="text-xs text-gray-500">{itensPedido.length} item(s) | {totalKg} un</span>
+            <span className="text-xs text-gray-500">{itensPedido.length} serviço(s)</span>
             <span className="text-sm font-bold text-primary-700">R$ {totalPedido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
           </div>
         )}
@@ -500,12 +501,25 @@ function PedidosView({ pedidos, clientes, produtos, vendedores, loggedUser, onAd
                 </div>
                 <div className="flex-shrink-0 border-t border-gray-100 p-3 space-y-2">
                   <div className="flex justify-between text-xs text-gray-500">
-                    <span>{itensPedido.length} produto(s) | {totalKg} un</span>
+                    <span>{itensPedido.length} serviço(s)</span>
                   </div>
-                  <div className="flex justify-between items-baseline">
-                    <span className="text-xs font-medium text-gray-600">Total</span>
-                    <span className="text-lg font-bold text-primary-700">R$ {totalPedido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
-                  </div>
+                  {totalRecorrente > 0 ? (
+                    <>
+                      <div className="flex justify-between items-baseline">
+                        <span className="text-xs font-medium text-gray-600">Setup (único)</span>
+                        <span className="text-base font-bold text-gray-800">R$ {totalUnico.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                      </div>
+                      <div className="flex justify-between items-baseline">
+                        <span className="text-xs font-medium text-emerald-600">Recorrência</span>
+                        <span className="text-lg font-bold text-emerald-700">R$ {totalRecorrente.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}<span className="text-xs font-medium text-gray-400">/mês</span></span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex justify-between items-baseline">
+                      <span className="text-xs font-medium text-gray-600">Total</span>
+                      <span className="text-lg font-bold text-primary-700">R$ {totalPedido.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                    </div>
+                  )}
                   {clienteSelecionado && (
                     <div className="text-[10px] text-gray-400 flex items-center gap-1 flex-wrap">
                       <span className="font-medium text-gray-600">{clienteSelecionado.razaoSocial}</span>

@@ -1,6 +1,6 @@
 import type { Cliente } from '../types'
 
-export const prazosEtapa: Record<string, number> = { amostra: 45, proposta: 60, negociacao: 45, follow_up: 60 }
+export const prazosEtapa: Record<string, number> = { amostra: 30, proposta: 30, negociacao: 21, follow_up: 30 }
 
 /**
  * Cria um objeto Cliente "limpo" para um novo ciclo de vendas.
@@ -161,19 +161,19 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
       return { text: '📧 Enviar apresentação', color: 'text-green-600' }
     case 'amostra': {
       const sub = cliente.statusAmostra
-      if (sub === 'solicitada') return { text: '⏳ Aguardando aprovação gerente', color: 'text-yellow-600' }
-      if (sub === 'aguardando_gerente') return { text: '👤 Gerente precisa aprovar', color: 'text-orange-600' }
-      if (sub === 'liberada') return { text: '� Aguardando faturamento', color: 'text-blue-600' }
-      if (sub === 'coletada') return { text: '🚚 Amostra em trânsito', color: 'text-blue-600' }
-      if (sub === 'entregue') return { text: '🔬 Aguardar teste do cliente', color: 'text-gray-500' }
+      if (sub === 'solicitada') return { text: '📅 Agendar demo com o cliente', color: 'text-yellow-600' }
+      if (sub === 'aguardando_gerente') return { text: '👤 Gerente precisa aprovar o piloto', color: 'text-orange-600' }
+      if (sub === 'liberada') return { text: '🖥️ Demo agendada — preparar apresentação', color: 'text-blue-600' }
+      if (sub === 'coletada') return { text: '✅ Demo realizada — propor piloto pago', color: 'text-blue-600' }
+      if (sub === 'entregue') return { text: '📝 Piloto proposto — cobrar aceite', color: 'text-gray-500' }
       if (sub === 'em_teste') {
-        if (diasEtapa >= 40) return { text: '🚨 Cobrar resultado URGENTE (45d)', color: 'text-red-600' }
-        if (diasEtapa >= 25) return { text: '📞 Follow-up resultado da demo', color: 'text-orange-600' }
-        return { text: '⏳ Em teste — aguardar resultado', color: 'text-gray-500' }
+        if (diasEtapa >= 25) return { text: '🚨 Piloto perto do fim — cobrar decisão!', color: 'text-red-600' }
+        if (diasEtapa >= 10) return { text: '📞 Check-point do piloto — como está o uso?', color: 'text-orange-600' }
+        return { text: '⏳ Piloto em andamento — acompanhar meta', color: 'text-gray-500' }
       }
-      if (diasEtapa >= 40) return { text: '🚨 Cobrar retorno URGENTE', color: 'text-red-600' }
-      if (diasEtapa >= 20) return { text: '📞 Follow-up da demo', color: 'text-orange-600' }
-      return { text: '⏳ Aguardar avaliação', color: 'text-gray-500' }
+      if (diasEtapa >= 20) return { text: '🚨 Cobrar retorno da demo URGENTE', color: 'text-red-600' }
+      if (diasEtapa >= 7) return { text: '📞 Follow-up pós-demo', color: 'text-orange-600' }
+      return { text: '⏳ Aguardar avaliação da demo', color: 'text-gray-500' }
     }
     case 'proposta':
       if (diasEtapa >= 50) return { text: '🚨 Enviar proposta URGENTE (' + (60 - diasEtapa) + 'd restantes!)', color: 'text-red-600' }
@@ -186,16 +186,16 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
     case 'follow_up': {
       const sub = cliente.statusFollowUp
       if (sub === 'aguardando_aprovacao_gerente') return { text: '⏳ Aguardando aprovação da gerência', color: 'text-amber-600' }
-      if (sub === 'pedido_aprovado') return { text: '🏭 Aguardando produção', color: 'text-blue-600' }
-      if (sub === 'em_producao') return { text: '🏭 Em produção', color: 'text-blue-600' }
-      if (sub === 'faturado') return { text: '📄 Faturado — aguardar implantação', color: 'text-blue-600' }
-      if (sub === 'expedido') return { text: '� Expedido — em trânsito', color: 'text-blue-600' }
-      if (sub === 'entregue') return { text: '📋 Entregue — avaliar satisfação', color: 'text-green-600' }
-      if (sub === 'satisfacao_pendente') return { text: '⭐ Coletar feedback do cliente', color: 'text-purple-600' }
-      if (sub === 'concluido') return { text: '✅ Ciclo concluído — acompanhar recompra', color: 'text-green-600' }
-      if (sub === 'cancelado') return { text: '❌ Pedido cancelado no Omie — verificar motivo', color: 'text-red-600' }
-      if (diasEtapa >= 50) return { text: '📦 Follow-up parado há ' + diasEtapa + 'd', color: 'text-red-600' }
-      return { text: '📦 Acompanhar logística', color: 'text-blue-600' }
+      if (sub === 'pedido_aprovado') return { text: '🚀 Contrato aprovado — agendar kickoff', color: 'text-blue-600' }
+      if (sub === 'em_producao') return { text: '⚙️ Implantação em andamento', color: 'text-blue-600' }
+      if (sub === 'faturado') return { text: '⚙️ Configuração concluída — importar base', color: 'text-blue-600' }
+      if (sub === 'expedido') return { text: '🎓 Treinamento agendado — confirmar equipe', color: 'text-blue-600' }
+      if (sub === 'entregue') return { text: '🎉 Go-live realizado — acompanhar adoção', color: 'text-green-600' }
+      if (sub === 'satisfacao_pendente') return { text: '⭐ Coletar feedback pós go-live', color: 'text-purple-600' }
+      if (sub === 'concluido') return { text: '✅ Cliente ativo — acompanhar recorrência e upsell', color: 'text-green-600' }
+      if (sub === 'cancelado') return { text: '❌ Contrato cancelado — verificar motivo', color: 'text-red-600' }
+      if (diasEtapa >= 25) return { text: '⚙️ Implantação parada há ' + diasEtapa + 'd', color: 'text-red-600' }
+      return { text: '⚙️ Acompanhar implantação', color: 'text-blue-600' }
     }
     case 'lead': {
       const diasLead = diasDesde(cliente.dataEntradaEtapa)
@@ -206,7 +206,7 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
     case 'amostra_perdida': {
       const tentativa = cliente.tentativaAmostra || 0
       if (tentativa >= 2) return { text: '❌ Sem mais tentativas — mover para Perdido', color: 'text-red-600' }
-      return { text: '🔄 2ª tentativa disponível — reenviar amostra', color: 'text-amber-600' }
+      return { text: '🔄 2ª tentativa disponível — agendar nova demo', color: 'text-amber-600' }
     }
     case 'inativo': {
       const diasIn = cliente.diasInativo || 0

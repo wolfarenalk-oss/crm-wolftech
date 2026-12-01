@@ -48,7 +48,7 @@ function renderMessageContent(msg: Message) {
       case 'document':
         return (
           <a href={msg.mediaUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline text-xs block mb-1">
-            📎 {msg.fileName || 'Documento'}
+            {msg.fileName || 'Documento'}
           </a>
         )
       default:
@@ -405,7 +405,7 @@ const WhatsAppUserPanel: React.FC<WhatsAppUserPanelProps> = ({
         reader.readAsDataURL(file)
       })
       const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
-      setMessages(prev => [...prev, { id: Date.now(), text: `📷 [Imagem] ${file.name}`, from: 'me', time: now }])
+      setMessages(prev => [...prev, { id: Date.now(), text: `[Imagem] ${file.name}`, from: 'me', time: now }])
       const result = await sendUserWhatsAppImage(num, base64, file.type, undefined, cliente?.id)
       if (!result.success) {
         showToast?.('error', 'Falha ao enviar imagem: ' + (result.error || ''))
@@ -444,7 +444,7 @@ const WhatsAppUserPanel: React.FC<WhatsAppUserPanelProps> = ({
 
       const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
       setMessages(prev => [...prev, {
-        id: Date.now(), text: `🤖 ${aiQuestion}`, from: 'me', time: now,
+        id: Date.now(), text: `${aiQuestion}`, from: 'me', time: now,
       }])
 
       const newHistory = [...aiHistory, { role: 'user', content: aiQuestion }]
@@ -458,7 +458,7 @@ const WhatsAppUserPanel: React.FC<WhatsAppUserPanelProps> = ({
         newHistory.push({ role: 'assistant', content: result.reply })
       } else {
         setMessages(prev => [...prev, {
-          id: Date.now() + 1, text: '❌ ' + (result.error || 'Erro na IA'), from: 'system',
+          id: Date.now() + 1, text: '' + (result.error || 'Erro na IA'), from: 'system',
           time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
         }])
       }
@@ -484,7 +484,7 @@ const WhatsAppUserPanel: React.FC<WhatsAppUserPanelProps> = ({
     const result = await sendUserWhatsApp(chatNum, msg, cliente?.id)
     if (!result.success) {
       setMessages(prev => [...prev, {
-        id: Date.now() + 1, text: '❌ Falha: ' + (result.error || 'Erro'), from: 'system',
+        id: Date.now() + 1, text: 'Falha: ' + (result.error || 'Erro'), from: 'system',
         time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
       }])
       showToast?.('error', 'Falha ao enviar: ' + (result.error || ''))
@@ -569,7 +569,7 @@ const WhatsAppUserPanel: React.FC<WhatsAppUserPanelProps> = ({
     setSending(true)
     const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
     const durationLabel = `${Math.floor(voiceSeconds / 60).toString().padStart(2, '0')}:${(voiceSeconds % 60).toString().padStart(2, '0')}`
-    setMessages(prev => [...prev, { id: Date.now(), text: `🎙️ Áudio (${durationLabel})`, from: 'me', time: now }])
+    setMessages(prev => [...prev, { id: Date.now(), text: `Áudio (${durationLabel})`, from: 'me', time: now }])
     try {
       // Convert blob to base64
       const reader = new FileReader()
@@ -669,7 +669,7 @@ const WhatsAppUserPanel: React.FC<WhatsAppUserPanelProps> = ({
 
         {!qrData && botOnline && !waitingForQR && waStatus.status === 'disconnected' && (
           <div className="text-center py-6">
-            <div className="text-5xl mb-3">📱</div>
+            <div className="text-5xl mb-3"></div>
             <p className="text-sm text-gray-600 mb-4">
               Conecte seu WhatsApp Business para enviar e receber mensagens diretamente no CRM.
             </p>
@@ -1036,15 +1036,14 @@ const WhatsAppUserPanel: React.FC<WhatsAppUserPanelProps> = ({
                   title="Sugerir texto comercial com IA"
                   className="w-9 h-9 rounded-full flex items-center justify-center transition-colors flex-shrink-0 bg-gray-200 text-gray-600 hover:bg-amber-100 hover:text-amber-700 disabled:opacity-40 text-xs font-bold"
                 >
-                  {suggestingText ? '…' : '✨'}
+                  {suggestingText ? '…' : ''}
                 </button>
                 <button
                   onClick={() => { setAiMode(!aiMode); if (!aiMode) setAiHistory([]) }}
                   title={aiMode ? 'Modo IA ativo — clique para desativar' : 'Ativar Assistente IA'}
                   className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors flex-shrink-0 text-xs ${aiMode ? 'bg-purple-600 text-white shadow-lg' : 'bg-gray-200 text-gray-600 hover:bg-purple-100'}`}
                 >
-                  🤖
-                </button>
+                  </button>
                 <button
                   onClick={() => imageInputRef.current?.click()}
                   disabled={sending || !getChatNumber()}
@@ -1086,7 +1085,7 @@ const WhatsAppUserPanel: React.FC<WhatsAppUserPanelProps> = ({
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center p-8">
           <div className="text-center">
-            <div className="text-5xl mb-3">✅</div>
+            <div className="text-5xl mb-3"></div>
             <p className="text-gray-700 font-semibold">WhatsApp Business conectado!</p>
             <p className="text-sm text-gray-500 mt-2">
               {cliente === null && !selectedContact

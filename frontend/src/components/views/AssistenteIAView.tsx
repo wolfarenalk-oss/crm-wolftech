@@ -34,7 +34,7 @@ interface AssistenteIAViewProps {
 
 const PROMPT_CATEGORIES = [
   {
-    label: '📊 Relatórios',
+    label: 'Relatórios',
     prompts: [
       'Gere um relatório 360° completo: funil, WhatsApp, ligações, pedidos e sugestões',
       'Quais são os clientes mais valiosos em carteira?',
@@ -43,7 +43,7 @@ const PROMPT_CATEGORIES = [
     ],
   },
   {
-    label: '📱 WhatsApp',
+    label: 'WhatsApp',
     prompts: [
       'Analise as mensagens de WhatsApp recentes e identifique oportunidades',
       'Quais clientes responderam no WhatsApp mas não tiveram follow-up?',
@@ -52,7 +52,7 @@ const PROMPT_CATEGORIES = [
     ],
   },
   {
-    label: '📞 Ligações',
+    label: 'Ligações',
     prompts: [
       'Resuma as ligações gravadas recentes e extraia insights',
       'Quais foram as principais objeções identificadas nas ligações?',
@@ -61,7 +61,7 @@ const PROMPT_CATEGORIES = [
     ],
   },
   {
-    label: '🎯 Estratégia',
+    label: 'Estratégia',
     prompts: [
       'Quais são os 5 clientes mais próximos de fechar negócio?',
       'Sugira uma estratégia de follow-up baseada nos dados de WhatsApp e ligações',
@@ -104,7 +104,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
   const makeWelcome = (): ChatMessage => ({
     id: '0',
     role: 'assistant',
-    text: `E aí, ${loggedUser.nome.split(' ')[0]}! 👋\n\nTenho aqui os dados completos do CRM — **${clientes.length} clientes**, **${pedidos.length} pedidos**, **${vendedores.length} vendedores** + mensagens de WhatsApp, ligações e produtos.\n\nPode perguntar qualquer coisa: relatórios, análise de WhatsApp, transcrições de ligações, estratégias baseadas em dados reais.`,
+    text: `E aí, ${loggedUser.nome.split(' ')[0]}! \n\nTenho aqui os dados completos do CRM — **${clientes.length} clientes**, **${pedidos.length} pedidos**, **${vendedores.length} vendedores** + mensagens de WhatsApp, ligações e produtos.\n\nPode perguntar qualquer coisa: relatórios, análise de WhatsApp, transcrições de ligações, estratégias baseadas em dados reais.`,
     timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
   })
 
@@ -221,7 +221,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
         case 'startCall':
           if (action.payload?.phone) {
             window.open(`tel:${action.payload.phone}`, '_self')
-            showToast?.('success', `📞 Ligação iniciada para ${action.payload.clienteNome || action.payload.phone}`)
+            showToast?.('success', `Ligação iniciada para ${action.payload.clienteNome || action.payload.phone}`)
           }
           break
         case 'navigateTo':
@@ -307,7 +307,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
     setError(null)
 
     const attachments = [...pendingAttachments]
-    const displayText = text.trim() || (attachments.length > 0 ? attachments.map(a => a.mimeType.startsWith('image') ? '📷 Imagem' : '🎤 Áudio').join(' + ') : '')
+    const displayText = text.trim() || (attachments.length > 0 ? attachments.map(a => a.mimeType.startsWith('image') ? 'Imagem' : 'Áudio').join(' + ') : '')
 
     const userMsg: ChatMessage = {
       id: Date.now().toString(),
@@ -412,7 +412,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
             onClick={() => setShowHistory(false)}
             className={`flex-1 py-2.5 text-xs font-semibold transition-colors ${!showHistory ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white' : 'text-gray-500 hover:bg-gray-50'}`}
           >
-            💡 Prompts
+            Prompts
           </button>
           <button
             onClick={() => setShowHistory(true)}
@@ -485,9 +485,9 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
             {/* Stats mini */}
             <div className="p-3 border-t border-gray-100 bg-gray-50 space-y-1">
               <p className="text-[10px] text-gray-400 font-semibold uppercase">Dados carregados</p>
-              <div className="flex justify-between text-xs text-gray-600"><span>👥 Clientes</span><span className="font-bold">{clientes.length}</span></div>
-              <div className="flex justify-between text-xs text-gray-600"><span>🛒 Pedidos</span><span className="font-bold">{pedidos.length}</span></div>
-              <div className="flex justify-between text-xs text-gray-600"><span>📱 Msgs WA</span><span className="font-bold">{extraData?.whatsappMessages?.length || '...'}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Clientes</span><span className="font-bold">{clientes.length}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Pedidos</span><span className="font-bold">{pedidos.length}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Msgs WA</span><span className="font-bold">{extraData?.whatsappMessages?.length || '...'}</span></div>
             </div>
           </div>
         ) : (
@@ -513,12 +513,12 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
             </div>
             <div className="p-3 border-t border-gray-100 bg-gray-50 space-y-1">
               <p className="text-[10px] text-gray-400 font-semibold uppercase">Dados carregados</p>
-              <div className="flex justify-between text-xs text-gray-600"><span>👥 Clientes</span><span className="font-bold">{clientes.length}</span></div>
-              <div className="flex justify-between text-xs text-gray-600"><span>🛒 Pedidos</span><span className="font-bold">{pedidos.length}</span></div>
-              <div className="flex justify-between text-xs text-gray-600"><span>👤 Vendedores</span><span className="font-bold">{vendedores.length}</span></div>
-              <div className="flex justify-between text-xs text-gray-600"><span>📱 Msgs WA</span><span className="font-bold">{extraData?.whatsappMessages?.length || '...'}</span></div>
-              <div className="flex justify-between text-xs text-gray-600"><span>📞 Ligações</span><span className="font-bold">{extraData?.callRecordings?.length || '...'}</span></div>
-              <div className="flex justify-between text-xs text-gray-600"><span>📦 Produtos</span><span className="font-bold">{(extraData?.produtos || produtos).length}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Clientes</span><span className="font-bold">{clientes.length}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Pedidos</span><span className="font-bold">{pedidos.length}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Vendedores</span><span className="font-bold">{vendedores.length}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Msgs WA</span><span className="font-bold">{extraData?.whatsappMessages?.length || '...'}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Ligações</span><span className="font-bold">{extraData?.callRecordings?.length || '...'}</span></div>
+              <div className="flex justify-between text-xs text-gray-600"><span>Produtos</span><span className="font-bold">{(extraData?.produtos || produtos).length}</span></div>
             </div>
           </>
         )}
@@ -530,7 +530,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
         <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200 bg-gradient-to-r from-purple-600 to-blue-600">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
-              <span className="text-lg">🤖</span>
+              <span className="text-lg"></span>
             </div>
             <div>
               <p className="text-sm font-semibold text-white">Assistente IA — Wolf Tech</p>
@@ -565,7 +565,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
             <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {msg.role === 'assistant' && (
                 <div className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0 mr-2 mt-1">
-                  <span className="text-sm">🤖</span>
+                  <span className="text-sm"></span>
                 </div>
               )}
               <div className={`max-w-[75%] group relative ${msg.role === 'user' ? 'order-last' : ''}`}>
@@ -578,7 +578,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
                           <img key={ai} src={`data:${att.mimeType};base64,${att.data}`} alt="" className="max-w-[200px] max-h-[150px] rounded-lg object-cover border border-white/20" />
                         ) : att.mimeType.startsWith('audio') ? (
                           <div key={ai} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium ${msg.role === 'user' ? 'bg-white/20 text-white' : 'bg-purple-50 text-purple-700 border border-purple-200'}`}>
-                            🎤 {att.name || 'Áudio'}
+                            {att.name || 'Áudio'}
                           </div>
                         ) : null
                       ))}
@@ -606,7 +606,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
               </div>
               {msg.role === 'user' && (
                 <div className="w-7 h-7 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 ml-2 mt-1">
-                  <span className="text-sm">👤</span>
+                  <span className="text-sm"></span>
                 </div>
               )}
             </div>
@@ -615,7 +615,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
           {loading && (
             <div className="flex justify-start">
               <div className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0 mr-2 mt-1">
-                <span className="text-sm">🤖</span>
+                <span className="text-sm"></span>
               </div>
               <div className="bg-gray-50 border border-gray-200 rounded-apple rounded-bl-none px-4 py-3">
                 <div className="flex items-center gap-1.5">
@@ -629,7 +629,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
 
           {error && (
             <div className="mx-auto max-w-md bg-red-50 border border-red-200 rounded-apple px-4 py-3 text-center">
-              <p className="text-sm text-red-700">⚠️ {error}</p>
+              <p className="text-sm text-red-700">{error}</p>
               <button onClick={() => setError(null)} className="text-xs text-red-500 underline mt-1">Fechar</button>
             </div>
           )}
@@ -666,7 +666,7 @@ export default function AssistenteIAView({ clientes, pedidos, vendedores, intera
                     <img src={`data:${att.mimeType};base64,${att.data}`} alt="" className="h-16 w-16 rounded-lg object-cover border border-gray-300" />
                   ) : (
                     <div className="h-16 px-3 flex items-center gap-1.5 rounded-lg bg-purple-50 border border-purple-200 text-purple-700 text-xs font-medium">
-                      🎤 {att.name || 'Áudio'}
+                      {att.name || 'Áudio'}
                     </div>
                   )}
                   <button

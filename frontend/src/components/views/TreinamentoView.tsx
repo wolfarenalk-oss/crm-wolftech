@@ -51,22 +51,22 @@ export interface SessaoTreinamento {
 type Aba = 'home' | 'roleplay' | 'produtos' | 'quiz' | 'historico' | 'gerente' | 'config' | 'ligar' | 'candidatos'
 
 const DEFAULT_MODULES: ModuloTreinamento[] = [
-  { id: 1, ordem: 0, ativo: true, titulo: 'Abertura & Conexão', descricao: 'Captar atenção nos primeiros 30s e criar rapport', objetivo: 'Objetivo: o cliente concorda em ouvir a proposta.', emoji: '', dificuldade: 'Iniciante', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 2, ordem: 1, ativo: true, titulo: 'Qualificação BANT', descricao: 'Descobrir orçamento, autoridade, necessidade e timing', objetivo: 'Objetivo: entender o perfil completo antes de propor.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 3, ordem: 2, ativo: true, titulo: 'Objeção: Preço', descricao: 'Lidar com "está caro" e "o concorrente é mais barato"', objetivo: 'Objetivo: reverter objeção de preço e avançar.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 4, ordem: 3, ativo: true, titulo: 'Objeção: Prazo & Implantação', descricao: 'Negociar prazos de pagamento e modalidade de entrega', objetivo: 'Objetivo: fechar condições comerciais favoráveis.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 5, ordem: 4, ativo: true, titulo: 'Agendamento de Demo', descricao: 'Converter interesse em demonstração agendada com follow-up', objetivo: 'Objetivo: cliente aceita agendar uma demo com data definida.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 6, ordem: 5, ativo: true, titulo: 'Fechamento & Próximo Passo', descricao: 'Propor ação concreta sem ser agressivo', objetivo: 'Objetivo: cliente confirma pedido ou agenda próxima etapa.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 7, ordem: 6, ativo: true, titulo: 'Pós-Venda & Fidelização', descricao: 'Garantir satisfação e abrir oportunidade de recompra', objetivo: 'Objetivo: cliente satisfeito e nova compra agendada.', emoji: '', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 8, ordem: 7, ativo: true, titulo: 'Roleplay Livre', descricao: 'Simule uma call completa do zero ao fechamento', objetivo: 'Objetivo: conduzir toda a jornada comercial.', emoji: '', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 1, ordem: 0, ativo: true, titulo: 'Abertura & Conexão', descricao: 'Captar atenção nos primeiros 30s e criar rapport', objetivo: 'Objetivo: o cliente concorda em ouvir a proposta.', emoji: '📞', dificuldade: 'Iniciante', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 2, ordem: 1, ativo: true, titulo: 'Qualificação BANT', descricao: 'Descobrir orçamento, autoridade, necessidade e timing', objetivo: 'Objetivo: entender o perfil completo antes de propor.', emoji: '🔍', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 3, ordem: 2, ativo: true, titulo: 'Objeção: Preço', descricao: 'Lidar com "está caro" e "o concorrente é mais barato"', objetivo: 'Objetivo: reverter objeção de preço e avançar.', emoji: '💸', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 4, ordem: 3, ativo: true, titulo: 'Objeção: Prazo & Implantação', descricao: 'Negociar prazos de pagamento e modalidade de entrega', objetivo: 'Objetivo: fechar condições comerciais favoráveis.', emoji: '📅', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 5, ordem: 4, ativo: true, titulo: 'Agendamento de Demo', descricao: 'Converter interesse em demonstração agendada com follow-up', objetivo: 'Objetivo: cliente aceita agendar uma demo com data definida.', emoji: '💻', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 6, ordem: 5, ativo: true, titulo: 'Fechamento & Próximo Passo', descricao: 'Propor ação concreta sem ser agressivo', objetivo: 'Objetivo: cliente confirma pedido ou agenda próxima etapa.', emoji: '🤝', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 7, ordem: 6, ativo: true, titulo: 'Pós-Venda & Fidelização', descricao: 'Garantir satisfação e abrir oportunidade de recompra', objetivo: 'Objetivo: cliente satisfeito e nova compra agendada.', emoji: '🌟', dificuldade: 'Médio', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 8, ordem: 7, ativo: true, titulo: 'Roleplay Livre', descricao: 'Simule uma call completa do zero ao fechamento', objetivo: 'Objetivo: conduzir toda a jornada comercial.', emoji: '🎯', dificuldade: 'Avançado', promptInstrucoes: '', createdAt: '', updatedAt: '' },
 ]
 
 const DEFAULT_PROFILES: PerfilTreinamento[] = [
-  { id: 1, ordem: 0, ativo: true, nome: 'João da Silva', negocio: 'Clínica Vida Plena', emoji: '', dor: 'agenda desorganizada e equipe sem CRM', estilo: 'direto, impaciente, foco total em resultado e prazo', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 2, ordem: 1, ativo: true, nome: 'Carlos Mendes', negocio: 'Agência Nexus Digital', emoji: '', dor: 'leads entram e esfriam sem follow-up', estilo: 'técnico, detalhista, compara ferramentas e integrações', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 3, ordem: 2, ativo: true, nome: 'Márcio Ferreira', negocio: 'Rede FrioPar Facilities', emoji: '', dor: 'processo de compra burocrático e múltiplos aprovadores', estilo: 'corporativo, frio, pede proposta formal e SLA garantido', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 4, ordem: 3, ativo: true, nome: 'Ana Lima', negocio: 'Clínica Estética Belle', emoji: '', dor: 'clientes exigentes que pedem pacotes personalizados', estilo: 'sofisticada, exige excelência, pergunta sobre cases e diferenciais', promptInstrucoes: '', createdAt: '', updatedAt: '' },
-  { id: 5, ordem: 4, ativo: true, nome: 'Roberto Costa', negocio: 'Loja de Materiais Costa', emoji: '', dor: 'equipe de vendas sem processo nem funil', estilo: 'negociador nato, sempre pede desconto e prazo maior', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 1, ordem: 0, ativo: true, nome: 'João da Silva', negocio: 'Clínica Vida Plena', emoji: '🏥', dor: 'agenda desorganizada e equipe sem CRM', estilo: 'direto, impaciente, foco total em resultado e prazo', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 2, ordem: 1, ativo: true, nome: 'Carlos Mendes', negocio: 'Agência Nexus Digital', emoji: '📱', dor: 'leads entram e esfriam sem follow-up', estilo: 'técnico, detalhista, compara ferramentas e integrações', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 3, ordem: 2, ativo: true, nome: 'Márcio Ferreira', negocio: 'Rede FrioPar Facilities', emoji: '🏢', dor: 'processo de compra burocrático e múltiplos aprovadores', estilo: 'corporativo, frio, pede proposta formal e SLA garantido', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 4, ordem: 3, ativo: true, nome: 'Ana Lima', negocio: 'Clínica Estética Belle', emoji: '💆', dor: 'clientes exigentes que pedem pacotes personalizados', estilo: 'sofisticada, exige excelência, pergunta sobre cases e diferenciais', promptInstrucoes: '', createdAt: '', updatedAt: '' },
+  { id: 5, ordem: 4, ativo: true, nome: 'Roberto Costa', negocio: 'Loja de Materiais Costa', emoji: '🛠️', dor: 'equipe de vendas sem processo nem funil', estilo: 'negociador nato, sempre pede desconto e prazo maior', promptInstrucoes: '', createdAt: '', updatedAt: '' },
 ]
 
 const PRODUTOS_WOLF = CATALOGO_PRODUTOS.map(p => ({
@@ -257,7 +257,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
       )
       setMsgs([{ role: 'assistant', content: resp, ts: Date.now() }])
     } catch {
-      setMsgs([{ role: 'assistant', content: '� *nova mensagem* Olá, quem é?', ts: Date.now() }])
+      setMsgs([{ role: 'assistant', content: 'ð© *nova mensagem* Olá, quem é?', ts: Date.now() }])
     }
     setLoading(false)
     setTimeout(() => inputRef.current?.focus(), 100)
@@ -537,7 +537,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                   {m.content}
                 </div>
                 {m.role === 'user' && (
-                  <span className="text-xl ml-2 flex-shrink-0 mt-1">‍</span>
+                  <span className="text-xl ml-2 flex-shrink-0 mt-1">🧑‍💼</span>
                 )}
               </div>
             ))}
@@ -818,7 +818,7 @@ Comece a cena: você acabou de receber uma mensagem no WhatsApp de um vendedor d
                     <div className="max-h-64 overflow-y-auto space-y-2 border border-gray-200 dark:border-gray-700 rounded-xl p-3 bg-gray-50 dark:bg-gray-900">
                       {sessaoHistoricoVer.msgs.map((msg, i) => (
                         <p key={i} className={`text-xs ${msg.role === 'user' ? 'text-primary-700 dark:text-primary-300' : 'text-gray-600 dark:text-gray-400'}`}>
-                          <span className="font-bold">{msg.role === 'user' ? '‍Você' : `${p?.emoji} ${p?.nome?.split(' ')[0]}`}:</span> {msg.content}
+                          <span className="font-bold">{msg.role === 'user' ? 'ð§âð¼ Você' : `${p?.emoji} ${p?.nome?.split(' ')[0]}`}:</span> {msg.content}
                         </p>
                       ))}
                     </div>

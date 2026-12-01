@@ -210,7 +210,7 @@ export function getNextAction(cliente: Cliente): { text: string; color: string }
     }
     case 'inativo': {
       const diasIn = cliente.diasInativo || 0
-      if (diasIn >= 180) return { text: '� Inativo há ' + diasIn + 'd — avaliar descarte', color: 'text-red-600' }
+      if (diasIn >= 180) return { text: 'â ï¸ Inativo há ' + diasIn + 'd — avaliar descarte', color: 'text-red-600' }
       if (diasIn >= 120) return { text: '📞 Tentar reativação urgente', color: 'text-orange-600' }
       return { text: '📋 Avaliar reativação — inativo há ' + diasIn + 'd', color: 'text-blue-600' }
     }

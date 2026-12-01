@@ -19,6 +19,7 @@ export interface AgenteIA {
   dias_semana: number[]           // 0=dom ... 6=sab
   auto_responder: boolean
   ativo: boolean
+  pausado: boolean
   whatsapp_session_key: string | null
   ultimo_envio_em: string | null
 }

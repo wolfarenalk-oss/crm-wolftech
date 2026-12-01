@@ -43,7 +43,8 @@ function agenteBase(over: Partial<AgenteIA> = {}): AgenteIA {
     prompt_personalidade: '', segmentos_alvo: [], limite_diario: 20,
     aquecimento_inicio_em: null, aquecimento_incremento: 5,
     horario_inicio: '00:00', horario_fim: '23:59', dias_semana: [0,1,2,3,4,5,6],
-    auto_responder: false, ativo: true, whatsapp_session_key: 'agente_1',
+    auto_responder: false, ativo: true,
+  pausado: false, whatsapp_session_key: 'agente_1',
     ultimo_envio_em: null, ...over,
   }
 }

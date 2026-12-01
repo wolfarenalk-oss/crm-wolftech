@@ -7,7 +7,7 @@
 
 import { log } from '../../logger.js'
 import { classificarIntencao } from './classifier.js'
-import { gerarMensagem, baseAprovada } from './generator.js'
+import { gerarMensagem, baseAprovada, getUltimosItensBase } from './generator.js'
 import { validarMensagem } from './validator.js'
 import { logEvento } from '../eventos.js'
 import type { AgenteIA, AgenteLead, Intencao } from '../types.js'
@@ -53,6 +53,7 @@ export async function criarRascunho(opts: {
   if (!mensagem) return { ok: false, erro: 'geracao_vazia' }
 
   const base = await baseAprovada(opts.lead.segmento)
+  await logEvento({ agente_id: opts.agente.id, agente_lead_id: opts.lead.id, tipo: 'base_consultada', payload: { itens: getUltimosItensBase() } })
   let val = await validarMensagem({ agenteId: opts.agente.id, leadId: opts.lead.id, mensagem, base })
   if (!val.aprovado) {
     const regen = await gerarMensagem({

@@ -10,6 +10,9 @@ import { logEvento } from '../eventos.js'
 import type { AgenteIA, AgenteLead, Intencao } from '../types.js'
 
 // Carrega base aprovada filtrada por segmento (regra 4)
+let ultimosItensBase: string[] = []
+export function getUltimosItensBase() { return ultimosItensBase }
+
 export async function baseAprovada(segmento?: string | null): Promise<string> {
   const { supabase } = await import('../../supabase.js')
   let q = supabase.from('academia_biblioteca')

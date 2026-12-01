@@ -69,6 +69,11 @@ export async function canSend(
     return { permitido: false, motivo, detalhes }
   }
 
+  // 0. KILL SWITCH — pausa global do agente (bloqueia imediatamente)
+  if ((agente as any).pausado) {
+    return negar('agente_pausado')
+  }
+
   // 1. Blacklist global (telefone OU cnpj_basico) — antes de tudo
   if (await estaNaBlacklist(lead.telefone_normalizado, lead.cnpj_basico)) {
     return negar('blacklist_global', { telefone: lead.telefone_normalizado.slice(0, 4) + '***' })

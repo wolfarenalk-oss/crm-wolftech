@@ -56,7 +56,7 @@ motorIaRouter.post('/agentes', async (req: any, res) => {
 motorIaRouter.put('/agentes/:id', async (req: any, res) => {
   const id = Number(req.params.id)
   const b = req.body || {}
-  const permitidos = ['nome', 'persona', 'objetivo', 'prompt_personalidade', 'segmentos_alvo', 'limite_diario', 'horario_inicio', 'horario_fim', 'dias_semana', 'auto_responder', 'ativo']
+  const permitidos = ['nome', 'persona', 'objetivo', 'prompt_personalidade', 'segmentos_alvo', 'limite_diario', 'horario_inicio', 'horario_fim', 'dias_semana', 'auto_responder', 'ativo', 'pausado']
   const upd: any = { updated_at: new Date().toISOString() }
   for (const k of permitidos) if (k in b) upd[k] = b[k]
   const { data, error } = await supabase.from('agentes_ia').update(upd).eq('id', id).select().single()
@@ -197,4 +197,35 @@ motorIaRouter.get('/leads/:leadId/conversa', async (req: any, res) => {
     .select('*').eq('agente_id', lead.agente_id).eq('numero', lead.telefone_normalizado)
     .order('created_at', { ascending: true }).limit(100)
   res.json({ success: true, data: { lead, mensagens: msgs || [] } })
+})
+
+// ── Mente do Agente: eventos (timeline + pensamentos) ────────
+motorIaRouter.get('/agentes/:id/eventos', async (req: any, res) => {
+  const id = Number(req.params.id)
+  const { lead_id, tipo, limit = 300 } = req.query
+  let q = supabase.from('agente_eventos').select('*')
+    .eq('agente_id', id).order('created_at', { ascending: false })
+    .limit(Math.min(Number(limit), 500))
+  if (lead_id) q = q.eq('agente_lead_id', Number(lead_id))
+  if (tipo) q = q.eq('tipo', tipo)
+  const { data, error } = await q
+  if (error) return res.status(400).json({ success: false, error: error.message })
+  res.json({ success: true, data: (data || []).reverse() })
+})
+
+// Painel de decisão de um lead: estado, custo, últimos eventos
+motorIaRouter.get('/leads/:leadId/decisao', async (req: any, res) => {
+  const leadId = Number(req.params.leadId)
+  const { data: lead } = await supabase.from('agente_leads').select('*').eq('id', leadId).single()
+  if (!lead) return res.status(404).json({ success: false, error: 'Lead não encontrado' })
+  const [{ data: eventos }, { data: rascunho }] = await Promise.all([
+    supabase.from('agente_eventos').select('*').eq('agente_lead_id', leadId).order('created_at', { ascending: false }).limit(50),
+    supabase.from('agente_rascunhos').select('*').eq('agente_lead_id', leadId).eq('status', 'pendente').limit(1).maybeSingle(),
+  ])
+  const tokens = (eventos || []).reduce((a, e) => a + (e.tokens_in || 0) + (e.tokens_out || 0), 0)
+  const ultimaClass = (eventos || []).find(e => e.tipo === 'classificacao')
+  res.json({
+    success: true,
+    data: { lead, eventos: eventos || [], rascunhoPendente: rascunho, tokens_total: tokens, ultima_intencao: ultimaClass?.payload || null },
+  })
 })

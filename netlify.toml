@@ -4,7 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "18"
-  VITE_BOT_URL = "https://wolf-crm-backend-production.up.railway.app"
+  VITE_BOT_URL = "https://crm-wolf-backend-production.up.railway.app"
 
 [functions]
   directory = "netlify/functions"

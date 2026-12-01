@@ -1,26 +1,32 @@
-// Cadeia de fallback: se o modelo principal estiver sobrecarregado (503)
-// ou indisponível (404), tenta o próximo. gemini-3.5-flash-lite é o mais
-// estável e barato — fica por último como rede de segurança.
-const MODELOS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite']
+// Cadeia de fallback: lite PRIMEIRO — é o mais rápido e estável, e a
+// function tem limite de ~10s (tentar modelos sobrecarregados antes
+// estourava o tempo). Se falhar, escala para os mais fortes.
+const MODELOS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash']
 
 async function chamarModelo(modelo, apiKey, contents) {
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${apiKey}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 8192,
-          thinkingConfig: { thinkingBudget: 1024 }
-        }
-      })
-    }
-  )
-  const data = await response.json()
-  return { ok: response.ok && !!data.candidates, data, status: response.status }
+  const ctrl = new AbortController()
+  const timeout = setTimeout(() => ctrl.abort(), 8000)  // trava por modelo
+  try {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents,
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 2048,   // chat de roleplay/assistente não precisa de 8k — mais rápido
+          },
+        }),
+        signal: ctrl.signal,
+      }
+    )
+    const data = await response.json()
+    return { ok: response.ok && !!data.candidates, data, status: response.status }
+  } finally {
+    clearTimeout(timeout)
+  }
 }
 
 exports.handler = async (event, context) => {
